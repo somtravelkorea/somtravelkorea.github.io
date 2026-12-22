@@ -1005,9 +1005,8 @@
     color:var(--on-dark-3);
   }
   .quote-io{
-    margin-top:16px;
-    padding-top:14px;
-    border-top:1px solid rgba(250,248,245,0.16);
+    margin-top:14px;
+    padding-top:0;
     display:grid;
     gap:13px;
   }
@@ -2776,7 +2775,7 @@
 
     var metaParts = [cat.name, state.pax + (state.pax === 1 ? " persona" : " personas")];
     if (tour.destinos) metaParts.push(DESTINOS[state.destino]);
-    metaParts.push(quote ? "Precio por grupo" : "A cotizar");
+    if (!quote) metaParts.push("A cotizar");
     el.meta.textContent = metaParts.join(" · ");
 
     if (quote) {
@@ -2804,7 +2803,8 @@
       el.inclList.innerHTML = incHtml;
       el.exclList.innerHTML = excHtml;
       el.quoteIo.classList.remove("is-hidden");
-      el.quoteNote.textContent = "Precio por grupo. El precio final se confirma por WhatsApp.";
+      el.quoteNote.textContent = "";
+      el.quoteNote.style.display = "none";
 
       if (quote.pax >= 2) {
         el.perPerson.style.display = "";
@@ -2827,6 +2827,7 @@
       el.quoteIncl.style.display = incs.length ? "" : "none";
       el.perPerson.style.display = "none";
       el.quoteIo.classList.add("is-hidden");
+      el.quoteNote.style.display = "";
       el.quoteNote.textContent = "El precio final se confirma por WhatsApp según la fecha y los detalles que nos cuentes.";
     }
 
