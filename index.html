@@ -872,7 +872,7 @@
     font-family:var(--font-display);
     font-size:23px;
     font-weight:500;
-    margin-top:9px;
+    margin-top:0;
     color:var(--on-dark);
     line-height:1.2;
     letter-spacing:-0.012em;
@@ -944,20 +944,20 @@
     display:block;
     margin-top:2px;
   }
-  .per-person{
-    margin-top:14px;
-    font-size:12.5px;
+  .price-row .amount .per-person{
+    display:block;
+    margin-top:5px;
+    padding-top:5px;
+    border-top:1px solid rgba(250,248,245,0.16);
+    font-size:11px;
     color:var(--on-dark-2);
-    display:flex;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:4px;
+    white-space:nowrap;
   }
-  .per-person b{
+  .price-row .amount .per-person b{
     color:var(--on-dark);
     font-family:var(--font-display);
     font-weight:500;
-    font-size:16px;
+    font-size:14px;
     letter-spacing:-0.01em;
   }
   .custom-quote{
@@ -1791,19 +1791,19 @@
           </div>
 
           <aside class="quote-panel" id="quote-panel" aria-label="Consulta y precio estimado">
-            <p class="quote-label" id="quote-label">Precio estimado</p>
-            <p class="quote-subject" id="quote-subject">Seúl Tradicional · Día completo 8h</p>
+            <p class="quote-subject" id="quote-subject">Seúl Tradicional</p>
             <p class="quote-meta" id="quote-meta">Tours privados de un día · 2 personas · Precio por grupo</p>
 
             <div class="price-rows" id="price-rows">
               <div class="price-row">
                 <span class="method">
-                  <b>Precio del grupo</b>
+                  <b>Precio del grupo estimado</b>
                   <small id="price-mode">A pie · 6 h</small>
                 </span>
                 <span class="amount">
                   <strong id="price-wise">$380 USD</strong>
                   <span id="price-wise-krw">≈ ₩494.000</span>
+                  <span class="per-person" id="per-person">≈ <b>$220 USD</b>&nbsp;/ persona</span>
                 </span>
               </div>
               <div class="price-row">
@@ -1823,8 +1823,6 @@
               <span id="custom-text"></span>
               <ul class="quote-incl" id="quote-incl"></ul>
             </div>
-
-            <p class="per-person" id="per-person">≈ <b>$220 USD</b>&nbsp;/ persona</p>
 
             <div class="quote-io" id="quote-io">
               <div class="io-col io-col--yes">
@@ -2418,7 +2416,7 @@
     extraSelect: $("extra-select"),
     notes: $("notes"),
     notesN: $("notes-n"),
-    quoteLabel: $("quote-label"),
+    quoteLabel: null,
     subject: $("quote-subject"),
     meta: $("quote-meta"),
     priceRows: $("price-rows"),
@@ -2774,7 +2772,6 @@
     el.notes.placeholder = cat.placeholder;
 
     /* quote panel */
-    el.quoteLabel.textContent = quote ? "Precio estimado" : "Cotización";
     el.subject.textContent = tour.label;
 
     var metaParts = [cat.name, state.pax + (state.pax === 1 ? " persona" : " personas")];
@@ -2815,6 +2812,7 @@
       } else {
         el.perPerson.style.display = "none";
       }
+
     } else {
       el.priceRows.style.display = "none";
       el.customQuote.classList.add("is-visible");
