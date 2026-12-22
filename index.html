@@ -796,6 +796,7 @@
     color:var(--ink-2);
   }
   .tag--ok{color:var(--accent);}
+  .tags .tag-br{flex-basis:100%;height:0;}
 
   /* destino sub-option (Alrededores) */
   .destino{
@@ -2088,7 +2089,7 @@
       desc: "Palacios, hanok y mercados del centro histórico.",
       itinLabel: "Itinerario recomendado",
       itinList: "Palacio Gyeongbokgung · Bukchon Hanok Village · Insadong · Templo Jogyesa / Ikseon-dong",
-      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "1–6 a pie · 6 h" }, { label: "7+ con vehículo · 8 h" }]
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { br: true }, { label: "1–6 a pie · 6 h" }, { label: "7+ con vehículo · 8 h" }]
     },
     moderno6h: {
       id: "moderno6h", cat: "tours", mode: "fixed",
@@ -2097,7 +2098,7 @@
       desc: "Rascacielos, arte y el Seúl que se diseña hoy.",
       itinLabel: "Itinerario recomendado",
       itinList: "Templo Bongeunsa · COEX y Starfield Library · Seoul Sky · Seongsu",
-      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "1–6 a pie · 6 h" }, { label: "7+ con vehículo · 8 h" }]
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { br: true }, { label: "1–6 a pie · 6 h" }, { label: "7+ con vehículo · 8 h" }]
     },
     seul1dia: {
       id: "seul1dia", cat: "tours", mode: "fixed",
@@ -2106,7 +2107,7 @@
       desc: "Lo esencial de Seúl en un solo día: lo antiguo por la mañana y lo moderno por la tarde.",
       itinLabel: "Itinerario recomendado",
       itinList: "Gyeongbokgung (cambio de guardia) · Bukchon · Comida en Insadong · COEX y Starfield Library · Templo Bongeunsa",
-      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "1–6 a pie · 6 h" }, { label: "7+ con vehículo · 8 h" }]
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { br: true }, { label: "1–6 a pie · 6 h" }, { label: "7+ con vehículo · 8 h" }]
     },
     dmz8h: {
       id: "dmz8h", cat: "tours", mode: "fixed",
@@ -2581,6 +2582,7 @@
     if (t.tags && t.tags.length) {
       html += '        <span class="tags">';
       for (var j = 0; j < t.tags.length; j++) {
+        if (t.tags[j].br) { html += '<span class="tag-br"></span>'; continue; }
         html += '<span class="tag' + (t.tags[j].ok ? ' tag--ok' : '') + '">' + t.tags[j].label + '</span>';
       }
       html += '        </span>';
