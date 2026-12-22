@@ -2727,7 +2727,8 @@
     else el.dateHuman.textContent = isTourDay ? "Elige la fecha de tu tour." : "Elige la fecha de inicio del viaje.";
 
     /* step 02 · pax */
-    el.paxHint.textContent = quote ? "Precio por grupo" : "Cotización a medida";
+    el.paxHint.textContent = quote ? "" : "Cotización a medida";
+    el.paxHint.style.display = quote ? "none" : "";
     if (quote) {
       if (PRICES[tour.id] && PRICES[tour.id].walk) {
         el.paxNote.textContent = state.pax <= 6
