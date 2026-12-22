@@ -1866,7 +1866,7 @@
                   </div>
                   <button type="button" id="pax-plus" aria-label="Añadir una persona">+</button>
                 </div>
-                <p class="step-note" id="pax-note">El precio es por grupo, no por persona. Hasta 6 personas el tour se hace a pie (6 h); desde 7 personas se añade vehículo privado y el tour pasa a 8 h.</p>
+                <p class="step-note" id="pax-note">Hasta 6 personas el tour se hace a pie (6 h).<br>Desde 7 personas se añade vehículo privado y el tour pasa a 8 h.</p>
                 <p class="vip-hint" id="vip-hint">Para grupos de 5 o más, <strong>un tour privado con vehículo</strong> suele salir mejor de precio y es mucho más cómodo. <a href="#/medida" id="vip-link">Pedir cotización</a></p>
               </div>
 
@@ -2731,8 +2731,8 @@
     el.paxHint.style.display = quote ? "none" : "";
     if (quote) {
       if (PRICES[tour.id] && PRICES[tour.id].walk) {
-        el.paxNote.textContent = state.pax <= 6
-          ? "Hasta 6 personas el tour se hace a pie (6 h). Desde 7 personas se añade vehículo privado y el tour pasa a 8 h."
+        el.paxNote.innerHTML = state.pax <= 6
+          ? "Hasta 6 personas el tour se hace a pie (6 h).<br>Desde 7 personas se añade vehículo privado y el tour pasa a 8 h."
           : "Con " + state.pax + " personas el tour se hace con vehículo privado (" + (quote.vehicle || "") + "), 8 h.";
       } else {
         el.paxNote.textContent = "El precio es por grupo e incluye vehículo privado con chofer durante 8 h (" + (quote.vehicle || "") + ").";
