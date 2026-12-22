@@ -1004,6 +1004,39 @@
     line-height:1.55;
     color:var(--on-dark-3);
   }
+  .quote-io{
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px solid rgba(250,248,245,0.16);
+    display:grid;
+    gap:13px;
+  }
+  .quote-io.is-hidden{display:none;}
+  .io-head{
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:6px;
+    color:var(--on-dark);
+  }
+  .io-col--no .io-head{color:var(--on-dark-3);}
+  .io-list{
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:4px;
+  }
+  .io-list li{
+    display:flex;
+    gap:8px;
+    font-size:12px;
+    line-height:1.5;
+    color:var(--on-dark-2);
+  }
+  .io-list li b{color:var(--on-dark);font-weight:700;flex:0 0 auto;}
+  .io-col--no .io-list li b{color:var(--on-dark-3);}
 
   /* steps inside the dark quote panel */
   .psteps{
@@ -1793,6 +1826,17 @@
 
             <p class="per-person" id="per-person">≈ <b>$220 USD</b>&nbsp;/ persona</p>
 
+            <div class="quote-io" id="quote-io">
+              <div class="io-col io-col--yes">
+                <p class="io-head">Incluye</p>
+                <ul class="io-list" id="incl-list"></ul>
+              </div>
+              <div class="io-col io-col--no">
+                <p class="io-head">No incluye</p>
+                <ul class="io-list" id="excl-list"></ul>
+              </div>
+            </div>
+
             <p class="quote-note" id="quote-note">Precio por grupo · Entradas a los lugares del itinerario incluidas. No incluye comidas, bebidas ni transporte público.</p>
 
             <div class="psteps">
@@ -2389,6 +2433,9 @@
     quoteIncl: $("quote-incl"),
     perPerson: $("per-person"),
     quoteNote: $("quote-note"),
+    quoteIo: $("quote-io"),
+    inclList: $("incl-list"),
+    exclList: $("excl-list"),
     waBtn: $("wa-btn"),
     preview: $("wa-preview"),
     quotePanel: $("quote-panel"),
@@ -2727,7 +2774,7 @@
 
     /* quote panel */
     el.quoteLabel.textContent = quote ? "Precio estimado" : "Cotización";
-    el.subject.textContent = tour.label + (tour.sub ? " · " + tour.sub : "");
+    el.subject.textContent = tour.label;
 
     var metaParts = [cat.name, state.pax + (state.pax === 1 ? " persona" : " personas")];
     if (tour.destinos) metaParts.push(DESTINOS[state.destino]);
@@ -2742,7 +2789,24 @@
       el.priceCard.textContent = formatUSD(quote.deposit) + " USD";
       el.priceCardKrw.textContent = "Resto: " + formatUSD(quote.balance) + " USD";
       el.mode.textContent = quote.mode === "walk" ? "A pie · 6 h" : "Vehículo privado · 8 h";
-      el.quoteNote.textContent = "Precio por grupo · Guía privado en español y entradas del itinerario incluidas. No incluye comidas, bebidas ni transporte público.";
+      var incItems = ["Guía privado en español", "Entradas del itinerario"];
+      var excItems = ["Comidas y bebidas", "Gastos personales"];
+      if (quote.mode === "walk") {
+        excItems.splice(1, 0, "Transporte público");
+      } else {
+        incItems.push("Vehículo privado con conductor (8 h)");
+      }
+      var incHtml = "", excHtml = "";
+      for (var a = 0; a < incItems.length; a++) {
+        incHtml += '<li><b aria-hidden="true">✓</b><span>' + incItems[a] + '</span></li>';
+      }
+      for (var b = 0; b < excItems.length; b++) {
+        excHtml += '<li><b aria-hidden="true">✕</b><span>' + excItems[b] + '</span></li>';
+      }
+      el.inclList.innerHTML = incHtml;
+      el.exclList.innerHTML = excHtml;
+      el.quoteIo.classList.remove("is-hidden");
+      el.quoteNote.textContent = "Precio por grupo. El precio final se confirma por WhatsApp.";
 
       if (quote.pax >= 2) {
         el.perPerson.style.display = "";
@@ -2763,6 +2827,7 @@
       el.quoteIncl.innerHTML = inclHtml;
       el.quoteIncl.style.display = incs.length ? "" : "none";
       el.perPerson.style.display = "none";
+      el.quoteIo.classList.add("is-hidden");
       el.quoteNote.textContent = "El precio final se confirma por WhatsApp según la fecha y los detalles que nos cuentes.";
     }
 
