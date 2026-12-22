@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="es" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Som Travel Korea · Tours privados en español por Corea</title>
+<meta name="description" content="Tours privados en español por Seúl y alrededores, paquetes completos por Corea, belleza con acompañamiento en español y viajes a medida. Elige tu experiencia y consulta por WhatsApp.">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:title" content="Som Travel Korea · Tours privados en español">
+<meta property="og:description" content="Tours privados en español por Seúl y alrededores, paquetes completos, belleza y viajes a medida. Elige tu tour y consulta por WhatsApp.">
+<meta property="og:type" content="website">
+<style>
+  /* ─────────────────────────────────────────────────────────────
+     Look: editorial boutique brochure.
+     Chosen: the letterpress brochure — the brand is private, warm and
+     Spanish-language, and this ivory + magazine direction was picked
+     by Som on the design card.
+     Ground: warm alabaster #FAF8F5. Ink #1A1A1A, warm grey #5C5852,
+     deep forest charcoal #1F2421 for buttons, the quote block and footer.
+     Everything sits on generous margins with 1px hairline rules,
+     squared 3–4px corners and full-width editorial photographs.
+     ───────────────────────────────────────────────────────────── */
+  :root{
+    --bg:#FAF8F5;
+    --paper:#F3EFE8;
+    --paper-2:#ECE7DC;
+    --ink:#1A1A1A;
+    --ink-2:#5C5852;
+    --ink-3:#6E675E;
+    --line:#E0D9CD;
+    --line-strong:#CFC6B6;
+    --accent:#1F2421;
+    --accent-2:#30382F;
+    --on-dark:#FAF8F5;
+    --on-dark-2:#C9C3B8;
+    --on-dark-3:#B7B1A6;
+    --radius:4px;
+    --wrap:1140px;
+    --gutter:22px;
+    --font-ui:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;
+    --font-display:"Bodoni Moda","Hahmlet",Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+
+  html{
+    -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+
+  body{
+    margin:0;
+    min-width:0;
+    background:var(--bg);
+    color:var(--ink);
+    overflow-x:hidden;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+    font-family:var(--font-ui);
+    font-size:16px;
+    line-height:1.6;
+    letter-spacing:-0.005em;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{max-width:100%;display:block;}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+  a{color:inherit;}
+  p{margin:0;}
+  h1,h2,h3,h4{
+    margin:0;
+    font-family:var(--font-display);
+    font-weight:500;
+    letter-spacing:-0.015em;
+    line-height:1.08;
+  }
+  ul{margin:0;padding:0;list-style:none;}
+  button{font:inherit;color:inherit;}
+  a:focus-visible,button:focus-visible,summary:focus-visible,
+  input:focus-visible,textarea:focus-visible,select:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:var(--wrap);
+    margin-inline:auto;
+    padding-inline:var(--gutter);
+  }
+
+  /* ---------- views / hash routing ---------- */
+  .view{display:none;}
+  .view.is-active{display:block;}
+
+  /* ---------- cropped logo (transparent PNG) ---------- */
+  .logo{
+    display:block;
+    overflow:hidden;
+    position:relative;
+  }
+  .logo > img{
+    position:absolute;
+    height:auto;
+    max-width:none;
+  }
+  /* horizontal logo: source 1080x1080, content x118-964 y440-638, padded 106-976 / 428-650 */
+  .logo--horizontal{
+    width:100%;
+    aspect-ratio:870 / 222;
+  }
+  .logo--horizontal > img{
+    width:124.14%;
+    left:-12.18%;
+    top:-192.79%;
+  }
+  /* stacked logo: source 1254x1254, content x268-986 y380-874, padded 252-1002 / 364-890 */
+  .logo--stacked{
+    width:100%;
+    aspect-ratio:750 / 526;
+  }
+  .logo--stacked > img{
+    width:167.2%;
+    left:-33.6%;
+    top:-69.2%;
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:30;
+    background:rgba(250,248,245,0.97);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top);
+  }
+  .header-in{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding-block:13px;
+  }
+  .brand{
+    display:block;
+    width:min(150px,44vw);
+    text-decoration:none;
+    flex:0 1 auto;
+  }
+  .header-nav{
+    display:none;
+    align-items:center;
+    gap:18px;
+    margin-left:auto;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:0.01em;
+    color:var(--ink-2);
+  }
+  .header-nav a{
+    text-decoration:none;
+    padding-block:6px;
+    border-bottom:1px solid transparent;
+    white-space:nowrap;
+    transition:border-color .18s ease,color .18s ease;
+  }
+  .header-nav a:hover,.header-nav a:focus-visible{
+    color:var(--ink);
+    border-bottom-color:var(--ink);
+  }
+  .header-nav a[aria-current="true"]{
+    color:var(--ink);
+    border-bottom-color:var(--ink);
+  }
+  .header-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:13px 15px;
+    min-height:44px;
+    border:1px solid var(--ink);
+    border-radius:3px;
+    white-space:nowrap;
+    transition:background .18s ease,color .18s ease;
+  }
+  .header-link:hover,.header-link:focus-visible{background:var(--ink);color:var(--bg);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:18px 0 46px;}
+  .hero-grid{
+    display:grid;
+    grid-template-areas:"figure" "copy";
+    gap:26px;
+  }
+  .hero-copy{grid-area:copy;}
+  .hero-figure{grid-area:figure;}
+  .dateline{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:0.02em;
+    color:var(--ink-2);
+  }
+  .dateline::before{
+    content:"";
+    width:26px;
+    height:1px;
+    background:var(--ink-2);
+    flex:0 0 auto;
+  }
+  .hero h1{
+    margin-top:16px;
+    font-size:clamp(42px,12.4vw,70px);
+    line-height:0.98;
+    letter-spacing:-0.028em;
+    max-width:14ch;
+    text-wrap:balance;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+  }
+  .hero .lede{
+    margin-top:20px;
+    max-width:46ch;
+    font-size:clamp(15px,4.1vw,17px);
+    line-height:1.62;
+    color:var(--ink-2);
+  }
+  .hero .lede strong{color:var(--ink);font-weight:600;}
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:26px;
+  }
+  @media (max-width:520px){
+    .hero-actions{flex-direction:column;gap:9px;}
+    .hero-actions .btn{width:100%;}
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 26px;
+    border-radius:3px;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:0.01em;
+    text-decoration:none;
+    border:1px solid var(--ink);
+    min-height:50px;
+    transition:transform .15s ease,background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .btn:active{transform:scale(0.988);}
+  .btn--solid{background:var(--accent);color:var(--on-dark);border-color:var(--accent);}
+  .btn--solid:hover,.btn--solid:focus-visible{background:var(--accent-2);border-color:var(--accent-2);}
+  .btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink);}
+  .btn--ghost:hover,.btn--ghost:focus-visible{background:rgba(26,26,26,0.05);}
+
+  .hero-facts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 18px;
+    margin-top:30px;
+    padding-top:15px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--ink-2);
+  }
+  .hero-facts li{display:inline-flex;align-items:center;white-space:nowrap;}
+
+  /* On phones the photo opens the page as a full-bleed banner, so the
+     headline and buttons follow it without the picture dropping below
+     the buttons. On wide screens it returns to the right column. */
+  .hero-figure{
+    margin:0 calc(var(--gutter) * -1);
+  }
+  .hero-figure img{
+    width:100%;
+    height:auto;
+    aspect-ratio:16 / 10;
+    object-fit:cover;
+    border-radius:0;
+    background:var(--paper-2);
+  }
+  .hero-figure figcaption{
+    display:none;
+    margin-top:10px;
+    padding-inline:var(--gutter);
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:13px;
+    color:var(--ink-2);
+    letter-spacing:0;
+  }
+
+  /* ---------- home: 4 big menu cards ---------- */
+  .menu-band{padding:10px 0 8px;}
+  .menu-band .wrap{
+    border-top:1px solid var(--ink);
+    padding-top:26px;
+  }
+  .menu-head{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .menu-head h2{
+    font-size:clamp(28px,7.4vw,42px);
+    line-height:1.05;
+    text-wrap:balance;
+  }
+  .menu-head p{
+    color:var(--ink-2);
+    font-size:14.5px;
+    line-height:1.62;
+    max-width:58ch;
+  }
+  .menu-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+    min-width:0;
+  }
+  .menu-card{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    text-decoration:none;
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .menu-card:hover,.menu-card:focus-visible{
+    border-color:var(--ink);
+    box-shadow:0 10px 26px -18px rgba(26,26,26,0.35);
+  }
+  .menu-card:active{transform:scale(0.996);}
+  .menu-card-media{
+    margin:0;
+    aspect-ratio:16 / 9;
+    overflow:hidden;
+    background:var(--paper-2);
+    border-bottom:1px solid var(--line);
+  }
+  .menu-card-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .6s ease;
+  }
+  .menu-card:hover .menu-card-media img{transform:scale(1.025);}
+  .menu-card-body{
+    padding:18px 18px 17px;
+    display:flex;
+    flex-direction:column;
+    flex:1 1 auto;
+    min-width:0;
+  }
+  .menu-num{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:14px;
+    color:var(--ink-3);
+    letter-spacing:0;
+    line-height:1;
+  }
+  .menu-card h3{
+    margin-top:8px;
+    font-size:clamp(25px,6.6vw,32px);
+    line-height:1.08;
+    letter-spacing:-0.018em;
+    text-wrap:balance;
+  }
+  .menu-card p{
+    margin-top:11px;
+    margin-bottom:18px;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink-2);
+  }
+  .menu-cta{
+    margin-top:auto;
+    padding-top:13px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.01em;
+    color:var(--ink);
+  }
+  .menu-cta .arrow{
+    font-size:16px;
+    font-weight:400;
+    line-height:1;
+    transition:transform .18s ease;
+  }
+  .menu-card:hover .menu-cta .arrow{transform:translateX(4px);}
+
+  /* ---------- section headers ---------- */
+  .section-head{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:24px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,7.4vw,42px);
+    line-height:1.05;
+    text-wrap:balance;
+  }
+  .section-head p{
+    color:var(--ink-2);
+    font-size:14.5px;
+    line-height:1.62;
+    max-width:54ch;
+  }
+
+  /* ---------- pillars ---------- */
+  .pillars{padding:52px 0 8px;}
+  .pillar-grid{
+    display:grid;
+    border-top:1px solid var(--ink);
+  }
+  .pillar{
+    display:grid;
+    grid-template-columns:34px 1fr;
+    gap:2px 12px;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .pillar .num{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink-3);
+    padding-top:5px;
+    letter-spacing:0;
+  }
+  .pillar h3{
+    font-size:22px;
+    letter-spacing:-0.012em;
+  }
+  .pillar p{
+    grid-column:2;
+    margin-top:7px;
+    color:var(--ink-2);
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  /* ---------- includes ---------- */
+  .includes{padding:44px 0 8px;}
+  .incl-grid{
+    display:grid;
+    border-top:1px solid var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .incl{padding:20px 0 22px;}
+  .incl + .incl{border-top:1px solid var(--line);}
+  .incl h3{
+    font-family:var(--font-ui);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .incl h3.ok{color:var(--accent);}
+  .incl h3.no{color:var(--ink-3);}
+  .incl li{
+    display:flex;
+    gap:10px;
+    font-size:14.5px;
+    line-height:1.5;
+    padding:5px 0;
+    color:var(--ink);
+  }
+  .incl li .ic{flex:0 0 auto;font-weight:600;}
+  .incl li .ic.ok{color:var(--accent);}
+  .incl li .ic.no{color:var(--ink-3);}
+  .incl-note{
+    font-size:12px;
+    color:var(--ink-3);
+    line-height:1.55;
+    margin-top:10px;
+  }
+
+  /* ---------- category view ---------- */
+  .cat-view{padding:8px 0 30px;}
+  .back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    min-height:44px;
+    padding-block:6px;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.01em;
+    color:var(--ink-2);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:color .16s ease,border-color .16s ease;
+  }
+  .back-link:hover,.back-link:focus-visible{color:var(--ink);border-bottom-color:var(--ink);}
+
+  .cat-tabs{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    margin:4px calc(var(--gutter) * -1) 0;
+    padding:0 var(--gutter) 3px;
+    min-width:0;
+  }
+  .cat-tabs::-webkit-scrollbar{display:none;}
+  .cat-tab{
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:10px 14px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    background:var(--bg);
+    color:var(--ink-2);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.005em;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:border-color .16s ease,color .16s ease,background .16s ease;
+  }
+  .cat-tab:hover,.cat-tab:focus-visible{border-color:var(--ink);color:var(--ink);}
+  .cat-tab[aria-current="true"]{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:var(--on-dark);
+  }
+
+  .cat-head{
+    margin-top:22px;
+    padding-top:22px;
+    border-top:1px solid var(--ink);
+  }
+  .cat-head h1{
+    margin-top:14px;
+    font-size:clamp(34px,9.6vw,56px);
+    line-height:1.0;
+    letter-spacing:-0.024em;
+    max-width:19ch;
+    text-wrap:balance;
+  }
+  .cat-desc{
+    margin-top:16px;
+    font-size:14.5px;
+    line-height:1.65;
+    color:var(--ink-2);
+    max-width:60ch;
+  }
+
+  .cat-layout{
+    display:grid;
+    gap:24px;
+    align-items:start;
+    margin-top:26px;
+    min-width:0;
+  }
+  .cat-main{min-width:0;}
+
+  /* ---------- tour cards ---------- */
+  .tour-list-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--ink);
+    margin-bottom:11px;
+  }
+  .tour-list-head .title{
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.2;
+  }
+  .tour-list-head .hint{
+    font-size:11.5px;
+    color:var(--ink-3);
+    white-space:nowrap;
+  }
+  .tour-list{display:grid;gap:10px;min-width:0;}
+
+  .tour{
+    position:relative;
+    min-width:0;
+    border:1px solid var(--line);
+    border-radius:3px;
+    background:var(--bg);
+    transition:border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  }
+  .tour:hover{border-color:var(--line-strong);}
+  .tour.is-selected{
+    border-color:var(--ink);
+    background:#fff;
+    box-shadow:0 0 0 1px var(--ink);
+  }
+  .tour-pick{display:block;cursor:pointer;}
+  .tour-pick input{
+    position:absolute;
+    opacity:0;
+    width:1px;height:1px;
+    margin:0;
+  }
+  .tour:not(.is-selected) .tour-body{
+    grid-template-columns:18px minmax(0,1fr);
+    align-items:center;
+    padding:12px 13px;
+  }
+  .tour:not(.is-selected) .radio{margin-top:0;}
+  .tour:not(.is-selected) .tour-thumb,
+  .tour:not(.is-selected) .tour-sub,
+  .tour:not(.is-selected) .tour-desc,
+  .tour:not(.is-selected) .itin,
+  .tour:not(.is-selected) .tour-incl,
+  .tour:not(.is-selected) .tags{display:none;}
+  .tour-body{
+    display:grid;
+    grid-template-columns:18px 72px minmax(0,1fr);
+    align-items:start;
+    gap:11px;
+    padding:11px;
+  }
+  .tour-body--noimg{grid-template-columns:18px minmax(0,1fr);}
+  .tour-pick input:focus-visible + .tour-body{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+    border-radius:2px;
+  }
+  .tour-thumb{
+    display:block;
+    aspect-ratio:4 / 3;
+    overflow:hidden;
+    border-radius:2px;
+    background:var(--paper-2);
+    margin-top:3px;
+  }
+  .tour-thumb img{
+    width:100%;height:100%;
+    object-fit:cover;
+  }
+  .radio{
+    width:18px;height:18px;
+    border-radius:50%;
+    border:1.5px solid var(--line-strong);
+    margin-top:4px;
+    position:relative;
+    flex:0 0 auto;
+    background:#fff;
+  }
+  .tour-pick input:checked + .tour-body .radio{
+    border-color:var(--ink);
+    background:var(--ink);
+  }
+  .tour-pick input:checked + .tour-body .radio::after{
+    content:"";
+    position:absolute;
+    left:4.5px;top:4px;
+    width:7px;height:3.5px;
+    border-left:1.7px solid #fff;
+    border-bottom:1.7px solid #fff;
+    transform:rotate(-45deg);
+  }
+  .tour-text{display:block;min-width:0;}
+  .tour-top{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:1px 10px;
+  }
+  .tour-title{
+    font-family:var(--font-display);
+    display:block;
+    font-weight:500;
+    font-size:18px;
+    letter-spacing:-0.01em;
+    line-height:1.2;
+  }
+  .tour-sub{
+    font-family:var(--font-ui);
+    font-weight:500;
+    font-size:12px;
+    color:var(--ink-2);
+    letter-spacing:0;
+  }
+  .tour-desc{
+    display:block;
+    font-size:13.5px;
+    color:var(--ink-2);
+    margin-top:4px;
+    line-height:1.5;
+  }
+  .tour-price{
+    font-size:11px;
+    font-weight:600;
+    color:var(--ink-3);
+    letter-spacing:0;
+    white-space:nowrap;
+    margin-left:auto;
+  }
+  .tour-price b{
+    font-family:var(--font-display);
+    font-size:16px;
+    font-weight:500;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .itin{
+    display:block;
+    margin-top:9px;
+    padding-top:8px;
+    border-top:1px solid var(--line);
+  }
+  .itin-label{
+    display:block;
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    margin-bottom:3px;
+  }
+  .itin-list{
+    display:block;
+    font-size:12.5px;
+    line-height:1.5;
+    color:var(--ink-2);
+  }
+  .tour-incl{
+    display:grid;
+    gap:3px;
+    margin-top:9px;
+    padding-top:8px;
+    border-top:1px solid var(--line);
+  }
+  .tour-incl span{
+    display:flex;
+    gap:7px;
+    font-size:12.5px;
+    line-height:1.45;
+    color:var(--ink-2);
+  }
+  .tour-incl b{
+    color:var(--accent);
+    font-weight:700;
+    flex:0 0 auto;
+  }
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:3px 12px;
+    margin-top:8px;
+  }
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.005em;
+    color:var(--ink-2);
+  }
+  .tag--ok{color:var(--accent);}
+
+  /* destino sub-option (Alrededores) */
+  .destino{
+    display:none;
+    margin:0 11px 11px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:12px 12px 4px;
+    background:var(--bg);
+  }
+  .destino.is-visible{display:block;}
+  .destino-label{
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    margin-bottom:2px;
+  }
+  .destino-opts{display:block;}
+  .destino-opt{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    font-weight:500;
+    line-height:1.4;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+    min-height:44px;
+  }
+  .destino-opt:last-child{border-bottom:0;}
+  .destino-opt input{
+    -webkit-appearance:none;
+    appearance:none;
+    width:16px;height:16px;margin:0;flex:0 0 auto;
+    border-radius:50%;
+    border:1.5px solid var(--line-strong);
+    background:#fff;
+    position:relative;
+  }
+  .destino-opt input:checked{
+    border-color:var(--ink);
+    background:var(--ink);
+    box-shadow:inset 0 0 0 3px var(--bg);
+  }
+  .destino-opt:has(input:checked) span{font-weight:700;color:var(--ink);}
+  .destino-opt span{color:var(--ink-2);}
+
+  /* ---------- quote panel (dark forest) ---------- */
+  .quote-panel{
+    background:var(--accent);
+    color:var(--on-dark);
+    border-radius:var(--radius);
+    padding:24px 20px;
+    min-width:0;
+  }
+  .quote-panel a:focus-visible,.quote-panel button:focus-visible,
+  .quote-panel summary:focus-visible,.quote-panel input:focus-visible,
+  .quote-panel textarea:focus-visible,.quote-panel select:focus-visible{
+    outline-color:var(--on-dark);
+  }
+  .quote-label{
+    font-family:var(--font-ui);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--on-dark-3);
+  }
+  .quote-subject{
+    font-family:var(--font-display);
+    font-size:23px;
+    font-weight:500;
+    margin-top:9px;
+    color:var(--on-dark);
+    line-height:1.2;
+    letter-spacing:-0.012em;
+  }
+  .quote-meta{
+    font-size:12.5px;
+    color:var(--on-dark-2);
+    margin-top:5px;
+  }
+  .price-rows{
+    margin-top:17px;
+    border-top:1px solid rgba(250,248,245,0.24);
+  }
+  .price-row{
+    background:transparent;
+    padding:15px 0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom:1px solid rgba(250,248,245,0.16);
+  }
+  .price-row .method{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:2px;
+    min-width:0;
+  }
+  .price-row .method b{
+    font-family:var(--font-ui);
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--on-dark);
+    letter-spacing:-0.005em;
+  }
+  .price-row .method small{
+    font-size:11px;
+    color:var(--on-dark-3);
+  }
+  .badge{
+    display:inline-block;
+    font-family:var(--font-ui);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:var(--on-dark);
+    color:var(--accent);
+    border-radius:2px;
+    padding:2px 6px;
+    margin-top:2px;
+  }
+  .price-row .amount{
+    text-align:right;
+    white-space:nowrap;
+  }
+  .price-row .amount strong{
+    display:block;
+    font-family:var(--font-display);
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+  }
+  .price-row .amount span{
+    font-size:11px;
+    color:var(--on-dark-3);
+    display:block;
+    margin-top:2px;
+  }
+  .per-person{
+    margin-top:14px;
+    font-size:12.5px;
+    color:var(--on-dark-2);
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:4px;
+  }
+  .per-person b{
+    color:var(--on-dark);
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:16px;
+    letter-spacing:-0.01em;
+  }
+  .custom-quote{
+    margin-top:17px;
+    border:1px solid rgba(250,248,245,0.28);
+    border-radius:3px;
+    padding:16px 15px;
+    display:none;
+    background:rgba(250,248,245,0.045);
+  }
+  .custom-quote.is-visible{display:block;}
+  .custom-quote strong{
+    display:block;
+    font-family:var(--font-display);
+    font-size:18px;
+    line-height:1.3;
+    font-weight:500;
+  }
+  .custom-quote > span{
+    display:block;
+    font-size:12.5px;
+    color:var(--on-dark-2);
+    margin-top:7px;
+    line-height:1.55;
+  }
+  .quote-incl{
+    margin:11px 0 0;
+    padding:11px 0 0;
+    border-top:1px solid rgba(250,248,245,0.16);
+    display:grid;
+    gap:4px;
+  }
+  .quote-incl li{
+    display:flex;
+    gap:8px;
+    font-size:12px;
+    line-height:1.5;
+    color:var(--on-dark-2);
+  }
+  .quote-incl li b{color:var(--on-dark);font-weight:700;flex:0 0 auto;}
+  .quote-note{
+    margin-top:14px;
+    font-size:11px;
+    line-height:1.55;
+    color:var(--on-dark-3);
+  }
+
+  /* steps inside the dark quote panel */
+  .psteps{
+    margin-top:20px;
+    border-top:1px solid rgba(250,248,245,0.24);
+  }
+  .step{
+    border-bottom:1px solid var(--line);
+    padding-bottom:22px;
+    margin-bottom:22px;
+  }
+  .step:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0;}
+  .quote-panel .step{
+    border-bottom-color:rgba(250,248,245,0.16);
+    padding:16px 0;
+    margin:0;
+  }
+  .quote-panel .step:last-child{padding-bottom:2px;}
+  .step-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:13px;
+  }
+  .step-head .n{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:14px;
+    color:var(--ink-3);
+    letter-spacing:0;
+  }
+  .step-head .title{
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  .step-head .hint{
+    margin-left:auto;
+    font-size:11.5px;
+    color:var(--ink-3);
+    white-space:nowrap;
+  }
+  .quote-panel .step-head .n{color:var(--on-dark-3);}
+  .quote-panel .step-head .title{color:var(--on-dark);}
+  .quote-panel .step-head .hint{color:var(--on-dark-3);}
+
+  /* date / select / textarea */
+  .date-row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+  }
+  input[type="date"],textarea,select{
+    font-family:var(--font-ui);
+    font-size:15px;
+    color:var(--ink);
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:12px 13px;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  input[type="date"]{
+    flex:1 1 170px;
+    width:auto;
+    min-height:48px;
+    -webkit-appearance:none;
+    appearance:none;
+    color-scheme:light;
+  }
+  select{
+    min-height:48px;
+    padding-right:38px;
+    -webkit-appearance:none;
+    appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);
+    background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;
+    background-size:5px 5px,5px 5px;
+    background-repeat:no-repeat;
+  }
+  input[type="date"]:focus,textarea:focus,select:focus{
+    outline:none;
+    border-color:var(--ink);
+    box-shadow:0 0 0 3px rgba(26,26,26,0.07);
+  }
+  textarea{
+    resize:vertical;
+    min-height:92px;
+    line-height:1.55;
+  }
+  textarea::placeholder{color:var(--ink-3);opacity:1;}
+
+  .quote-panel input[type="date"],
+  .quote-panel textarea,
+  .quote-panel select{
+    background-color:rgba(250,248,245,0.07);
+    border-color:rgba(250,248,245,0.26);
+    color:var(--on-dark);
+  }
+  .quote-panel input[type="date"]{
+    flex:1 1 auto;
+    width:100%;
+    color-scheme:dark;
+  }
+  .quote-panel select{
+    background-image:linear-gradient(45deg,transparent 50%,var(--on-dark-2) 50%),linear-gradient(135deg,var(--on-dark-2) 50%,transparent 50%);
+  }
+  .quote-panel select option{color:var(--ink);background:#fff;}
+  .quote-panel textarea::placeholder{color:var(--on-dark-3);opacity:1;}
+  .quote-panel input[type="date"]:focus,
+  .quote-panel textarea:focus,
+  .quote-panel select:focus{
+    border-color:var(--on-dark);
+    box-shadow:0 0 0 3px rgba(250,248,245,0.14);
+  }
+  .quote-panel input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:0.8;}
+
+  .date-human{
+    margin-top:10px;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink-2);
+    line-height:1.4;
+  }
+  .quote-panel .date-human{color:var(--on-dark-2);}
+  .step-note{
+    font-size:12px;
+    color:var(--ink-3);
+    line-height:1.55;
+    margin-top:9px;
+    max-width:54ch;
+  }
+  .quote-panel .step-note{color:var(--on-dark-3);}
+
+  /* stepper */
+  .stepper{
+    display:grid;
+    grid-template-columns:46px minmax(0,1fr) 46px;
+    align-items:stretch;
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:3px;
+    max-width:240px;
+    overflow:hidden;
+  }
+  .stepper button{
+    width:46px;height:46px;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    font-size:20px;
+    font-weight:500;
+    line-height:1;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition:background .15s ease,opacity .15s ease;
+  }
+  .stepper button:first-child{border-right:1px solid var(--line);}
+  .stepper button:last-child{border-left:1px solid var(--line);}
+  .stepper button:hover:not(:disabled){background:var(--paper-2);}
+  .stepper button:disabled{opacity:.35;cursor:not-allowed;}
+  .stepper .pax-center{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1px;
+    padding:4px 0;
+  }
+  .stepper input[type="number"]{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:inherit;
+    font-family:var(--font-display);
+    font-size:21px;
+    font-weight:500;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    text-align:center;
+    padding:0;
+    margin:0;
+    outline:none;
+    -moz-appearance:textfield;
+  }
+  .stepper input[type="number"]::-webkit-outer-spin-button,
+  .stepper input[type="number"]::-webkit-inner-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+  }
+  .stepper:focus-within{
+    box-shadow:0 0 0 2px rgba(250,248,245,0.35);
+  }
+  .stepper .unit{
+    font-family:var(--font-ui);
+    font-size:9.5px;
+    font-weight:600;
+    color:var(--ink-3);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    display:block;
+  }
+  .quote-panel .stepper{
+    background:rgba(250,248,245,0.07);
+    border-color:rgba(250,248,245,0.26);
+  }
+  .quote-panel .stepper button:first-child{border-right-color:rgba(250,248,245,0.26);}
+  .quote-panel .stepper button:last-child{border-left-color:rgba(250,248,245,0.26);}
+  .quote-panel .stepper button:hover:not(:disabled){background:rgba(250,248,245,0.12);}
+  .quote-panel .stepper .unit{color:var(--on-dark-3);}
+
+  .vip-hint{
+    display:none;
+    margin-top:11px;
+    font-size:12px;
+    line-height:1.55;
+    color:var(--ink-2);
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:11px 12px;
+  }
+  .vip-hint.is-visible{display:block;}
+  .vip-hint strong{color:var(--ink);font-weight:600;}
+  .vip-hint a{font-weight:700;color:var(--ink);text-underline-offset:2px;}
+  .quote-panel .vip-hint{
+    background:rgba(250,248,245,0.06);
+    border-color:rgba(250,248,245,0.2);
+    color:var(--on-dark-2);
+  }
+  .quote-panel .vip-hint strong{color:var(--on-dark);}
+  .quote-panel .vip-hint a{color:var(--on-dark);}
+
+  .wa-btn{
+    margin-top:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--on-dark);
+    color:var(--accent);
+    border-radius:3px;
+    padding:16px 20px;
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:0.005em;
+    text-decoration:none;
+    min-height:54px;
+    transition:transform .15s ease,background .18s ease;
+  }
+  .wa-btn:hover,.wa-btn:focus-visible{background:#EDE7DC;}
+  .wa-btn:active{transform:scale(0.988);}
+  .wa-btn svg{width:19px;height:19px;flex:0 0 auto;}
+  .wa-sub{
+    text-align:center;
+    font-size:11px;
+    color:var(--on-dark-3);
+    margin-top:9px;
+  }
+
+  details.preview{
+    margin-top:16px;
+    border-top:1px solid rgba(250,248,245,0.16);
+    padding-top:13px;
+  }
+  details.preview summary{
+    cursor:pointer;
+    font-size:11.5px;
+    color:var(--on-dark-2);
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    user-select:none;
+    line-height:1.45;
+    padding-block:3px;
+    min-height:32px;
+  }
+  details.preview summary::-webkit-details-marker{display:none;}
+  details.preview summary::after{
+    content:"+";
+    margin-left:auto;
+    font-size:15px;
+    line-height:1;
+    color:var(--on-dark-2);
+  }
+  details.preview[open] summary::after{content:"–";}
+  details.preview pre{
+    margin:11px 0 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px;
+    line-height:1.65;
+    color:#D8D3C8;
+    background:rgba(250,248,245,0.05);
+    border:1px solid rgba(250,248,245,0.14);
+    border-radius:3px;
+    padding:12px;
+    white-space:pre-wrap;
+    word-break:break-word;
+    max-height:300px;
+    overflow:auto;
+  }
+
+  /* ---------- how ---------- */
+  .strip{padding:44px 0 8px;}
+  .how-grid{
+    display:grid;
+    border-top:1px solid var(--ink);
+  }
+  .how{
+    padding:20px 0 22px;
+    border-bottom:1px solid var(--line);
+  }
+  .how .n{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink-3);
+  }
+  .how h3{
+    font-size:22px;
+    margin-top:6px;
+  }
+  .how p{
+    font-size:14px;
+    color:var(--ink-2);
+    margin-top:8px;
+    line-height:1.6;
+  }
+
+  /* ---------- footer ---------- */
+  .site-footer{
+    margin-top:56px;
+    background:var(--accent);
+    color:var(--on-dark);
+    padding:40px 0 calc(28px + env(safe-area-inset-bottom));
+  }
+  .footer-top{
+    display:grid;
+    gap:28px;
+  }
+  .footer-logo{
+    width:min(128px,42vw);
+  }
+  .footer-logo .logo > img{filter:invert(1);opacity:0.94;}
+  .footer-tagline{
+    font-size:12.5px;
+    color:var(--on-dark-2);
+    margin-top:14px;
+    line-height:1.6;
+  }
+  .footer-tagline strong{color:var(--on-dark);font-weight:600;}
+  .footer-col h4{
+    font-family:var(--font-ui);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--on-dark-3);
+    margin-bottom:10px;
+  }
+  .footer-col a{
+    display:inline-block;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    padding-block:4px;
+    min-height:32px;
+    color:var(--on-dark);
+    border-bottom:1px solid transparent;
+    transition:border-color .16s ease;
+  }
+  .footer-col a:hover,.footer-col a:focus-visible{border-bottom-color:var(--on-dark);}
+  .footer-col p{
+    font-size:12.5px;
+    color:var(--on-dark-2);
+    line-height:1.65;
+    max-width:34ch;
+    margin-top:9px;
+  }
+  .footer-legal{
+    margin-top:28px;
+    border-top:1px solid rgba(250,248,245,0.16);
+    padding-top:16px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 18px;
+    font-size:11px;
+    color:var(--on-dark-3);
+    line-height:1.55;
+  }
+  .site-footer a:focus-visible{outline:2px solid var(--on-dark);outline-offset:3px;}
+
+  /* ---------- sticky mobile bar ---------- */
+  .mobile-bar{
+    display:none;
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:40;
+    background:rgba(250,248,245,0.97);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    align-items:center;
+    gap:12px;
+  }
+  .mobile-bar.is-visible{display:flex;}
+  @media (max-width:919px){
+    body{padding-bottom:calc(28px + env(safe-area-inset-bottom));}
+    body[data-view="category"]{padding-bottom:calc(98px + env(safe-area-inset-bottom));}
+  }
+  .mb-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto;}
+  .mb-label{
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+  }
+  .mb-price{
+    font-family:var(--font-display);
+    font-size:21px;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    white-space:nowrap;
+  }
+  .mb-sub{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mb-btn{
+    margin-left:auto;
+    background:var(--accent);
+    color:var(--on-dark);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.01em;
+    padding:12px 18px;
+    border-radius:3px;
+    min-height:46px;
+    display:inline-flex;
+    align-items:center;
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .mb-btn:active{background:var(--accent-2);}
+  @media (max-width:360px){
+    .mb-price{font-size:18px;}
+    .mb-btn{padding:11px 13px;font-size:12.5px;}
+  }
+
+  /* ---------- small phones ---------- */
+  @media (max-width:389px){
+    :root{--gutter:18px;}
+    .tour-body{grid-template-columns:17px 56px minmax(0,1fr);gap:9px;padding:10px;}
+    .tour:not(.is-selected) .tour-body{grid-template-columns:17px minmax(0,1fr);padding:11px 12px;}
+    .tour-body--noimg{grid-template-columns:17px minmax(0,1fr);}
+    .tour-title{font-size:16px;}
+    .menu-card-body{padding:16px 15px 15px;}
+  }
+
+  /* ---------- wide ---------- */
+  @media (min-width:760px){
+    .header-in{padding-block:16px;}
+    .brand{width:178px;}
+    .header-nav{display:flex;}
+    .menu-grid{grid-template-columns:1fr 1fr;gap:20px;}
+    .menu-card-body{padding:22px 24px 20px;}
+    .cat-tabs{margin:8px 0 0;padding:0;}
+    .pillar-grid{grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);}
+    .pillar{border-bottom:0;border-right:1px solid var(--line);padding:24px 24px 26px;}
+    .pillar:first-child{padding-left:0;}
+    .pillar:last-child{border-right:0;padding-right:0;}
+    .incl-grid{grid-template-columns:1fr 1fr;}
+    .incl{padding:22px 0 24px;}
+    .incl + .incl{border-top:0;border-left:1px solid var(--line);padding-left:34px;}
+    .how-grid{grid-template-columns:repeat(3,1fr);}
+    .how{border-bottom:0;border-right:1px solid var(--line);padding:22px 24px 24px;}
+    .how:first-child{padding-left:0;}
+    .how:last-child{border-right:0;padding-right:0;}
+    .footer-top{grid-template-columns:1.3fr 1fr 1fr;align-items:start;gap:36px;}
+    .quote-panel{padding:26px 24px;}
+    .tour-body{grid-template-columns:19px 88px minmax(0,1fr);gap:13px;padding:12px;}
+    .tour:not(.is-selected) .tour-body{grid-template-columns:19px minmax(0,1fr);padding:13px 14px;}
+    .tour-body--noimg{grid-template-columns:19px minmax(0,1fr);}
+  }
+
+  @media (min-width:920px){
+    .mobile-bar{display:none !important;}
+    .header-nav{gap:26px;font-size:12.5px;}
+    .hero{padding:44px 0 78px;}
+    .hero-grid{
+      grid-template-areas:"copy figure";
+      grid-template-columns:minmax(0,1.06fr) minmax(0,0.94fr);
+      gap:60px;
+      align-items:center;
+    }
+    .hero h1{font-size:clamp(60px,6.4vw,92px);}
+    .hero-figure{margin:0;}
+    .hero-figure img{aspect-ratio:4 / 4.9;border-radius:2px;}
+    .hero-figure figcaption{display:block;padding-inline:0;}
+    .menu-band{padding:20px 0 10px;}
+    .menu-head{flex-direction:row;align-items:baseline;justify-content:space-between;gap:30px;}
+    .menu-head p{text-align:right;max-width:40ch;}
+    .menu-grid{gap:24px;}
+    .cat-layout{
+      grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
+      gap:28px;
+    }
+    .quote-panel{
+      position:sticky;
+      top:82px;
+    }
+    .price-row .amount strong{font-size:27px;}
+    .pillars{padding:70px 0 10px;}
+    .includes{padding:54px 0 10px;}
+    .cat-view{padding:14px 0 36px;}
+    .cat-head{margin-top:26px;padding-top:28px;}
+    .cat-layout{margin-top:32px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+    .menu-card:hover .menu-card-media img{transform:none;}
+  }
+</style>
+</head>
+<body data-view="home">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#/" aria-label="Som Travel Korea, inicio">
+      <span class="logo logo--horizontal">
+        <img src="logo-horizontal.png" alt="Som Travel Korea" width="1080" height="1080">
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Experiencias">
+      <a href="#/tours" data-nav="tours">Tours privados</a>
+      <a href="#/paquetes" data-nav="paquetes">Paquetes</a>
+      <a href="#/belleza" data-nav="belleza">Belleza</a>
+      <a href="#/medida" data-nav="medida">A medida</a>
+    </nav>
+    <a class="header-link" href="#/medida">Cotizar</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ══════════════ HOME ══════════════ -->
+  <div class="view is-active" id="view-home">
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="dateline">Seúl y alrededores · Corea del Sur</p>
+          <h1>Descubre Corea como un local, <em>en tu idioma.</em></h1>
+          <p class="lede">Tours privados en español con <strong>rutas fijas ya curadas y entradas incluidas</strong>, diseñados por <strong>@somencorea</strong> y operados por nuestro equipo de guías locales seleccionados.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn--solid" href="#/tours">Ver tours privados</a>
+            <a class="btn btn--ghost" href="#/medida">Solicitar cotización</a>
+          </div>
+
+          <ul class="hero-facts">
+            <li>Grupos de 1 a 8 personas</li>
+            <li>Entradas incluidas</li>
+            <li>Tarjeta o transferencia</li>
+          </ul>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="img-hero.jpg" alt="Pabellón del palacio Gyeongbokgung al atardecer, con montañas al fondo, Seúl" width="800" height="1066" fetchpriority="high">
+          <figcaption>Palacio Gyeongbokgung · Seúl</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="menu-band" id="experiencias" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="menu-head">
+          <h2 id="menu-title">Elige tu experiencia</h2>
+          <p>Cuatro menús, cada uno con sus propios tours. Entra en el que te interese, compara las opciones y consulta el que elijas por WhatsApp.</p>
+        </div>
+
+        <div class="menu-grid">
+          <a class="menu-card" href="#/tours" data-open="tours">
+            <figure class="menu-card-media">
+              <img src="img-tradicional.jpg" alt="Calle de casas hanok en Bukchon, Seúl" width="1000" height="562" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <span class="menu-num" aria-hidden="true">01</span>
+              <h3>Tours privados de un día</h3>
+              <p>Descubre Seúl y sus alrededores con un guía local en español. Elige la ruta según tus intereses y disfruta el día a tu ritmo.</p>
+              <span class="menu-cta"><span>Ver tours privados</span><span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="menu-card" href="#/paquetes" data-open="paquetes">
+            <figure class="menu-card-media">
+              <img src="img-paquetes.jpg" alt="Observatorio de Cheomseongdae en Gyeongju al atardecer" width="1000" height="562" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <span class="menu-num" aria-hidden="true">02</span>
+              <h3>Paquetes completos en Corea</h3>
+              <p>Viajes de varios días por Corea con todo organizado: Seúl, Gyeongju, Busan o Jeju, con guía privado en español y entradas incluidas.</p>
+              <span class="menu-cta"><span>Ver paquetes</span><span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="menu-card" href="#/belleza" data-open="belleza">
+            <figure class="menu-card-media">
+              <img src="img-belleza.jpg" alt="Estantería de cosméticos coreanos en una tienda minimalista de Seúl" width="1000" height="562" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <span class="menu-num" aria-hidden="true">03</span>
+              <h3>Belleza en Corea con acompañamiento en español</h3>
+              <p>Te acompañamos a consultas dermatológicas y diagnóstico de piel, y también a descubrir y comprar cosméticos coreanos. Todo en español.</p>
+              <span class="menu-cta"><span>Consultar opciones</span><span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="menu-card" href="#/medida" data-open="medida">
+            <figure class="menu-card-media">
+              <img src="img-custom.jpg" alt="Costa de la Isla de Jeju al atardecer" width="1000" height="562" loading="lazy">
+            </figure>
+            <div class="menu-card-body">
+              <span class="menu-num" aria-hidden="true">04</span>
+              <h3>Viajes a medida</h3>
+              <p>Diseñamos viajes de varios días según tus fechas, tu ritmo y tus intereses. Para parejas, familias, grupos privados y agencias.</p>
+              <span class="menu-cta"><span>Ver itinerarios</span><span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="why-title">Por qué viajar con nosotros</h2>
+          <p>Som Travel Korea es una agencia pequeña: conocemos a cada guía y cuidamos cada detalle, sin catálogos gigantes ni grupos de cincuenta personas.</p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar">
+            <span class="num" aria-hidden="true">01</span>
+            <h3>100% en español</h3>
+            <p>Guías locales con fluidez real y trato cercano. Nada de traducciones automáticas ni pausas incómodas.</p>
+          </article>
+          <article class="pillar">
+            <span class="num" aria-hidden="true">02</span>
+            <h3>Sin trampas turísticas</h3>
+            <p>Cafés, mercados y barrios que visitamos los coreanos. Te llevamos a los sitios que recomendaríamos a un amigo.</p>
+          </article>
+          <article class="pillar">
+            <span class="num" aria-hidden="true">03</span>
+            <h3>A tu ritmo</h3>
+            <p>Ideal para parejas, amigos o familias con niños. Paramos cuando quieres, comemos donde te apetece y no corremos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="includes" id="incluye" aria-labelledby="incluye-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="incluye-title">Qué incluye tu tour</h2>
+          <p>Cada tour sigue una ruta curada, con las entradas de los lugares del itinerario ya incluidas. En los viajes de varios días también organizamos traslados y alojamiento.</p>
+        </div>
+        <div class="incl-grid">
+          <div class="incl">
+            <h3 class="ok">Incluido</h3>
+            <ul>
+              <li><span class="ic ok" aria-hidden="true">✓</span><span>Guía privado en español</span></li>
+              <li><span class="ic ok" aria-hidden="true">✓</span><span>Entradas a los lugares del itinerario</span></li>
+              <li><span class="ic ok" aria-hidden="true">✓</span><span>Ruta fija curada</span></li>
+            </ul>
+          </div>
+          <div class="incl">
+            <h3 class="no">No incluido</h3>
+            <ul>
+              <li><span class="ic no" aria-hidden="true">–</span><span>Comidas y bebidas</span></li>
+              <li><span class="ic no" aria-hidden="true">–</span><span>Transporte público (o vehículo privado según opción)</span></li>
+            </ul>
+            <p class="incl-note">Comes donde tú elijas y pagas en el momento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" id="como" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="how-title">Cómo funciona</h2>
+        </div>
+        <div class="how-grid">
+          <article class="how">
+            <span class="n">Paso 01</span>
+            <h3>Elige y escríbenos</h3>
+            <p>Entra en un menú, elige tu tour y envíanos el resumen por WhatsApp. Si lo prefieres, cuéntanos tu idea en dos líneas.</p>
+          </article>
+          <article class="how">
+            <span class="n">Paso 02</span>
+            <h3>Recibe tu propuesta</h3>
+            <p>Te confirmamos la fecha, el guía en español y el itinerario cerrado del tour que hayas elegido.</p>
+          </article>
+          <article class="how">
+            <span class="n">Paso 03</span>
+            <h3>Confirma y disfruta</h3>
+            <p>Reserva con transferencia o tarjeta. El día del tour solo tienes que aparecer con ganas de caminar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ══════════════ CATEGORY VIEW ══════════════ -->
+  <div class="view" id="view-cat">
+
+    <section class="cat-view">
+      <div class="wrap">
+        <a class="back-link" href="#/" id="back-link">← Volver al inicio</a>
+
+        <nav class="cat-tabs" aria-label="Menús de experiencias">
+          <a class="cat-tab" href="#/tours" data-tab="tours">Tours privados</a>
+          <a class="cat-tab" href="#/paquetes" data-tab="paquetes">Paquetes</a>
+          <a class="cat-tab" href="#/belleza" data-tab="belleza">Belleza</a>
+          <a class="cat-tab" href="#/medida" data-tab="medida">A medida</a>
+        </nav>
+
+        <header class="cat-head">
+          <p class="dateline" id="cat-eyebrow">Seúl y alrededores · Día completo o medio día</p>
+          <h1 id="cat-title">Tours privados de un día</h1>
+          <p class="cat-desc" id="cat-desc"></p>
+        </header>
+
+        <div class="cat-layout">
+          <div class="cat-main">
+            <div class="tour-list-head">
+              <span class="title">Elige tu tour</span>
+              <span class="hint" id="tour-count"></span>
+            </div>
+            <div class="tour-list" id="tour-list" role="radiogroup" aria-label="Tours disponibles"></div>
+          </div>
+
+          <aside class="quote-panel" id="quote-panel" aria-label="Consulta y precio estimado">
+            <p class="quote-label" id="quote-label">Precio estimado</p>
+            <p class="quote-subject" id="quote-subject">Seúl Tradicional · Día completo 8h</p>
+            <p class="quote-meta" id="quote-meta">Tours privados de un día · 2 personas · Precio por grupo</p>
+
+            <div class="price-rows" id="price-rows">
+              <div class="price-row">
+                <span class="method">
+                  <b>Precio del grupo</b>
+                  <small id="price-mode">A pie · 6 h</small>
+                </span>
+                <span class="amount">
+                  <strong id="price-wise">$380 USD</strong>
+                  <span id="price-wise-krw">≈ ₩494.000</span>
+                </span>
+              </div>
+              <div class="price-row">
+                <span class="method">
+                  <b>Reserva online</b>
+                  <small>Resto en efectivo el día del tour</small>
+                </span>
+                <span class="amount">
+                  <strong id="price-card">$30 USD</strong>
+                  <span id="price-card-krw">Resto: $350 USD</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="custom-quote" id="custom-quote">
+              <strong id="custom-title">Cotización personalizada</strong>
+              <span id="custom-text"></span>
+              <ul class="quote-incl" id="quote-incl"></ul>
+            </div>
+
+            <p class="per-person" id="per-person">≈ <b>$220 USD</b>&nbsp;/ persona</p>
+
+            <p class="quote-note" id="quote-note">Precio por grupo · Entradas a los lugares del itinerario incluidas. No incluye comidas, bebidas ni transporte público.</p>
+
+            <div class="psteps">
+              <div class="step">
+                <div class="step-head">
+                  <span class="n" aria-hidden="true">01</span>
+                  <span class="title" id="date-title">Fecha del tour</span>
+                </div>
+                <div class="date-row">
+                  <input type="date" id="tour-date" aria-label="Fecha del tour">
+                </div>
+                <p class="date-human" id="date-human"></p>
+                <p class="step-note" id="date-note">El precio es el mismo en cualquier fecha del año.</p>
+              </div>
+
+              <div class="step">
+                <div class="step-head">
+                  <span class="n" aria-hidden="true">02</span>
+                  <span class="title">Personas</span>
+                  <span class="hint" id="pax-hint">Precio por grupo</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" id="pax-minus" aria-label="Quitar una persona">−</button>
+                  <div class="pax-center">
+                    <input type="number" id="pax-value" inputmode="numeric" min="1" max="40" value="2" aria-label="Número de personas">
+                    <span class="unit" id="pax-unit">personas</span>
+                  </div>
+                  <button type="button" id="pax-plus" aria-label="Añadir una persona">+</button>
+                </div>
+                <p class="step-note" id="pax-note">El precio es por grupo, no por persona. Hasta 6 personas el tour se hace a pie (6 h); desde 7 personas se añade vehículo privado y el tour pasa a 8 h.</p>
+                <p class="vip-hint" id="vip-hint">Para grupos de 5 o más, <strong>un tour privado con vehículo</strong> suele salir mejor de precio y es mucho más cómodo. <a href="#/medida" id="vip-link">Pedir cotización</a></p>
+              </div>
+
+              <div class="step" id="extra-step" style="display:none;">
+                <div class="step-head">
+                  <span class="n" aria-hidden="true">03</span>
+                  <span class="title" id="extra-title">Hotel</span>
+                </div>
+                <label for="extra-select" class="sr-only" id="extra-label">Hotel</label>
+                <select id="extra-select"></select>
+                <p class="step-note" id="extra-note"></p>
+              </div>
+
+              <div class="step">
+                <div class="step-head">
+                  <span class="n" aria-hidden="true" id="notes-n">03</span>
+                  <span class="title">Cuéntanos algo más</span>
+                  <span class="hint">Opcional</span>
+                </div>
+                <label for="notes" class="sr-only">Notas para tu guía</label>
+                <textarea id="notes" rows="3" placeholder="Ej. Hotel en Myeongdong, viajamos con bebé, nos gusta la comida local..."></textarea>
+              </div>
+            </div>
+
+            <a class="wa-btn" id="wa-btn" href="https://wa.me/821052045193" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.15c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+              Consultar por WhatsApp
+            </a>
+            <p class="wa-sub">Te respondemos normalmente en pocas horas.</p>
+
+            <details class="preview" id="preview-box">
+              <summary>Mensaje que se enviará por WhatsApp:</summary>
+              <pre id="wa-preview"></pre>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <span class="logo logo--stacked">
+            <img src="logo-stacked.png" alt="Som Travel Korea" width="1254" height="1254" loading="lazy">
+          </span>
+        </div>
+        <p class="footer-tagline">Agencia especializada en Corea · Operada por <strong>@somencorea</strong></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/821052045193" target="_blank" rel="noopener">WhatsApp · +82 10-5204-5193</a><br>
+        <a href="https://instagram.com/somencorea" target="_blank" rel="noopener">Instagram · @somencorea</a>
+        <p>Seúl, Corea del Sur. Atendemos en español, con cita previa.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Experiencias</h4>
+        <a href="#/tours">Tours privados de un día</a><br>
+        <a href="#/paquetes">Paquetes completos en Corea</a><br>
+        <a href="#/belleza">Belleza en Corea</a><br>
+        <a href="#/medida">Viajes a medida</a>
+        <p>Precios en dólares (USD). La referencia en wones es aproximada.</p>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>© <span id="year">2026</span> Som Travel Korea</span>
+      <span>Entradas a los lugares del itinerario incluidas. Comidas, bebidas y transporte público no incluidos.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobile-bar">
+  <div class="mb-info">
+    <span class="mb-label">Tour seleccionado</span>
+    <span class="mb-price" id="mb-price">$440 USD</span>
+    <span class="mb-sub" id="mb-sub">Seúl Tradicional · 2 personas</span>
+  </div>
+  <a class="mb-btn" id="mb-btn" href="https://wa.me/821052045193" target="_blank" rel="noopener">Consultar</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var WA_NUMBER = "821052045193";
+  var KRW_RATE = 1300;      /* 기준 환율 1.300 KRW/USD */
+  var MAX_PAX_TOUR = 40;    /* tours de un día: 1 a 40 personas */
+  var MAX_PAX_QUOTE = 8;
+  var VEHICLE_ES = { "스타리아": "Staria", "솔라티": "Solati", "미니버스": "Minibús", "대형버스": "Autobús" };
+  var SEASON_ES = { off: "Temporada baja", alta: "Temporada alta", esp: "Temporada especial" };
+
+  /* Precios del grupo en USD, tal como están en la hoja 2027.
+     walk: [total, deposito] para 1-6 personas a pie, por temporada.
+     car:  [total, deposito, vehiculo] para 1-40 personas con vehículo (n = baja/alta, esp = especial). */
+  var PRICES = {
+    "tradicional6h": {
+      walk: {
+        off: [[370,70],[375,75],[375,75],[380,30],[380,30],[380,30]],
+        alta: [[415,65],[420,70],[425,75],[425,75],[430,30],[430,30]],
+        esp: [[465,65],[470,70],[470,70],[475,75],[480,30],[480,30]],
+      },
+      car: {
+        n: [
+          [690,140,"\uc2a4\ud0c0\ub9ac\uc544"],[695,145,"\uc2a4\ud0c0\ub9ac\uc544"],[695,145,"\uc2a4\ud0c0\ub9ac\uc544"],[700,100,"\uc2a4\ud0c0\ub9ac\uc544"],[700,100,"\uc2a4\ud0c0\ub9ac\uc544"],[705,105,"\uc2a4\ud0c0\ub9ac\uc544"],[785,135,"\uc194\ub77c\ud2f0"],[790,140,"\uc194\ub77c\ud2f0"],
+          [790,140,"\uc194\ub77c\ud2f0"],[795,145,"\uc194\ub77c\ud2f0"],[795,145,"\uc194\ub77c\ud2f0"],[800,100,"\uc194\ub77c\ud2f0"],[870,120,"\ubbf8\ub2c8\ubc84\uc2a4"],[875,125,"\ubbf8\ub2c8\ubc84\uc2a4"],[875,125,"\ubbf8\ub2c8\ubc84\uc2a4"],[880,130,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [880,130,"\ubbf8\ub2c8\ubc84\uc2a4"],[885,135,"\ubbf8\ub2c8\ubc84\uc2a4"],[890,140,"\ubbf8\ub2c8\ubc84\uc2a4"],[890,140,"\ubbf8\ub2c8\ubc84\uc2a4"],[945,145,"\ub300\ud615\ubc84\uc2a4"],[945,145,"\ub300\ud615\ubc84\uc2a4"],[950,100,"\ub300\ud615\ubc84\uc2a4"],[950,100,"\ub300\ud615\ubc84\uc2a4"],
+          [955,105,"\ub300\ud615\ubc84\uc2a4"],[960,110,"\ub300\ud615\ubc84\uc2a4"],[955,105,"\ub300\ud615\ubc84\uc2a4"],[960,110,"\ub300\ud615\ubc84\uc2a4"],[965,115,"\ub300\ud615\ubc84\uc2a4"],[965,115,"\ub300\ud615\ubc84\uc2a4"],[970,120,"\ub300\ud615\ubc84\uc2a4"],[970,120,"\ub300\ud615\ubc84\uc2a4"],
+          [975,125,"\ub300\ud615\ubc84\uc2a4"],[980,130,"\ub300\ud615\ubc84\uc2a4"],[980,130,"\ub300\ud615\ubc84\uc2a4"],[985,135,"\ub300\ud615\ubc84\uc2a4"],[985,135,"\ub300\ud615\ubc84\uc2a4"],[990,140,"\ub300\ud615\ubc84\uc2a4"],[990,140,"\ub300\ud615\ubc84\uc2a4"],[995,145,"\ub300\ud615\ubc84\uc2a4"]
+        ],
+        esp: [
+          [735,135,"\uc2a4\ud0c0\ub9ac\uc544"],[735,135,"\uc2a4\ud0c0\ub9ac\uc544"],[740,140,"\uc2a4\ud0c0\ub9ac\uc544"],[745,145,"\uc2a4\ud0c0\ub9ac\uc544"],[745,145,"\uc2a4\ud0c0\ub9ac\uc544"],[750,100,"\uc2a4\ud0c0\ub9ac\uc544"],[880,130,"\uc194\ub77c\ud2f0"],[885,135,"\uc194\ub77c\ud2f0"],
+          [885,135,"\uc194\ub77c\ud2f0"],[890,140,"\uc194\ub77c\ud2f0"],[890,140,"\uc194\ub77c\ud2f0"],[895,145,"\uc194\ub77c\ud2f0"],[1015,115,"\ubbf8\ub2c8\ubc84\uc2a4"],[1020,120,"\ubbf8\ub2c8\ubc84\uc2a4"],[1020,120,"\ubbf8\ub2c8\ubc84\uc2a4"],[1025,125,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [1025,125,"\ubbf8\ub2c8\ubc84\uc2a4"],[1030,130,"\ubbf8\ub2c8\ubc84\uc2a4"],[1030,130,"\ubbf8\ub2c8\ubc84\uc2a4"],[1035,135,"\ubbf8\ub2c8\ubc84\uc2a4"],[1090,140,"\ub300\ud615\ubc84\uc2a4"],[1090,140,"\ub300\ud615\ubc84\uc2a4"],[1095,145,"\ub300\ud615\ubc84\uc2a4"],[1095,145,"\ub300\ud615\ubc84\uc2a4"],
+          [1100,100,"\ub300\ud615\ubc84\uc2a4"],[1100,100,"\ub300\ud615\ubc84\uc2a4"],[1105,105,"\ub300\ud615\ubc84\uc2a4"],[1110,110,"\ub300\ud615\ubc84\uc2a4"],[1105,105,"\ub300\ud615\ubc84\uc2a4"],[1110,110,"\ub300\ud615\ubc84\uc2a4"],[1115,115,"\ub300\ud615\ubc84\uc2a4"],[1115,115,"\ub300\ud615\ubc84\uc2a4"],
+          [1120,120,"\ub300\ud615\ubc84\uc2a4"],[1120,120,"\ub300\ud615\ubc84\uc2a4"],[1125,125,"\ub300\ud615\ubc84\uc2a4"],[1130,130,"\ub300\ud615\ubc84\uc2a4"],[1130,130,"\ub300\ud615\ubc84\uc2a4"],[1135,135,"\ub300\ud615\ubc84\uc2a4"],[1135,135,"\ub300\ud615\ubc84\uc2a4"],[1140,140,"\ub300\ud615\ubc84\uc2a4"]
+        ]
+      }
+    },
+    "moderno6h": {
+      walk: {
+        off: [[420,70],[445,45],[475,75],[500,50],[530,30],[555,55]],
+        alta: [[470,70],[495,45],[525,75],[545,45],[575,75],[600,50]],
+        esp: [[515,65],[540,40],[570,70],[595,45],[625,75],[650,50]],
+      },
+      car: {
+        n: [
+          [735,135,"\uc2a4\ud0c0\ub9ac\uc544"],[760,110,"\uc2a4\ud0c0\ub9ac\uc544"],[790,140,"\uc2a4\ud0c0\ub9ac\uc544"],[810,110,"\uc2a4\ud0c0\ub9ac\uc544"],[840,140,"\uc2a4\ud0c0\ub9ac\uc544"],[860,110,"\uc2a4\ud0c0\ub9ac\uc544"],[970,120,"\uc194\ub77c\ud2f0"],[995,145,"\uc194\ub77c\ud2f0"],
+          [1020,120,"\uc194\ub77c\ud2f0"],[1045,145,"\uc194\ub77c\ud2f0"],[1070,120,"\uc194\ub77c\ud2f0"],[1095,145,"\uc194\ub77c\ud2f0"],[1190,140,"\ubbf8\ub2c8\ubc84\uc2a4"],[1215,115,"\ubbf8\ub2c8\ubc84\uc2a4"],[1240,140,"\ubbf8\ub2c8\ubc84\uc2a4"],[1265,115,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [1295,145,"\ubbf8\ub2c8\ubc84\uc2a4"],[1315,115,"\ubbf8\ub2c8\ubc84\uc2a4"],[1345,145,"\ubbf8\ub2c8\ubc84\uc2a4"],[1365,115,"\ubbf8\ub2c8\ubc84\uc2a4"],[1445,145,"\ub300\ud615\ubc84\uc2a4"],[1465,115,"\ub300\ud615\ubc84\uc2a4"],[1495,145,"\ub300\ud615\ubc84\uc2a4"],[1520,120,"\ub300\ud615\ubc84\uc2a4"],
+          [1545,145,"\ub300\ud615\ubc84\uc2a4"],[1570,120,"\ub300\ud615\ubc84\uc2a4"],[1595,145,"\ub300\ud615\ubc84\uc2a4"],[1620,120,"\ub300\ud615\ubc84\uc2a4"],[1645,145,"\ub300\ud615\ubc84\uc2a4"],[1670,120,"\ub300\ud615\ubc84\uc2a4"],[1695,145,"\ub300\ud615\ubc84\uc2a4"],[1720,120,"\ub300\ud615\ubc84\uc2a4"],
+          [1750,100,"\ub300\ud615\ubc84\uc2a4"],[1770,120,"\ub300\ud615\ubc84\uc2a4"],[1800,100,"\ub300\ud615\ubc84\uc2a4"],[1825,125,"\ub300\ud615\ubc84\uc2a4"],[1850,100,"\ub300\ud615\ubc84\uc2a4"],[1875,125,"\ub300\ud615\ubc84\uc2a4"],[1900,100,"\ub300\ud615\ubc84\uc2a4"],[1925,125,"\ub300\ud615\ubc84\uc2a4"]
+        ],
+        esp: [
+          [785,135,"\uc2a4\ud0c0\ub9ac\uc544"],[805,105,"\uc2a4\ud0c0\ub9ac\uc544"],[835,135,"\uc2a4\ud0c0\ub9ac\uc544"],[855,105,"\uc2a4\ud0c0\ub9ac\uc544"],[885,135,"\uc2a4\ud0c0\ub9ac\uc544"],[905,105,"\uc2a4\ud0c0\ub9ac\uc544"],[1060,110,"\uc194\ub77c\ud2f0"],[1090,140,"\uc194\ub77c\ud2f0"],
+          [1115,115,"\uc194\ub77c\ud2f0"],[1140,140,"\uc194\ub77c\ud2f0"],[1165,115,"\uc194\ub77c\ud2f0"],[1190,140,"\uc194\ub77c\ud2f0"],[1335,135,"\ubbf8\ub2c8\ubc84\uc2a4"],[1360,110,"\ubbf8\ub2c8\ubc84\uc2a4"],[1385,135,"\ubbf8\ub2c8\ubc84\uc2a4"],[1410,110,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [1435,135,"\ubbf8\ub2c8\ubc84\uc2a4"],[1460,110,"\ubbf8\ub2c8\ubc84\uc2a4"],[1490,140,"\ubbf8\ub2c8\ubc84\uc2a4"],[1510,110,"\ubbf8\ub2c8\ubc84\uc2a4"],[1590,140,"\ub300\ud615\ubc84\uc2a4"],[1610,110,"\ub300\ud615\ubc84\uc2a4"],[1640,140,"\ub300\ud615\ubc84\uc2a4"],[1660,110,"\ub300\ud615\ubc84\uc2a4"],
+          [1690,140,"\ub300\ud615\ubc84\uc2a4"],[1715,115,"\ub300\ud615\ubc84\uc2a4"],[1740,140,"\ub300\ud615\ubc84\uc2a4"],[1765,115,"\ub300\ud615\ubc84\uc2a4"],[1790,140,"\ub300\ud615\ubc84\uc2a4"],[1815,115,"\ub300\ud615\ubc84\uc2a4"],[1840,140,"\ub300\ud615\ubc84\uc2a4"],[1865,115,"\ub300\ud615\ubc84\uc2a4"],
+          [1895,145,"\ub300\ud615\ubc84\uc2a4"],[1915,115,"\ub300\ud615\ubc84\uc2a4"],[1945,145,"\ub300\ud615\ubc84\uc2a4"],[1965,115,"\ub300\ud615\ubc84\uc2a4"],[1995,145,"\ub300\ud615\ubc84\uc2a4"],[2020,120,"\ub300\ud615\ubc84\uc2a4"],[2045,145,"\ub300\ud615\ubc84\uc2a4"],[2070,120,"\ub300\ud615\ubc84\uc2a4"]
+        ]
+      }
+    },
+    "seul1dia": {
+      walk: {
+        off: [[370,70],[375,75],[375,75],[380,30],[380,30],[380,30]],
+        alta: [[415,65],[420,70],[425,75],[425,75],[430,30],[430,30]],
+        esp: [[465,65],[470,70],[470,70],[475,75],[480,30],[480,30]],
+      },
+      car: {
+        n: [
+          [690,140,"\uc2a4\ud0c0\ub9ac\uc544"],[695,145,"\uc2a4\ud0c0\ub9ac\uc544"],[695,145,"\uc2a4\ud0c0\ub9ac\uc544"],[700,100,"\uc2a4\ud0c0\ub9ac\uc544"],[700,100,"\uc2a4\ud0c0\ub9ac\uc544"],[705,105,"\uc2a4\ud0c0\ub9ac\uc544"],[785,135,"\uc194\ub77c\ud2f0"],[790,140,"\uc194\ub77c\ud2f0"],
+          [790,140,"\uc194\ub77c\ud2f0"],[795,145,"\uc194\ub77c\ud2f0"],[795,145,"\uc194\ub77c\ud2f0"],[800,100,"\uc194\ub77c\ud2f0"],[870,120,"\ubbf8\ub2c8\ubc84\uc2a4"],[875,125,"\ubbf8\ub2c8\ubc84\uc2a4"],[875,125,"\ubbf8\ub2c8\ubc84\uc2a4"],[880,130,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [880,130,"\ubbf8\ub2c8\ubc84\uc2a4"],[885,135,"\ubbf8\ub2c8\ubc84\uc2a4"],[890,140,"\ubbf8\ub2c8\ubc84\uc2a4"],[890,140,"\ubbf8\ub2c8\ubc84\uc2a4"],[945,145,"\ub300\ud615\ubc84\uc2a4"],[945,145,"\ub300\ud615\ubc84\uc2a4"],[950,100,"\ub300\ud615\ubc84\uc2a4"],[950,100,"\ub300\ud615\ubc84\uc2a4"],
+          [955,105,"\ub300\ud615\ubc84\uc2a4"],[960,110,"\ub300\ud615\ubc84\uc2a4"],[955,105,"\ub300\ud615\ubc84\uc2a4"],[960,110,"\ub300\ud615\ubc84\uc2a4"],[965,115,"\ub300\ud615\ubc84\uc2a4"],[965,115,"\ub300\ud615\ubc84\uc2a4"],[970,120,"\ub300\ud615\ubc84\uc2a4"],[970,120,"\ub300\ud615\ubc84\uc2a4"],
+          [975,125,"\ub300\ud615\ubc84\uc2a4"],[980,130,"\ub300\ud615\ubc84\uc2a4"],[980,130,"\ub300\ud615\ubc84\uc2a4"],[985,135,"\ub300\ud615\ubc84\uc2a4"],[985,135,"\ub300\ud615\ubc84\uc2a4"],[990,140,"\ub300\ud615\ubc84\uc2a4"],[990,140,"\ub300\ud615\ubc84\uc2a4"],[995,145,"\ub300\ud615\ubc84\uc2a4"]
+        ],
+        esp: [
+          [735,135,"\uc2a4\ud0c0\ub9ac\uc544"],[735,135,"\uc2a4\ud0c0\ub9ac\uc544"],[740,140,"\uc2a4\ud0c0\ub9ac\uc544"],[745,145,"\uc2a4\ud0c0\ub9ac\uc544"],[745,145,"\uc2a4\ud0c0\ub9ac\uc544"],[750,100,"\uc2a4\ud0c0\ub9ac\uc544"],[880,130,"\uc194\ub77c\ud2f0"],[885,135,"\uc194\ub77c\ud2f0"],
+          [885,135,"\uc194\ub77c\ud2f0"],[890,140,"\uc194\ub77c\ud2f0"],[890,140,"\uc194\ub77c\ud2f0"],[895,145,"\uc194\ub77c\ud2f0"],[1015,115,"\ubbf8\ub2c8\ubc84\uc2a4"],[1020,120,"\ubbf8\ub2c8\ubc84\uc2a4"],[1020,120,"\ubbf8\ub2c8\ubc84\uc2a4"],[1025,125,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [1025,125,"\ubbf8\ub2c8\ubc84\uc2a4"],[1030,130,"\ubbf8\ub2c8\ubc84\uc2a4"],[1030,130,"\ubbf8\ub2c8\ubc84\uc2a4"],[1035,135,"\ubbf8\ub2c8\ubc84\uc2a4"],[1090,140,"\ub300\ud615\ubc84\uc2a4"],[1090,140,"\ub300\ud615\ubc84\uc2a4"],[1095,145,"\ub300\ud615\ubc84\uc2a4"],[1095,145,"\ub300\ud615\ubc84\uc2a4"],
+          [1100,100,"\ub300\ud615\ubc84\uc2a4"],[1100,100,"\ub300\ud615\ubc84\uc2a4"],[1105,105,"\ub300\ud615\ubc84\uc2a4"],[1110,110,"\ub300\ud615\ubc84\uc2a4"],[1105,105,"\ub300\ud615\ubc84\uc2a4"],[1110,110,"\ub300\ud615\ubc84\uc2a4"],[1115,115,"\ub300\ud615\ubc84\uc2a4"],[1115,115,"\ub300\ud615\ubc84\uc2a4"],
+          [1120,120,"\ub300\ud615\ubc84\uc2a4"],[1120,120,"\ub300\ud615\ubc84\uc2a4"],[1125,125,"\ub300\ud615\ubc84\uc2a4"],[1130,130,"\ub300\ud615\ubc84\uc2a4"],[1130,130,"\ub300\ud615\ubc84\uc2a4"],[1135,135,"\ub300\ud615\ubc84\uc2a4"],[1135,135,"\ub300\ud615\ubc84\uc2a4"],[1140,140,"\ub300\ud615\ubc84\uc2a4"]
+        ]
+      }
+    },
+    "dmz8h": {
+      walk: {
+        off: [[750,100],[760,110],[775,125],[785,135],[800,100],[805,105]],
+        alta: [[750,100],[760,110],[775,125],[785,135],[800,100],[805,105]],
+        esp: [[800,100],[805,105],[820,120],[830,130],[845,145],[850,100]],
+      },
+      car: {
+        n: [
+          [755,105,"\uc2a4\ud0c0\ub9ac\uc544"],[760,110,"\uc2a4\ud0c0\ub9ac\uc544"],[775,125,"\uc2a4\ud0c0\ub9ac\uc544"],[785,135,"\uc2a4\ud0c0\ub9ac\uc544"],[795,145,"\uc2a4\ud0c0\ub9ac\uc544"],[810,110,"\uc2a4\ud0c0\ub9ac\uc544"],[900,100,"\uc194\ub77c\ud2f0"],[905,105,"\uc194\ub77c\ud2f0"],
+          [920,120,"\uc194\ub77c\ud2f0"],[930,130,"\uc194\ub77c\ud2f0"],[940,140,"\uc194\ub77c\ud2f0"],[955,105,"\uc194\ub77c\ud2f0"],[1030,130,"\ubbf8\ub2c8\ubc84\uc2a4"],[1045,145,"\ubbf8\ub2c8\ubc84\uc2a4"],[1055,105,"\ubbf8\ub2c8\ubc84\uc2a4"],[1065,115,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [1075,125,"\ubbf8\ub2c8\ubc84\uc2a4"],[1085,135,"\ubbf8\ub2c8\ubc84\uc2a4"],[1100,100,"\ubbf8\ub2c8\ubc84\uc2a4"],[1105,105,"\ubbf8\ub2c8\ubc84\uc2a4"],[1220,120,"\ub300\ud615\ubc84\uc2a4"],[1230,130,"\ub300\ud615\ubc84\uc2a4"],[1240,140,"\ub300\ud615\ubc84\uc2a4"],[1255,105,"\ub300\ud615\ubc84\uc2a4"],
+          [1260,110,"\ub300\ud615\ubc84\uc2a4"],[1270,120,"\ub300\ud615\ubc84\uc2a4"],[1285,135,"\ub300\ud615\ubc84\uc2a4"],[1295,145,"\ub300\ud615\ubc84\uc2a4"],[1305,105,"\ub300\ud615\ubc84\uc2a4"],[1315,115,"\ub300\ud615\ubc84\uc2a4"],[1325,125,"\ub300\ud615\ubc84\uc2a4"],[1340,140,"\ub300\ud615\ubc84\uc2a4"],
+          [1350,100,"\ub300\ud615\ubc84\uc2a4"],[1360,110,"\ub300\ud615\ubc84\uc2a4"],[1370,120,"\ub300\ud615\ubc84\uc2a4"],[1380,130,"\ub300\ud615\ubc84\uc2a4"],[1395,145,"\ub300\ud615\ubc84\uc2a4"],[1405,105,"\ub300\ud615\ubc84\uc2a4"],[1415,115,"\ub300\ud615\ubc84\uc2a4"],[1425,125,"\ub300\ud615\ubc84\uc2a4"]
+        ],
+        esp: [
+          [800,100,"\uc2a4\ud0c0\ub9ac\uc544"],[805,105,"\uc2a4\ud0c0\ub9ac\uc544"],[820,120,"\uc2a4\ud0c0\ub9ac\uc544"],[830,130,"\uc2a4\ud0c0\ub9ac\uc544"],[840,140,"\uc2a4\ud0c0\ub9ac\uc544"],[855,105,"\uc2a4\ud0c0\ub9ac\uc544"],[995,145,"\uc194\ub77c\ud2f0"],[1005,105,"\uc194\ub77c\ud2f0"],
+          [1015,115,"\uc194\ub77c\ud2f0"],[1025,125,"\uc194\ub77c\ud2f0"],[1035,135,"\uc194\ub77c\ud2f0"],[1050,100,"\uc194\ub77c\ud2f0"],[1175,125,"\ubbf8\ub2c8\ubc84\uc2a4"],[1190,140,"\ubbf8\ub2c8\ubc84\uc2a4"],[1200,100,"\ubbf8\ub2c8\ubc84\uc2a4"],[1210,110,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [1220,120,"\ubbf8\ub2c8\ubc84\uc2a4"],[1230,130,"\ubbf8\ub2c8\ubc84\uc2a4"],[1245,145,"\ubbf8\ub2c8\ubc84\uc2a4"],[1255,105,"\ubbf8\ub2c8\ubc84\uc2a4"],[1360,110,"\ub300\ud615\ubc84\uc2a4"],[1375,125,"\ub300\ud615\ubc84\uc2a4"],[1385,135,"\ub300\ud615\ubc84\uc2a4"],[1395,145,"\ub300\ud615\ubc84\uc2a4"],
+          [1410,110,"\ub300\ud615\ubc84\uc2a4"],[1415,115,"\ub300\ud615\ubc84\uc2a4"],[1430,130,"\ub300\ud615\ubc84\uc2a4"],[1440,140,"\ub300\ud615\ubc84\uc2a4"],[1450,100,"\ub300\ud615\ubc84\uc2a4"],[1460,110,"\ub300\ud615\ubc84\uc2a4"],[1470,120,"\ub300\ud615\ubc84\uc2a4"],[1485,135,"\ub300\ud615\ubc84\uc2a4"],
+          [1495,145,"\ub300\ud615\ubc84\uc2a4"],[1505,105,"\ub300\ud615\ubc84\uc2a4"],[1515,115,"\ub300\ud615\ubc84\uc2a4"],[1525,125,"\ub300\ud615\ubc84\uc2a4"],[1535,135,"\ub300\ud615\ubc84\uc2a4"],[1550,100,"\ub300\ud615\ubc84\uc2a4"],[1555,105,"\ub300\ud615\ubc84\uc2a4"],[1570,120,"\ub300\ud615\ubc84\uc2a4"]
+        ]
+      }
+    },
+    "suwon8h": {
+      walk: {
+        off: [[755,105],[780,130],[800,100],[825,125],[845,145],[865,115]],
+        alta: [[755,105],[780,130],[800,100],[825,125],[845,145],[865,115]],
+        esp: [[800,100],[825,125],[850,100],[870,120],[890,140],[910,110]],
+      },
+      car: {
+        n: [
+          [755,105,"\uc2a4\ud0c0\ub9ac\uc544"],[780,130,"\uc2a4\ud0c0\ub9ac\uc544"],[805,105,"\uc2a4\ud0c0\ub9ac\uc544"],[825,125,"\uc2a4\ud0c0\ub9ac\uc544"],[845,145,"\uc2a4\ud0c0\ub9ac\uc544"],[865,115,"\uc2a4\ud0c0\ub9ac\uc544"],[965,115,"\uc194\ub77c\ud2f0"],[990,140,"\uc194\ub77c\ud2f0"],
+          [1010,110,"\uc194\ub77c\ud2f0"],[1035,135,"\uc194\ub77c\ud2f0"],[1055,105,"\uc194\ub77c\ud2f0"],[1075,125,"\uc194\ub77c\ud2f0"],[1165,115,"\ubbf8\ub2c8\ubc84\uc2a4"],[1190,140,"\ubbf8\ub2c8\ubc84\uc2a4"],[1210,110,"\ubbf8\ub2c8\ubc84\uc2a4"],[1235,135,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [1255,105,"\ubbf8\ub2c8\ubc84\uc2a4"],[1275,125,"\ubbf8\ub2c8\ubc84\uc2a4"],[1300,100,"\ubbf8\ub2c8\ubc84\uc2a4"],[1320,120,"\ubbf8\ub2c8\ubc84\uc2a4"],[1440,140,"\ub300\ud615\ubc84\uc2a4"],[1460,110,"\ub300\ud615\ubc84\uc2a4"],[1485,135,"\ub300\ud615\ubc84\uc2a4"],[1510,110,"\ub300\ud615\ubc84\uc2a4"],
+          [1530,130,"\ub300\ud615\ubc84\uc2a4"],[1550,100,"\ub300\ud615\ubc84\uc2a4"],[1570,120,"\ub300\ud615\ubc84\uc2a4"],[1595,145,"\ub300\ud615\ubc84\uc2a4"],[1615,115,"\ub300\ud615\ubc84\uc2a4"],[1635,135,"\ub300\ud615\ubc84\uc2a4"],[1655,105,"\ub300\ud615\ubc84\uc2a4"],[1680,130,"\ub300\ud615\ubc84\uc2a4"],
+          [1705,105,"\ub300\ud615\ubc84\uc2a4"],[1725,125,"\ub300\ud615\ubc84\uc2a4"],[1745,145,"\ub300\ud615\ubc84\uc2a4"],[1765,115,"\ub300\ud615\ubc84\uc2a4"],[1790,140,"\ub300\ud615\ubc84\uc2a4"],[1810,110,"\ub300\ud615\ubc84\uc2a4"],[1830,130,"\ub300\ud615\ubc84\uc2a4"],[1855,105,"\ub300\ud615\ubc84\uc2a4"]
+        ],
+        esp: [
+          [805,105,"\uc2a4\ud0c0\ub9ac\uc544"],[825,125,"\uc2a4\ud0c0\ub9ac\uc544"],[850,100,"\uc2a4\ud0c0\ub9ac\uc544"],[865,115,"\uc2a4\ud0c0\ub9ac\uc544"],[890,140,"\uc2a4\ud0c0\ub9ac\uc544"],[910,110,"\uc2a4\ud0c0\ub9ac\uc544"],[1060,110,"\uc194\ub77c\ud2f0"],[1085,135,"\uc194\ub77c\ud2f0"],
+          [1110,110,"\uc194\ub77c\ud2f0"],[1130,130,"\uc194\ub77c\ud2f0"],[1150,100,"\uc194\ub77c\ud2f0"],[1170,120,"\uc194\ub77c\ud2f0"],[1310,110,"\ubbf8\ub2c8\ubc84\uc2a4"],[1335,135,"\ubbf8\ub2c8\ubc84\uc2a4"],[1360,110,"\ubbf8\ub2c8\ubc84\uc2a4"],[1380,130,"\ubbf8\ub2c8\ubc84\uc2a4"],
+          [1400,100,"\ubbf8\ub2c8\ubc84\uc2a4"],[1420,120,"\ubbf8\ub2c8\ubc84\uc2a4"],[1445,145,"\ubbf8\ub2c8\ubc84\uc2a4"],[1465,115,"\ubbf8\ub2c8\ubc84\uc2a4"],[1585,135,"\ub300\ud615\ubc84\uc2a4"],[1605,105,"\ub300\ud615\ubc84\uc2a4"],[1630,130,"\ub300\ud615\ubc84\uc2a4"],[1655,105,"\ub300\ud615\ubc84\uc2a4"],
+          [1670,120,"\ub300\ud615\ubc84\uc2a4"],[1695,145,"\ub300\ud615\ubc84\uc2a4"],[1715,115,"\ub300\ud615\ubc84\uc2a4"],[1740,140,"\ub300\ud615\ubc84\uc2a4"],[1760,110,"\ub300\ud615\ubc84\uc2a4"],[1780,130,"\ub300\ud615\ubc84\uc2a4"],[1805,105,"\ub300\ud615\ubc84\uc2a4"],[1825,125,"\ub300\ud615\ubc84\uc2a4"],
+          [1850,100,"\ub300\ud615\ubc84\uc2a4"],[1865,115,"\ub300\ud615\ubc84\uc2a4"],[1890,140,"\ub300\ud615\ubc84\uc2a4"],[1910,110,"\ub300\ud615\ubc84\uc2a4"],[1935,135,"\ub300\ud615\ubc84\uc2a4"],[1955,105,"\ub300\ud615\ubc84\uc2a4"],[1975,125,"\ub300\ud615\ubc84\uc2a4"],[2000,100,"\ub300\ud615\ubc84\uc2a4"]
+        ]
+      }
+    }
+  };
+
+  var CATEGORY_ORDER = ["tours", "paquetes", "belleza", "medida"];
+
+  var CATEGORIES = {
+    tours: {
+      name: "Tours privados de un día",
+      short: "Tours privados",
+      eyebrow: "Seúl y alrededores · Día completo o medio día",
+      desc: "Rutas curadas por Seúl, alrededores y otras ciudades de Corea, con guía privado en español. Elige tu destino, la fecha y las personas, y consulta al instante.",
+      placeholder: "Ej. Hotel en Myeongdong, viajamos con bebé, nos gusta la comida local...",
+      tours: ["tradicional6h", "moderno6h", "seul1dia", "dmz8h", "suwon8h", "gyeongju", "busan", "jeju"]
+    },
+    paquetes: {
+      name: "Paquetes completos en Corea",
+      short: "Paquetes",
+      eyebrow: "Viajes multi-día · 5 a 10 días",
+      desc: "Viajes completos de varios días con guía privado en español, entradas y traslados organizados. Te enviamos la cotización según tus fechas y el hotel que elijas.",
+      placeholder: "Ej. Llegamos a Seúl el 3 de mayo, preferimos hotel céntrico, viajamos con un niño...",
+      tours: ["paq-esencial", "paq-jeju", "paq-gran"]
+    },
+    belleza: {
+      name: "Belleza en Corea con acompañamiento en español",
+      short: "Belleza",
+      eyebrow: "K-Beauty · Piel y bienestar",
+      desc: "Te acompañamos en español a consultas dermatológicas y diagnóstico de piel, a descubrir el K-Beauty y a disfrutar del bienestar tradicional coreano. Sin barreras de idioma.",
+      placeholder: "Ej. Quiero diagnóstico de piel y comprar una rutina para piel sensible...",
+      tours: ["bel-clinica", "bel-kbeauty", "bel-spa"]
+    },
+    medida: {
+      name: "Viajes a medida",
+      short: "A medida",
+      eyebrow: "Itinerarios únicos · Grupos y B2B",
+      desc: "Diseñamos el viaje contigo: parejas, familias, grupos privados o agencias de habla hispana. Cuéntanos fechas, número de personas y presupuesto, y te preparamos una propuesta.",
+      placeholder: "Ej. 6 días en mayo, nos gusta la naturaleza y la comida local, viajamos 4 personas...",
+      tours: ["med-personal", "med-grupos", "med-b2b"]
+    }
+  };
+
+  var TOURS = {
+    /* ── 01 · Tours privados de un día ── */
+    tradicional6h: {
+      id: "tradicional6h", cat: "tours", mode: "fixed",
+      label: "Seúl Tradicional", sub: "A pie 6 h · con vehículo 8 h",
+      priceFrom: 370, img: "img-tradicional.jpg",
+      desc: "Palacios, hanok y mercados del centro histórico.",
+      itinLabel: "Itinerario recomendado",
+      itinList: "Palacio Gyeongbokgung · Bukchon Hanok Village · Insadong · Templo Jogyesa / Ikseon-dong",
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "1–6 a pie · 6 h" }, { label: "7+ con vehículo · 8 h" }]
+    },
+    moderno6h: {
+      id: "moderno6h", cat: "tours", mode: "fixed",
+      label: "Seúl Moderno", sub: "A pie 6 h · con vehículo 8 h",
+      priceFrom: 420, img: "img-moderno.jpg",
+      desc: "Rascacielos, arte y el Seúl que se diseña hoy.",
+      itinLabel: "Itinerario recomendado",
+      itinList: "Templo Bongeunsa · COEX y Starfield Library · Seoul Sky · Seongsu",
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "1–6 a pie · 6 h" }, { label: "7+ con vehículo · 8 h" }]
+    },
+    seul1dia: {
+      id: "seul1dia", cat: "tours", mode: "fixed",
+      label: "Seúl en un día", sub: "A pie 6 h · con vehículo 8 h",
+      priceFrom: 370,
+      desc: "Lo esencial de Seúl en un solo día: lo antiguo por la mañana y lo moderno por la tarde.",
+      itinLabel: "Itinerario recomendado",
+      itinList: "Gyeongbokgung (cambio de guardia) · Bukchon · Comida en Insadong · COEX y Starfield Library · Templo Bongeunsa",
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "1–6 a pie · 6 h" }, { label: "7+ con vehículo · 8 h" }]
+    },
+    dmz8h: {
+      id: "dmz8h", cat: "tours", mode: "fixed",
+      label: "DMZ", sub: "Con vehículo · 8 h",
+      priceFrom: 750, img: "img-alrededores.jpg",
+      desc: "La frontera entre las dos Coreas: un día que no se olvida.",
+      itinLabel: "Itinerario recomendado",
+      itinList: "DMZ · Tercer Túnel · Observatorio Dora · Pueblo de Unificación (según apertura del día) · Eunpyeong Hanok Village",
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "Vehículo privado", ok: true }, { label: "1–40 personas" }]
+    },
+    suwon8h: {
+      id: "suwon8h", cat: "tours", mode: "fixed",
+      label: "Suwon y Yongin", sub: "Con vehículo · 8 h",
+      priceFrom: 755,
+      desc: "La fortaleza de Hwaseong y la aldea folclórica coreana, fuera de Seúl.",
+      itinLabel: "Itinerario recomendado",
+      itinList: "Korean Folk Village (Yongin) · Fortaleza de Hwaseong · Starfield Library (Suwon)",
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "Vehículo privado", ok: true }, { label: "1–40 personas" }]
+    },
+    gyeongju: {
+      id: "gyeongju", cat: "tours", mode: "quote",
+      label: "Gyeongju", sub: "Itinerario y precio a consultar",
+      desc: "La antigua capital del reino de Silla: templos, tumbas reales y patrimonio histórico.",
+      itinLabel: "Detalles",
+      itinList: "El itinerario detallado y la duración se definen juntos durante la consulta.",
+      tags: [{ label: "Guía en español", ok: true }, { label: "A consultar" }],
+      quoteTitle: "Itinerario y precio a consultar",
+      quoteText: "El recorrido detallado, los traslados y el precio final se definen contigo durante la consulta según tus fechas y número de personas.",
+      quoteShort: "a consultar"
+    },
+    busan: {
+      id: "busan", cat: "tours", mode: "quote",
+      label: "Busan", sub: "Itinerario y precio a consultar",
+      desc: "Ciudad costera entre mar, templos frente al océano, mercados y barrios de colores.",
+      itinLabel: "Detalles",
+      itinList: "El itinerario detallado y la duración se definen juntos durante la consulta.",
+      tags: [{ label: "Guía en español", ok: true }, { label: "A consultar" }],
+      quoteTitle: "Itinerario y precio a consultar",
+      quoteText: "El recorrido detallado, los traslados y el precio final se definen contigo durante la consulta según tus fechas y número de personas.",
+      quoteShort: "a consultar"
+    },
+    jeju: {
+      id: "jeju", cat: "tours", mode: "quote",
+      label: "Jeju", sub: "Itinerario y precio a consultar",
+      desc: "La isla volcánica de Corea: costa, cráteres, cascadas y naturaleza a tu ritmo.",
+      itinLabel: "Detalles",
+      itinList: "El itinerario detallado y la duración se definen juntos durante la consulta.",
+      tags: [{ label: "Conductor local", ok: true }, { label: "A consultar" }],
+      quoteTitle: "Itinerario y precio a consultar",
+      quoteText: "El recorrido detallado, los traslados y el precio final se definen contigo durante la consulta según tus fechas y número de personas.",
+      quoteShort: "a consultar"
+    },
+
+    /* ── 02 · Paquetes completos en Corea ── */
+    "paq-esencial": {
+      id: "paq-esencial", cat: "paquetes", mode: "quote",
+      label: "Corea Esencial", sub: "Seúl + Gyeongju + Busan · 7 días",
+      desc: "Lo imprescindible de Corea en una semana: la capital histórica y moderna, la ciudad-museo de Gyeongju y la costa de Busan.",
+      itinLabel: "Ruta sugerida",
+      itinList: "Seúl 3 días · Gyeongju 1–2 días · Busan 2 días",
+      includes: [
+        "Guía privado en español durante todo el viaje",
+        "Entradas a los lugares del itinerario",
+        "Traslados entre ciudades (tren KTX o vehículo privado)",
+        "Alojamiento según el hotel que elijas (3–4★ o 5★)"
+      ],
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "Guía en español" }, { label: "Multi-día" }],
+      extraField: "hotel",
+      quoteTitle: "Cotización según fechas y hotel",
+      quoteText: "El precio final depende de la fecha del viaje, el tipo de hotel y el número de personas. Cuéntanos tus fechas y preferencias y te enviamos una propuesta cerrada por WhatsApp.",
+      quoteShort: "según fechas y hotel"
+    },
+    "paq-jeju": {
+      id: "paq-jeju", cat: "paquetes", mode: "quote",
+      label: "Seúl & Isla de Jeju", sub: "Seúl + Jeju · 5 días",
+      desc: "La ciudad y la isla volcánica: palacios y barrios de Seúl, y dos días en Jeju entre costa, cráteres y campos de té.",
+      itinLabel: "Ruta sugerida",
+      itinList: "Seúl 3 días · Jeju 2 días",
+      includes: [
+        "Guía privado en español",
+        "Entradas a los lugares del itinerario",
+        "Vuelo interno Seúl–Jeju y vehículo con chofer en Jeju",
+        "Alojamiento según el hotel que elijas (3–4★ o 5★)"
+      ],
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "Guía en español" }, { label: "Multi-día" }],
+      extraField: "hotel",
+      quoteTitle: "Cotización según fechas y hotel",
+      quoteText: "El precio final depende de la fecha del viaje, el tipo de hotel y el número de personas. Cuéntanos tus fechas y preferencias y te enviamos una propuesta cerrada por WhatsApp.",
+      quoteShort: "según fechas y hotel"
+    },
+    "paq-gran": {
+      id: "paq-gran", cat: "paquetes", mode: "quote",
+      label: "Gran Tour de Corea", sub: "Seúl · Gyeongju · Busan · Jeju · 10 días",
+      desc: "El recorrido completo para conocer Corea de norte a sur sin prisa: historia, costa, isla y gastronomía.",
+      itinLabel: "Ruta sugerida",
+      itinList: "Seúl 3 días · Gyeongju 2 días · Busan 2 días · Jeju 3 días",
+      includes: [
+        "Guía privado en español",
+        "Entradas a los lugares del itinerario",
+        "Traslados internos (KTX, ferry o vuelo) y vehículo en Jeju",
+        "Alojamiento según el hotel que elijas (3–4★ o 5★)"
+      ],
+      tags: [{ label: "✓ Entradas incluidas", ok: true }, { label: "Guía en español" }, { label: "Multi-día" }],
+      extraField: "hotel",
+      quoteTitle: "Cotización según fechas y hotel",
+      quoteText: "El precio final depende de la fecha del viaje, el tipo de hotel y el número de personas. Cuéntanos tus fechas y preferencias y te enviamos una propuesta cerrada por WhatsApp.",
+      quoteShort: "según fechas y hotel"
+    },
+
+    /* ── 03 · Belleza en Corea ── */
+    "bel-clinica": {
+      id: "bel-clinica", cat: "belleza", mode: "quote",
+      label: "Clínica dermatológica y diagnóstico de piel", sub: "Media jornada · con acompañamiento en español",
+      desc: "Te acompañamos a una clínica dermatológica de Seúl: diagnóstico de piel, consulta con el especialista y explicación en español de cada paso.",
+      itinLabel: "Qué haremos",
+      itinList: "Diagnóstico de piel · Consulta dermatológica · Plan de tratamiento a tu medida",
+      includes: [
+        "Acompañamiento e interpretación en español",
+        "Reserva de la cita en la clínica",
+        "Explicación de opciones y presupuesto antes de decidir"
+      ],
+      tags: [{ label: "Acompañamiento en español", ok: true }, { label: "Cita previa" }],
+      quoteTitle: "Cotización según clínica y tratamiento",
+      quoteText: "El costo del tratamiento depende de la clínica y del procedimiento que elijas. Te ayudamos a pedir una valoración y te acompañamos en todo el proceso, en español.",
+      quoteShort: "según clínica y tratamiento"
+    },
+    "bel-kbeauty": {
+      id: "bel-kbeauty", cat: "belleza", mode: "quote",
+      label: "K-Beauty Tour en Seongsu + Olive Young N", sub: "Medio día · 4h",
+      desc: "Recorre las tiendas y marcas de moda de Seongsu y el flagship de Olive Young N con una guía que te ayuda a elegir lo que de verdad le sirve a tu piel.",
+      itinLabel: "Ruta sugerida",
+      itinList: "Seongsu-dong (tiendas y marcas) · Olive Young N · Selección según tu tipo de piel",
+      includes: [
+        "Guía privado en español",
+        "Asesoría de compra según tu tipo de piel",
+        "Ruta y tiempos organizados"
+      ],
+      tags: [{ label: "Acompañamiento en español", ok: true }, { label: "Medio día" }],
+      quoteTitle: "Cotización según fecha y número de personas",
+      quoteText: "El precio depende de la fecha y del número de personas. Escríbenos y te enviamos una propuesta cerrada por WhatsApp.",
+      quoteShort: "según fecha y número de personas"
+    },
+    "bel-spa": {
+      id: "bel-spa", cat: "belleza", mode: "quote",
+      label: "Bienestar tradicional & Spa coreano", sub: "Medio día · 4h",
+      desc: "Un día de bienestar al estilo coreano: spa, baños y tratamientos tradicionales, con acompañamiento en español para entender cada paso.",
+      itinLabel: "Qué haremos",
+      itinList: "Spa coreano · Baños y sauna · Tratamiento tradicional",
+      includes: [
+        "Acompañamiento en español",
+        "Entrada al spa",
+        "Reserva y orientación previa"
+      ],
+      tags: [{ label: "Acompañamiento en español", ok: true }, { label: "Medio día" }],
+      quoteTitle: "Cotización según fecha y número de personas",
+      quoteText: "El precio depende del spa elegido, la fecha y el número de personas. Te enviamos una propuesta cerrada por WhatsApp.",
+      quoteShort: "según fecha y número de personas"
+    },
+
+    /* ── 04 · Viajes a medida ── */
+    "med-personal": {
+      id: "med-personal", cat: "medida", mode: "quote",
+      label: "Itinerario 100% personalizado", sub: "Parejas y familias",
+      desc: "Diseñamos juntos el recorrido perfecto según tus intereses, tu ritmo y tus fechas. Tú eliges qué ver y cuánto tiempo quedarte en cada lugar.",
+      itinLabel: "A tu medida",
+      itinList: "Destinos y ritmo a tu elección · Guía privado en español · Entradas y reservas organizadas",
+      includes: [
+        "Diseño de itinerario a medida",
+        "Guía privado en español",
+        "Reservas y entradas organizadas"
+      ],
+      tags: [{ label: "Cotización personalizada", ok: true }, { label: "Parejas y familias" }],
+      extraField: "budget",
+      quoteTitle: "Cotización personalizada",
+      quoteText: "Cuéntanos fechas, número de personas y presupuesto por persona, y te enviamos una propuesta cerrada por WhatsApp.",
+      quoteShort: "itinerario 100% personalizado"
+    },
+    "med-grupos": {
+      id: "med-grupos", cat: "medida", mode: "quote",
+      label: "Grupos privados & Familias", sub: "5+ personas · vehículo privado",
+      desc: "Para familias grandes, grupos de amigos o celebraciones: itinerario flexible, vehículo privado con chofer y guía en español.",
+      itinLabel: "A tu medida",
+      itinList: "Itinerario flexible · Vehículo privado con chofer · Guía en español",
+      includes: [
+        "Guía privado en español",
+        "Vehículo privado con chofer",
+        "Itinerario adaptado al grupo"
+      ],
+      tags: [{ label: "Cotización personalizada", ok: true }, { label: "Grupos 5+" }],
+      extraField: "budget",
+      quoteTitle: "Cotización por grupo",
+      quoteText: "El precio depende del número de personas, los días y el vehículo. Cuéntanos los detalles y te enviamos una propuesta cerrada.",
+      quoteShort: "grupo privado, según número de personas"
+    },
+    "med-b2b": {
+      id: "med-b2b", cat: "medida", mode: "quote",
+      label: "Viajes B2B para agencias de habla hispana", sub: "DMC local en Corea",
+      desc: "Colaboramos con agencias y operadores de habla hispana: tours privados y viajes a medida en Corea para tus clientes, con guías locales en español.",
+      itinLabel: "Cómo trabajamos",
+      itinList: "Tarifas netas para agencias · Operación local · Guías en español",
+      includes: [
+        "Tarifas netas B2B",
+        "Operación y guías locales en español",
+        "Atención dedicada por WhatsApp"
+      ],
+      tags: [{ label: "Tarifas netas B2B", ok: true }, { label: "Agencias" }],
+      extraField: "budget",
+      quoteTitle: "Propuesta B2B",
+      quoteText: "Cuéntanos el perfil de tus clientes, las fechas estimadas y el volumen de pasajeros, y te enviamos tarifas netas.",
+      quoteShort: "tarifas netas para agencias"
+    }
+  };
+
+  var DESTINOS = {
+    suwon: "Suwon (Fortaleza Hwaseong)",
+    nami: "Isla Nami + Rail Bike",
+    dmz: "DMZ"
+  };
+
+  var HOTEL_OPTIONS = [
+    { value: "hotel-any", label: "Aún no lo sé — oriéntenme" },
+    { value: "hotel-34", label: "Hotel 3–4 estrellas" },
+    { value: "hotel-5", label: "Hotel 5 estrellas" }
+  ];
+
+  var BUDGET_OPTIONS = [
+    { value: "a-definir", label: "Aún por definir" },
+    { value: "u500", label: "Hasta $500 USD por persona" },
+    { value: "500-1000", label: "$500 – $1,000 USD por persona" },
+    { value: "1000-2000", label: "$1,000 – $2,000 USD por persona" },
+    { value: "2000-4000", label: "$2,000 – $4,000 USD por persona" },
+    { value: "4000+", label: "Más de $4,000 USD por persona" }
+  ];
+
+  var WEEKDAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+  function $(id) { return document.getElementById(id); }
+
+  var el = {
+    viewHome: $("view-home"),
+    viewCat: $("view-cat"),
+    tourList: $("tour-list"),
+    tourCount: $("tour-count"),
+    catEyebrow: $("cat-eyebrow"),
+    catTitle: $("cat-title"),
+    catDesc: $("cat-desc"),
+    date: $("tour-date"),
+    dateTitle: $("date-title"),
+    dateHuman: $("date-human"),
+    dateNote: $("date-note"),
+    paxMinus: $("pax-minus"),
+    paxPlus: $("pax-plus"),
+    paxValue: $("pax-value"),
+    paxUnit: $("pax-unit"),
+    paxHint: $("pax-hint"),
+    paxNote: $("pax-note"),
+    vipHint: $("vip-hint"),
+    extraStep: $("extra-step"),
+    extraTitle: $("extra-title"),
+    extraLabel: $("extra-label"),
+    extraNote: $("extra-note"),
+    extraSelect: $("extra-select"),
+    notes: $("notes"),
+    notesN: $("notes-n"),
+    quoteLabel: $("quote-label"),
+    subject: $("quote-subject"),
+    meta: $("quote-meta"),
+    priceRows: $("price-rows"),
+    priceWise: $("price-wise"),
+    priceWiseKrw: $("price-wise-krw"),
+    priceCard: $("price-card"),
+    mode: $("price-mode"),
+    priceCardKrw: $("price-card-krw"),
+    customQuote: $("custom-quote"),
+    customTitle: $("custom-title"),
+    customText: $("custom-text"),
+    quoteIncl: $("quote-incl"),
+    perPerson: $("per-person"),
+    quoteNote: $("quote-note"),
+    waBtn: $("wa-btn"),
+    preview: $("wa-preview"),
+    quotePanel: $("quote-panel"),
+    mbBar: $("mobile-bar"),
+    mbPrice: $("mb-price"),
+    mbSub: $("mb-sub"),
+    mbBtn: $("mb-btn"),
+    year: $("year")
+  };
+
+  var state = {
+    view: "home",
+    cat: null,
+    selected: { tours: "tradicional6h", paquetes: "paq-esencial", belleza: "bel-clinica", medida: "med-personal" },
+    date: "",
+    pax: 2,
+    notes: "",
+    destino: "suwon",
+    hotel: "hotel-any",
+    budget: "a-definir"
+  };
+
+  /* ---------- helpers ---------- */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function toISO(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function parseISO(value) {
+    var p = String(value).split("-");
+    if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || !d) return null;
+    var dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function formatKRW(n) {
+    return "₩" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+
+  function formatUSD(n) {
+    return "$" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function formatShortDate(d) {
+    return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + "/" + d.getFullYear();
+  }
+
+  function formatLongDate(d) {
+    return WEEKDAYS[d.getDay()] + ", " + d.getDate() + " de " + MONTHS[d.getMonth()] + " de " + d.getFullYear();
+  }
+
+  /* Temporada 2027: baja / alta / especial (por día y mes, para cualquier año) */
+  function seasonKey(date) {
+    if (!date) return "off";
+    var md = (date.getMonth() + 1) * 100 + date.getDate();
+    if ((md >= 320 && md <= 415) || (md >= 1001 && md <= 1031)) return "esp";
+    if ((md >= 301 && md <= 319) || (md >= 416 && md <= 531) || (md >= 901 && md <= 930) || (md >= 1101 && md <= 1115)) return "alta";
+    return "off";
+  }
+
+  function maxPaxFor(tour) {
+    return (tour && tour.cat === "tours") ? MAX_PAX_TOUR : MAX_PAX_QUOTE;
+  }
+
+  function optionLabel(list, value) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].value === value) return list[i].label;
+    }
+    return value;
+  }
+
+  function currentTour() {
+    if (state.view !== "category" || !state.cat) return null;
+    return TOURS[state.selected[state.cat]] || null;
+  }
+
+  /* ---------- pricing ---------- */
+  function computeQuote(tour) {
+    if (!tour || tour.mode !== "fixed") return null;
+    var p = PRICES[tour.id];
+    if (!p) return null;
+    var sk = seasonKey(parseISO(state.date));
+    var pax = Math.max(1, Math.min(maxPaxFor(tour), state.pax));
+    var row, mode;
+    if (p.walk && pax <= 6) {
+      row = p.walk[sk][pax - 1];
+      mode = "walk";
+    } else {
+      row = p.car[sk === "esp" ? "esp" : "n"][pax - 1];
+      mode = "car";
+    }
+    return {
+      total: row[0],
+      deposit: row[1],
+      balance: row[0] - row[1],
+      vehicle: mode === "car" ? (VEHICLE_ES[row[2]] || row[2]) : null,
+      hours: mode === "walk" ? 6 : 8,
+      mode: mode,
+      season: sk,
+      krw: row[0] * KRW_RATE,
+      depKrw: row[1] * KRW_RATE,
+      pax: pax
+    };
+  }
+
+  /* ---------- message ---------- */
+  function buildMessage() {
+    var tour = currentTour();
+    if (!tour) return "";
+    var cat = CATEGORIES[state.cat];
+    var d = parseISO(state.date);
+    var quote = computeQuote(tour);
+    var notes = state.notes.replace(/\s+/g, " ").trim();
+
+    var lines = [];
+    lines.push("¡Hola, Som Travel Korea! Quiero hacer una consulta.");
+    lines.push("");
+    lines.push("• Menú: " + cat.name);
+    lines.push("• Tour: " + tour.label + (tour.sub ? " (" + tour.sub + ")" : ""));
+    if (tour.destinos) {
+      lines.push("• Destino: " + DESTINOS[state.destino]);
+    }
+    lines.push("• Fecha: " + (d ? formatShortDate(d) + " (" + WEEKDAYS[d.getDay()] + ")" : "por definir"));
+    lines.push("• Personas: " + state.pax);
+    if (tour.extraField === "hotel") {
+      lines.push("• Hotel: " + optionLabel(HOTEL_OPTIONS, state.hotel));
+    }
+    if (tour.extraField === "budget") {
+      lines.push("• Presupuesto: " + optionLabel(BUDGET_OPTIONS, state.budget));
+    }
+
+    if (quote) {
+      lines.push("• Temporada: " + SEASON_ES[quote.season]);
+      lines.push("• Precio del grupo: " + formatUSD(quote.total) + " USD (≈ " + formatKRW(quote.krw) + ")");
+      lines.push("• Reserva online: " + formatUSD(quote.deposit) + " USD · resto en efectivo el día del tour: " + formatUSD(quote.balance) + " USD");
+      if (quote.pax >= 2) {
+        lines.push("• Por persona: ≈ " + formatUSD(quote.total / quote.pax) + " USD");
+      }
+      lines.push("• Modalidad: " + (quote.mode === "walk" ? "a pie, 6 h" : "vehículo privado " + (quote.vehicle || "") + ", 8 h"));
+      lines.push("• Incluye: guía privado en español y entradas a los lugares del itinerario");
+    } else {
+      lines.push("• Cotización: " + (tour.quoteShort || tour.quoteTitle || "personalizada"));
+    }
+
+    if (notes) lines.push("• Notas: " + notes);
+    lines.push("");
+    lines.push(quote ? "¿Tienen disponibilidad para esa fecha? ¡Gracias!" : "¿Me pueden enviar una propuesta? ¡Gracias!");
+
+    return lines.join("\n");
+  }
+
+  function waHref(message) {
+    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
+  }
+
+  /* ---------- tour cards ---------- */
+  function tourCardHTML(t, isSelected) {
+    var hasImg = !!t.img;
+    var html = "";
+    html += '<div class="tour' + (isSelected ? ' is-selected' : '') + '" data-tour="' + t.id + '">';
+    html += '  <label class="tour-pick">';
+    html += '    <input type="radio" name="tour" value="' + t.id + '"' + (isSelected ? ' checked' : '') + '>';
+    html += '    <span class="tour-body' + (hasImg ? '' : ' tour-body--noimg') + '">';
+    html += '      <span class="radio" aria-hidden="true"></span>';
+    if (hasImg) {
+      html += '      <span class="tour-thumb"><img src="' + t.img + '" alt="" width="1000" height="562" loading="lazy"></span>';
+    }
+    html += '      <span class="tour-text">';
+    html += '        <span class="tour-top">';
+    html += '          <span class="tour-title">' + t.label + (t.sub ? ' <span class="tour-sub">· ' + t.sub + '</span>' : '') + '</span>';
+    html += '          <span class="tour-price">' + (t.mode === "fixed" ? 'grupo desde <b>$' + t.priceFrom + '</b>' : 'a cotizar') + '</span>';
+    html += '        </span>';
+    html += '        <span class="tour-desc">' + t.desc + '</span>';
+    if (t.itinList) {
+      html += '        <span class="itin">';
+      html += '          <span class="itin-label">' + t.itinLabel + '</span>';
+      html += '          <span class="itin-list">' + t.itinList + '</span>';
+      html += '        </span>';
+    }
+    if (t.includes && t.includes.length) {
+      html += '        <span class="tour-incl">';
+      for (var i = 0; i < t.includes.length; i++) {
+        html += '<span><b aria-hidden="true">✓</b><span>' + t.includes[i] + '</span></span>';
+      }
+      html += '        </span>';
+    }
+    if (t.tags && t.tags.length) {
+      html += '        <span class="tags">';
+      for (var j = 0; j < t.tags.length; j++) {
+        html += '<span class="tag' + (t.tags[j].ok ? ' tag--ok' : '') + '">' + t.tags[j].label + '</span>';
+      }
+      html += '        </span>';
+    }
+    html += '      </span>';
+    html += '    </span>';
+    html += '  </label>';
+
+    if (t.destinos) {
+      html += '  <div class="destino' + (isSelected ? ' is-visible' : '') + '">';
+      html += '    <p class="destino-label">Elige tu destino</p>';
+      html += '    <div class="destino-opts">';
+      html += '      <label class="destino-opt"><input type="radio" name="destino" value="suwon"' + (state.destino === "suwon" ? " checked" : "") + '><span>Suwon · Fortaleza Hwaseong</span></label>';
+      html += '      <label class="destino-opt"><input type="radio" name="destino" value="nami"' + (state.destino === "nami" ? " checked" : "") + '><span>Isla Nami + Rail Bike</span></label>';
+      html += '      <label class="destino-opt"><input type="radio" name="destino" value="dmz"' + (state.destino === "dmz" ? " checked" : "") + '><span>DMZ</span></label>';
+      html += '    </div>';
+      html += '  </div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderTours(catId) {
+    var cat = CATEGORIES[catId];
+    var selected = state.selected[catId];
+    var html = "";
+    for (var i = 0; i < cat.tours.length; i++) {
+      var id = cat.tours[i];
+      html += tourCardHTML(TOURS[id], id === selected);
+    }
+    el.tourList.innerHTML = html;
+    el.tourList.setAttribute("aria-label", cat.name);
+    el.tourCount.textContent = cat.tours.length + " opciones";
+  }
+
+  function syncSelectionUi() {
+    if (state.view !== "category") return;
+    var tourId = state.selected[state.cat];
+    var cards = el.tourList.querySelectorAll(".tour");
+    for (var i = 0; i < cards.length; i++) {
+      var on = cards[i].getAttribute("data-tour") === tourId;
+      cards[i].classList.toggle("is-selected", on);
+      var dz = cards[i].querySelector(".destino");
+      if (dz) dz.classList.toggle("is-visible", on);
+    }
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    if (state.view !== "category") return;
+    var tour = currentTour();
+    if (!tour) return;
+    var maxPax = maxPaxFor(tour);
+    if (state.pax > maxPax) state.pax = maxPax;
+    el.paxValue.max = String(maxPax);
+    if (document.activeElement !== el.paxValue) {
+      el.paxValue.value = String(state.pax);
+    }
+    el.paxUnit.textContent = state.pax === 1 ? "persona" : "personas";
+    el.paxMinus.disabled = state.pax <= 1;
+    el.paxPlus.disabled = state.pax >= maxPax;
+    var cat = CATEGORIES[state.cat];
+    var d = parseISO(state.date);
+    var quote = computeQuote(tour);
+    var isTourDay = !!(tour.destinos || tour.cat === "belleza" || (tour.cat === "tours" && tour.mode === "fixed"));
+
+    /* category header */
+    el.catEyebrow.textContent = cat.eyebrow;
+    el.catTitle.textContent = cat.name;
+    el.catDesc.textContent = cat.desc;
+
+    /* tabs + header nav */
+    var tabs = document.querySelectorAll(".cat-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].getAttribute("data-tab") === state.cat) tabs[i].setAttribute("aria-current", "true");
+      else tabs[i].removeAttribute("aria-current");
+    }
+    var navs = document.querySelectorAll(".header-nav a[data-nav]");
+    for (var n = 0; n < navs.length; n++) {
+      if (state.view === "category" && navs[n].getAttribute("data-nav") === state.cat) navs[n].setAttribute("aria-current", "true");
+      else navs[n].removeAttribute("aria-current");
+    }
+
+    syncSelectionUi();
+
+    /* step 01 · date */
+    el.dateTitle.textContent = isTourDay ? "Fecha del tour" : "Fecha de inicio del viaje";
+    el.date.setAttribute("aria-label", el.dateTitle.textContent);
+    if (quote) {
+      el.dateNote.textContent = "El precio se calcula automáticamente según la fecha elegida.";
+    } else {
+      el.dateNote.textContent = "La cotización se ajusta a la fecha del viaje.";
+    }
+    if (d) el.dateHuman.textContent = formatLongDate(d);
+    else el.dateHuman.textContent = isTourDay ? "Elige la fecha de tu tour." : "Elige la fecha de inicio del viaje.";
+
+    /* step 02 · pax */
+    el.paxHint.textContent = quote ? "Precio por grupo" : "Cotización a medida";
+    if (quote) {
+      if (PRICES[tour.id] && PRICES[tour.id].walk) {
+        el.paxNote.textContent = state.pax <= 6
+          ? "Hasta 6 personas el tour se hace a pie (6 h). Desde 7 personas se añade vehículo privado y el tour pasa a 8 h."
+          : "Con " + state.pax + " personas el tour se hace con vehículo privado (" + (quote.vehicle || "") + "), 8 h.";
+      } else {
+        el.paxNote.textContent = "El precio es por grupo e incluye vehículo privado con chofer durante 8 h (" + (quote.vehicle || "") + ").";
+      }
+    } else if (tour.id === "med-b2b") {
+      el.paxNote.textContent = "Indica el número aproximado de pasajeros del grupo. Si son más de 8, indícalo en las notas.";
+    } else {
+      el.paxNote.textContent = "Indica cuántas personas viajan; lo tendremos en cuenta en la cotización. Si son más de 8, indícalo en las notas.";
+    }
+    el.vipHint.classList.remove("is-visible");
+
+    /* step 03 · extra field (hotel / budget) */
+    var field = tour.extraField || null;
+    if (field) {
+      el.extraStep.style.display = "";
+      if (el.extraSelect.getAttribute("data-field") !== field) {
+        el.extraSelect.setAttribute("data-field", field);
+        var opts = field === "hotel" ? HOTEL_OPTIONS : BUDGET_OPTIONS;
+        var optHtml = "";
+        for (var k = 0; k < opts.length; k++) {
+          optHtml += '<option value="' + opts[k].value + '">' + opts[k].label + '</option>';
+        }
+        el.extraSelect.innerHTML = optHtml;
+      }
+      var curVal = field === "hotel" ? state.hotel : state.budget;
+      el.extraSelect.value = curVal;
+      var extraName = field === "hotel" ? "Hotel" : "Presupuesto";
+      el.extraTitle.textContent = extraName;
+      el.extraLabel.textContent = extraName;
+      el.extraNote.textContent = field === "hotel"
+        ? "La cotización se ajusta al tipo de alojamiento que prefieras. Si aún no lo sabes, te orientamos."
+        : "Un rango aproximado por persona nos ayuda a proponerte la mejor opción.";
+    } else {
+      el.extraStep.style.display = "none";
+    }
+    el.notesN.textContent = field ? "04" : "03";
+
+    /* step · notes */
+    el.notes.placeholder = cat.placeholder;
+
+    /* quote panel */
+    el.quoteLabel.textContent = quote ? "Precio estimado" : "Cotización";
+    el.subject.textContent = tour.label + (tour.sub ? " · " + tour.sub : "");
+
+    var metaParts = [cat.name, state.pax + (state.pax === 1 ? " persona" : " personas")];
+    if (tour.destinos) metaParts.push(DESTINOS[state.destino]);
+    metaParts.push(quote ? "Precio por grupo" : "A cotizar");
+    el.meta.textContent = metaParts.join(" · ");
+
+    if (quote) {
+      el.priceRows.style.display = "";
+      el.customQuote.classList.remove("is-visible");
+      el.priceWise.textContent = formatUSD(quote.total) + " USD";
+      el.priceWiseKrw.textContent = "≈ " + formatKRW(quote.krw);
+      el.priceCard.textContent = formatUSD(quote.deposit) + " USD";
+      el.priceCardKrw.textContent = "Resto: " + formatUSD(quote.balance) + " USD";
+      el.mode.textContent = quote.mode === "walk" ? "A pie · 6 h" : "Vehículo privado · 8 h";
+      el.quoteNote.textContent = "Precio por grupo · Guía privado en español y entradas del itinerario incluidas. No incluye comidas, bebidas ni transporte público.";
+
+      if (quote.pax >= 2) {
+        el.perPerson.style.display = "";
+        el.perPerson.innerHTML = "≈ <b>" + formatUSD(quote.total / quote.pax) + " USD</b>&nbsp;/ persona";
+      } else {
+        el.perPerson.style.display = "none";
+      }
+    } else {
+      el.priceRows.style.display = "none";
+      el.customQuote.classList.add("is-visible");
+      el.customTitle.textContent = tour.quoteTitle || "Cotización personalizada";
+      el.customText.textContent = tour.quoteText || "";
+      var inclHtml = "";
+      var incs = tour.includes || [];
+      for (var m = 0; m < incs.length; m++) {
+        inclHtml += '<li><b aria-hidden="true">✓</b><span>' + incs[m] + '</span></li>';
+      }
+      el.quoteIncl.innerHTML = inclHtml;
+      el.quoteIncl.style.display = incs.length ? "" : "none";
+      el.perPerson.style.display = "none";
+      el.quoteNote.textContent = "El precio final se confirma por WhatsApp según la fecha y los detalles que nos cuentes.";
+    }
+
+    var message = buildMessage();
+    var href = waHref(message);
+    el.waBtn.setAttribute("href", href);
+    el.preview.textContent = message;
+
+    el.mbPrice.textContent = quote ? formatUSD(quote.total) + " USD" : "A cotizar";
+    el.mbSub.textContent = tour.label + " · " + state.pax + (state.pax === 1 ? " persona" : " personas") +
+                           (tour.destinos ? " · " + DESTINOS[state.destino] : "");
+    el.mbBtn.setAttribute("href", href);
+
+    updateBar();
+  }
+
+  /* ---------- mobile bar visibility ---------- */
+  function updateBar() {
+    if (state.view !== "category" || window.innerWidth >= 920) {
+      el.mbBar.classList.remove("is-visible");
+      return;
+    }
+    var q = el.quotePanel.getBoundingClientRect();
+    var panelInView = q.top < window.innerHeight - 80 && q.bottom > 40;
+    var show = window.scrollY > 180 && !panelInView;
+    el.mbBar.classList.toggle("is-visible", show);
+  }
+
+  /* ---------- routing (hash) ---------- */
+  function parseRoute() {
+    var h = (location.hash || "").replace(/^#\/?/, "").replace(/\/+$/, "");
+    if (CATEGORY_ORDER.indexOf(h) !== -1) return { view: "category", cat: h };
+    return { view: "home", cat: null };
+  }
+
+  function jumpTop() {
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
+
+  function applyRoute(isInit) {
+    var r = parseRoute();
+    var changed = r.view !== state.view || r.cat !== state.cat;
+    state.view = r.view;
+    state.cat = r.cat;
+
+    if (r.view === "category") {
+      el.viewHome.classList.remove("is-active");
+      el.viewCat.classList.add("is-active");
+      document.body.setAttribute("data-view", "category");
+      if (changed) renderTours(r.cat);
+      render();
+    } else {
+      el.viewCat.classList.remove("is-active");
+      el.viewHome.classList.add("is-active");
+      document.body.setAttribute("data-view", "home");
+      el.mbBar.classList.remove("is-visible");
+      var navs = document.querySelectorAll(".header-nav a[data-nav]");
+      for (var n = 0; n < navs.length; n++) navs[n].removeAttribute("aria-current");
+    }
+
+    if (!isInit && (changed || r.view === "home")) {
+      jumpTop();
+    }
+    updateBar();
+  }
+
+  /* ---------- events ---------- */
+  el.tourList.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t || !t.name) return;
+    if (t.name === "tour") {
+      state.selected[state.cat] = t.value;
+      render();
+    } else if (t.name === "destino") {
+      state.destino = t.value;
+      render();
+    }
+  });
+
+  el.date.addEventListener("change", function () {
+    state.date = el.date.value;
+    render();
+  });
+
+  el.notes.addEventListener("input", function () {
+    state.notes = el.notes.value;
+    render();
+  });
+
+  function setPax(value) {
+    var max = maxPaxFor(currentTour());
+    var v = Math.max(1, Math.min(max, value));
+    state.pax = v;
+    el.paxValue.max = String(max);
+    el.paxValue.value = String(v);
+    el.paxUnit.textContent = v === 1 ? "persona" : "personas";
+    el.paxMinus.disabled = v <= 1;
+    el.paxPlus.disabled = v >= max;
+    render();
+  }
+
+  el.paxMinus.addEventListener("click", function () { setPax(state.pax - 1); });
+  el.paxPlus.addEventListener("click", function () { setPax(state.pax + 1); });
+  el.paxValue.addEventListener("focus", function () { el.paxValue.select(); });
+  el.paxValue.addEventListener("input", function () {
+    var raw = el.paxValue.value.replace(/\D/g, "");
+    if (!raw) return;
+    var n = parseInt(raw, 10);
+    var max = maxPaxFor(currentTour());
+    if (n > max) { n = max; el.paxValue.value = String(n); }
+    if (n >= 1) {
+      state.pax = n;
+      el.paxUnit.textContent = n === 1 ? "persona" : "personas";
+      el.paxMinus.disabled = n <= 1;
+      el.paxPlus.disabled = n >= max;
+      render();
+    }
+  });
+  function commitPaxInput() {
+    var n = parseInt(el.paxValue.value, 10);
+    setPax(isNaN(n) ? state.pax : n);
+  }
+  el.paxValue.addEventListener("change", commitPaxInput);
+  el.paxValue.addEventListener("blur", commitPaxInput);
+  el.paxValue.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); el.paxValue.blur(); }
+  });
+
+  el.extraSelect.addEventListener("change", function () {
+    var field = el.extraSelect.getAttribute("data-field");
+    if (field === "hotel") state.hotel = el.extraSelect.value;
+    else if (field === "budget") state.budget = el.extraSelect.value;
+    render();
+  });
+
+  window.addEventListener("hashchange", function () { applyRoute(false); });
+  window.addEventListener("scroll", updateBar, { passive: true });
+  window.addEventListener("resize", updateBar);
+
+  /* ---------- init ---------- */
+  (function init() {
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var target = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
+
+    state.date = toISO(target);
+    el.date.value = state.date;
+    el.date.min = toISO(today);
+
+    el.year.textContent = String(today.getFullYear());
+    setPax(2);
+    applyRoute(true);
+  })();
+
+  /* expose for testing */
+  window.__STK = {
+    state: state,
+    CATEGORIES: CATEGORIES,
+    TOURS: TOURS,
+    open: function (catId) { location.hash = "#/" + catId; },
+    getMessage: function () { return buildMessage(); },
+    getWaHref: function () { return el.waBtn.getAttribute("href"); },
+    getQuote: function () { return computeQuote(currentTour()); },
+    setState: function (patch) {
+      if (patch.cat !== undefined) { location.hash = "#/" + patch.cat; }
+      if (patch.tour !== undefined && state.cat) {
+        state.selected[state.cat] = patch.tour;
+        var ti = el.tourList.querySelector('input[name="tour"][value="' + patch.tour + '"]');
+        if (ti) ti.checked = true;
+      }
+      if (patch.date !== undefined) { state.date = patch.date; el.date.value = patch.date; }
+      if (patch.pax !== undefined) { var pmax = maxPaxFor(currentTour()); state.pax = Math.max(1, Math.min(pmax, patch.pax)); el.paxValue.max = String(pmax); el.paxValue.value = String(state.pax); el.paxUnit.textContent = state.pax === 1 ? "persona" : "personas"; el.paxMinus.disabled = state.pax <= 1; el.paxPlus.disabled = state.pax >= pmax; }
+      if (patch.destino !== undefined) {
+        state.destino = patch.destino;
+        var di = el.tourList.querySelector('input[name="destino"][value="' + patch.destino + '"]');
+        if (di) di.checked = true;
+      }
+      if (patch.hotel !== undefined) state.hotel = patch.hotel;
+      if (patch.budget !== undefined) state.budget = patch.budget;
+      if (patch.notes !== undefined) { state.notes = patch.notes; el.notes.value = patch.notes; }
+      render();
+      return { message: buildMessage(), quote: computeQuote(currentTour()) };
+    }
+  };
+})();
+</script>
+</body>
+</html>
