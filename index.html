@@ -2555,7 +2555,7 @@
     lines.push("¡Hola, Som Travel Korea! Quiero hacer una consulta.");
     lines.push("");
     lines.push("• Menú: " + cat.name);
-    lines.push("• Tour: " + tour.label + (tour.sub ? " (" + tour.sub + ")" : ""));
+    lines.push("• Tour: " + tour.label);
     if (tour.destinos) {
       lines.push("• Destino: " + DESTINOS[state.destino]);
     }
@@ -2569,14 +2569,18 @@
     }
 
     if (quote) {
-      lines.push("• Temporada: " + SEASON_ES[quote.season]);
-      lines.push("• Precio del grupo: " + formatUSD(quote.total) + " USD (≈ " + formatKRW(quote.krw) + ")");
+      lines.push("• Precio del grupo: " + formatUSD(quote.total) + " USD");
       lines.push("• Reserva online: " + formatUSD(quote.deposit) + " USD · resto en efectivo el día del tour: " + formatUSD(quote.balance) + " USD");
-      if (quote.pax >= 2) {
-        lines.push("• Por persona: ≈ " + formatUSD(quote.total / quote.pax) + " USD");
-      }
       lines.push("• Modalidad: " + (quote.mode === "walk" ? "a pie, 6 h" : "vehículo privado " + (quote.vehicle || "") + ", 8 h"));
-      lines.push("• Incluye: guía privado en español y entradas a los lugares del itinerario");
+      var incMsg = "guía privado en español, entradas del itinerario";
+      var excMsg = "comidas y bebidas, gastos personales";
+      if (quote.mode === "walk") {
+        excMsg = "comidas y bebidas, transporte público, gastos personales";
+      } else {
+        incMsg += ", vehículo privado con conductor (8 h)";
+      }
+      lines.push("• Incluye: " + incMsg);
+      lines.push("• No incluye: " + excMsg);
     } else {
       lines.push("• Cotización: " + (tour.quoteShort || tour.quoteTitle || "personalizada"));
     }
