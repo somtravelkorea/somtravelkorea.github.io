@@ -2550,7 +2550,7 @@
 
   /* ---------- tour cards ---------- */
   function tourCardHTML(t, isSelected) {
-    var hasImg = !!t.img;
+    var hasImg = false; /* 목록 카드 사진은 가독성을 위해 제외 */
     var html = "";
     html += '<div class="tour' + (isSelected ? ' is-selected' : '') + '" data-tour="' + t.id + '">';
     html += '  <label class="tour-pick">';
