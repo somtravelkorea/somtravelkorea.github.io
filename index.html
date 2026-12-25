@@ -725,21 +725,6 @@
     margin-top:4px;
     line-height:1.5;
   }
-  .tour-price{
-    font-size:11px;
-    font-weight:600;
-    color:var(--ink-3);
-    letter-spacing:0;
-    white-space:nowrap;
-    margin-left:auto;
-  }
-  .tour-price b{
-    font-family:var(--font-display);
-    font-size:16px;
-    font-weight:500;
-    color:var(--ink);
-    letter-spacing:-0.01em;
-  }
   .itin{
     display:block;
     margin-top:9px;
@@ -882,83 +867,31 @@
     color:var(--on-dark-2);
     margin-top:5px;
   }
-  .price-rows{
-    margin-top:17px;
+  .quote-info{
+    margin-top:16px;
+    padding:12px 0 13px;
     border-top:1px solid rgba(250,248,245,0.24);
-  }
-  .price-row{
-    background:transparent;
-    padding:15px 0;
+    border-bottom:1px solid rgba(250,248,245,0.16);
     display:flex;
-    align-items:center;
+    align-items:baseline;
     justify-content:space-between;
     gap:12px;
-    border-bottom:1px solid rgba(250,248,245,0.16);
   }
-  .price-row .method{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:2px;
-    min-width:0;
-  }
-  .price-row .method b{
+  .quote-info .qi-label{
     font-family:var(--font-ui);
     font-size:12.5px;
     font-weight:600;
     color:var(--on-dark);
     letter-spacing:-0.005em;
   }
-  .price-row .method small{
-    font-size:11px;
-    color:var(--on-dark-3);
-  }
-  .badge{
-    display:inline-block;
-    font-family:var(--font-ui);
-    font-size:9px;
-    font-weight:700;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    background:var(--on-dark);
-    color:var(--accent);
-    border-radius:2px;
-    padding:2px 6px;
-    margin-top:2px;
-  }
-  .price-row .amount{
-    text-align:right;
-    white-space:nowrap;
-  }
-  .price-row .amount strong{
-    display:block;
+  .quote-info .qi-value{
     font-family:var(--font-display);
-    font-size:24px;
+    font-size:17px;
     font-weight:500;
-    letter-spacing:-0.01em;
-    line-height:1.15;
-  }
-  .price-row .amount span{
-    font-size:11px;
-    color:var(--on-dark-3);
-    display:block;
-    margin-top:2px;
-  }
-  .price-row .amount .per-person{
-    display:block;
-    margin-top:5px;
-    padding-top:5px;
-    border-top:1px solid rgba(250,248,245,0.16);
-    font-size:11px;
-    color:var(--on-dark-2);
-    white-space:nowrap;
-  }
-  .price-row .amount .per-person b{
     color:var(--on-dark);
-    font-family:var(--font-display);
-    font-weight:500;
-    font-size:14px;
     letter-spacing:-0.01em;
+    line-height:1.2;
+    text-align:right;
   }
   .custom-quote{
     margin-top:17px;
@@ -1462,13 +1395,15 @@
     text-transform:uppercase;
     color:var(--ink-3);
   }
-  .mb-price{
+  .mb-title{
     font-family:var(--font-display);
-    font-size:21px;
+    font-size:17px;
     font-weight:500;
     letter-spacing:-0.01em;
-    line-height:1.15;
+    line-height:1.2;
     white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
   }
   .mb-sub{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .mb-btn{
@@ -1489,7 +1424,7 @@
   }
   .mb-btn:active{background:var(--accent-2);}
   @media (max-width:360px){
-    .mb-price{font-size:18px;}
+    .mb-title{font-size:15px;}
     .mb-btn{padding:11px 13px;font-size:12.5px;}
   }
 
@@ -1555,7 +1490,6 @@
       position:sticky;
       top:82px;
     }
-    .price-row .amount strong{font-size:27px;}
     .pillars{padding:70px 0 10px;}
     .includes{padding:54px 0 10px;}
     .cat-view{padding:14px 0 36px;}
@@ -1789,32 +1723,13 @@
             <div class="tour-list" id="tour-list" role="radiogroup" aria-label="Tours disponibles"></div>
           </div>
 
-          <aside class="quote-panel" id="quote-panel" aria-label="Consulta y precio estimado">
+          <aside class="quote-panel" id="quote-panel" aria-label="Consulta por WhatsApp">
             <p class="quote-subject" id="quote-subject">Seúl Tradicional</p>
-            <p class="quote-meta" id="quote-meta">Tours privados de un día · 2 personas · Precio por grupo</p>
+            <p class="quote-meta" id="quote-meta">Tours privados de un día · 2 personas</p>
 
-            <div class="price-rows" id="price-rows">
-              <div class="price-row">
-                <span class="method">
-                  <b>Precio del grupo estimado</b>
-                  <small id="price-mode">A pie · 6 h</small>
-                </span>
-                <span class="amount">
-                  <strong id="price-wise">$380 USD</strong>
-                  <span id="price-wise-krw">≈ ₩494.000</span>
-                  <span class="per-person" id="per-person">≈ <b>$220 USD</b>&nbsp;/ persona</span>
-                </span>
-              </div>
-              <div class="price-row">
-                <span class="method">
-                  <b>Reserva online</b>
-                  <small>Resto en efectivo el día del tour</small>
-                </span>
-                <span class="amount">
-                  <strong id="price-card">$30 USD</strong>
-                  <span id="price-card-krw">Resto: $350 USD</span>
-                </span>
-              </div>
+            <div class="quote-info" id="quote-info">
+              <span class="qi-label">Duración</span>
+              <span class="qi-value" id="quote-duration">A pie · 6 h</span>
             </div>
 
             <div class="custom-quote" id="custom-quote">
@@ -1834,7 +1749,7 @@
               </div>
             </div>
 
-            <p class="quote-note" id="quote-note">Precio por grupo · Entradas a los lugares del itinerario incluidas. No incluye comidas, bebidas ni transporte público.</p>
+            <p class="quote-note" id="quote-note"></p>
 
             <div class="psteps">
               <div class="step">
@@ -1846,14 +1761,13 @@
                   <input type="date" id="tour-date" aria-label="Fecha del tour">
                 </div>
                 <p class="date-human" id="date-human"></p>
-                <p class="step-note" id="date-note">El precio es el mismo en cualquier fecha del año.</p>
               </div>
 
               <div class="step">
                 <div class="step-head">
                   <span class="n" aria-hidden="true">02</span>
                   <span class="title">Personas</span>
-                  <span class="hint" id="pax-hint">Precio por grupo</span>
+                  <span class="hint" id="pax-hint"></span>
                 </div>
                 <div class="stepper">
                   <button type="button" id="pax-minus" aria-label="Quitar una persona">−</button>
@@ -1890,7 +1804,7 @@
 
             <a class="wa-btn" id="wa-btn" href="https://wa.me/821052045193" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.15c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
-              Consultar por WhatsApp
+              Consultar precio por WhatsApp
             </a>
             <p class="wa-sub">Te respondemos normalmente en pocas horas.</p>
 
@@ -1932,7 +1846,6 @@
         <a href="#/paquetes">Paquetes completos en Corea</a><br>
         <a href="#/belleza">Belleza en Corea</a><br>
         <a href="#/medida">Viajes a medida</a>
-        <p>Precios en dólares (USD). La referencia en wones es aproximada.</p>
       </div>
     </div>
 
@@ -1946,10 +1859,10 @@
 <div class="mobile-bar" id="mobile-bar">
   <div class="mb-info">
     <span class="mb-label">Tour seleccionado</span>
-    <span class="mb-price" id="mb-price">$440 USD</span>
-    <span class="mb-sub" id="mb-sub">Seúl Tradicional · 2 personas</span>
+    <span class="mb-title" id="mb-title">Seúl Tradicional</span>
+    <span class="mb-sub" id="mb-sub">2 personas · A pie · 6 h</span>
   </div>
-  <a class="mb-btn" id="mb-btn" href="https://wa.me/821052045193" target="_blank" rel="noopener">Consultar</a>
+  <a class="mb-btn" id="mb-btn" href="https://wa.me/821052045193" target="_blank" rel="noopener">Consultar precio</a>
 </div>
 
 <script>
@@ -1957,7 +1870,6 @@
   "use strict";
 
   var WA_NUMBER = "821052045193";
-  var KRW_RATE = 1300;      /* 기준 환율 1.300 KRW/USD */
   var MAX_PAX_TOUR = 40;    /* tours de un día: 1 a 40 personas */
   var MAX_PAX_QUOTE = 8;
   var VEHICLE_ES = { "스타리아": "Staria", "솔라티": "Solati", "미니버스": "Minibús", "대형버스": "Autobús" };
@@ -2343,11 +2255,10 @@
 
   var BUDGET_OPTIONS = [
     { value: "a-definir", label: "Aún por definir" },
-    { value: "u500", label: "Hasta $500 USD por persona" },
-    { value: "500-1000", label: "$500 – $1,000 USD por persona" },
-    { value: "1000-2000", label: "$1,000 – $2,000 USD por persona" },
-    { value: "2000-4000", label: "$2,000 – $4,000 USD por persona" },
-    { value: "4000+", label: "Más de $4,000 USD por persona" }
+    { value: "ajustado", label: "Lo más económico posible" },
+    { value: "medio", label: "Presupuesto medio" },
+    { value: "amplio", label: "Presupuesto amplio" },
+    { value: "sin-limite", label: "Sin límite definido" }
   ];
 
   var WEEKDAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -2367,7 +2278,6 @@
     date: $("tour-date"),
     dateTitle: $("date-title"),
     dateHuman: $("date-human"),
-    dateNote: $("date-note"),
     paxMinus: $("pax-minus"),
     paxPlus: $("pax-plus"),
     paxValue: $("pax-value"),
@@ -2385,17 +2295,12 @@
     quoteLabel: null,
     subject: $("quote-subject"),
     meta: $("quote-meta"),
-    priceRows: $("price-rows"),
-    priceWise: $("price-wise"),
-    priceWiseKrw: $("price-wise-krw"),
-    priceCard: $("price-card"),
-    mode: $("price-mode"),
-    priceCardKrw: $("price-card-krw"),
+    quoteInfo: $("quote-info"),
+    quoteDuration: $("quote-duration"),
     customQuote: $("custom-quote"),
     customTitle: $("custom-title"),
     customText: $("custom-text"),
     quoteIncl: $("quote-incl"),
-    perPerson: $("per-person"),
     quoteNote: $("quote-note"),
     quoteIo: $("quote-io"),
     inclList: $("incl-list"),
@@ -2404,7 +2309,7 @@
     preview: $("wa-preview"),
     quotePanel: $("quote-panel"),
     mbBar: $("mobile-bar"),
-    mbPrice: $("mb-price"),
+    mbTitle: $("mb-title"),
     mbSub: $("mb-sub"),
     mbBtn: $("mb-btn"),
     year: $("year")
@@ -2437,14 +2342,6 @@
     var dt = new Date(y, m - 1, d);
     if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
     return dt;
-  }
-
-  function formatKRW(n) {
-    return "₩" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  }
-
-  function formatUSD(n) {
-    return "$" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
 
   function formatShortDate(d) {
@@ -2503,8 +2400,6 @@
       hours: mode === "walk" ? 6 : 8,
       mode: mode,
       season: sk,
-      krw: row[0] * KRW_RATE,
-      depKrw: row[1] * KRW_RATE,
       pax: pax
     };
   }
@@ -2519,7 +2414,7 @@
     var notes = state.notes.replace(/\s+/g, " ").trim();
 
     var lines = [];
-    lines.push("¡Hola, Som Travel Korea! Quiero hacer una consulta.");
+    lines.push("¡Hola, Som Travel Korea! Quiero consultar el precio de un tour.");
     lines.push("");
     lines.push("• Menú: " + cat.name);
     lines.push("• Tour: " + tour.label);
@@ -2536,8 +2431,6 @@
     }
 
     if (quote) {
-      lines.push("• Precio del grupo: " + formatUSD(quote.total) + " USD");
-      lines.push("• Reserva online: " + formatUSD(quote.deposit) + " USD · resto en efectivo el día del tour: " + formatUSD(quote.balance) + " USD");
       lines.push("• Modalidad: " + (quote.mode === "walk" ? "a pie, 6 h" : "vehículo privado " + (quote.vehicle || "") + ", 8 h"));
       var incMsg = "guía privado en español, entradas del itinerario";
       var excMsg = "comidas y bebidas, gastos personales";
@@ -2554,7 +2447,7 @@
 
     if (notes) lines.push("• Notas: " + notes);
     lines.push("");
-    lines.push(quote ? "¿Tienen disponibilidad para esa fecha? ¡Gracias!" : "¿Me pueden enviar una propuesta? ¡Gracias!");
+    lines.push(quote ? "¿Me pueden confirmar el precio y la disponibilidad para esa fecha? ¡Gracias!" : "¿Me pueden enviar una propuesta? ¡Gracias!");
 
     return lines.join("\n");
   }
@@ -2578,7 +2471,6 @@
     html += '      <span class="tour-text">';
     html += '        <span class="tour-top">';
     html += '          <span class="tour-title">' + t.label + (t.sub ? ' <span class="tour-sub">· ' + t.sub + '</span>' : '') + '</span>';
-    html += '          <span class="tour-price">' + (t.mode === "fixed" ? 'grupo desde <b>$' + t.priceFrom + '</b>' : 'a cotizar') + '</span>';
     html += '        </span>';
     html += '        <span class="tour-desc">' + t.desc + '</span>';
     if (t.itinList) {
@@ -2686,11 +2578,6 @@
     /* step 01 · date */
     el.dateTitle.textContent = isTourDay ? "Fecha del tour" : "Fecha de inicio del viaje";
     el.date.setAttribute("aria-label", el.dateTitle.textContent);
-    if (quote) {
-      el.dateNote.textContent = "El precio se calcula automáticamente según la fecha elegida.";
-    } else {
-      el.dateNote.textContent = "La cotización se ajusta a la fecha del viaje.";
-    }
     if (d) el.dateHuman.textContent = formatLongDate(d);
     else el.dateHuman.textContent = isTourDay ? "Elige la fecha de tu tour." : "Elige la fecha de inicio del viaje.";
 
@@ -2703,7 +2590,7 @@
           ? "Hasta 6 personas el tour se hace a pie (6 h).<br>Desde 7 personas se añade vehículo privado y el tour pasa a 8 h."
           : "Con " + state.pax + " personas el tour se hace con vehículo privado (" + (quote.vehicle || "") + "), 8 h.";
       } else {
-        el.paxNote.textContent = "El precio es por grupo e incluye vehículo privado con chofer durante 8 h (" + (quote.vehicle || "") + ").";
+        el.paxNote.textContent = "Incluye vehículo privado con chofer durante 8 h (" + (quote.vehicle || "") + ").";
       }
     } else if (tour.id === "med-b2b") {
       el.paxNote.textContent = "Indica el número aproximado de pasajeros del grupo. Si son más de 8, indícalo en las notas.";
@@ -2732,7 +2619,7 @@
       el.extraLabel.textContent = extraName;
       el.extraNote.textContent = field === "hotel"
         ? "La cotización se ajusta al tipo de alojamiento que prefieras. Si aún no lo sabes, te orientamos."
-        : "Un rango aproximado por persona nos ayuda a proponerte la mejor opción.";
+        : "Cuéntanos tu presupuesto aproximado y te proponemos la mejor opción.";
     } else {
       el.extraStep.style.display = "none";
     }
@@ -2750,13 +2637,9 @@
     el.meta.textContent = metaParts.join(" · ");
 
     if (quote) {
-      el.priceRows.style.display = "";
+      el.quoteInfo.style.display = "";
+      el.quoteDuration.textContent = quote.mode === "walk" ? "A pie · 6 h" : "Vehículo privado · 8 h";
       el.customQuote.classList.remove("is-visible");
-      el.priceWise.textContent = formatUSD(quote.total) + " USD";
-      el.priceWiseKrw.textContent = "≈ " + formatKRW(quote.krw);
-      el.priceCard.textContent = formatUSD(quote.deposit) + " USD";
-      el.priceCardKrw.textContent = "Resto: " + formatUSD(quote.balance) + " USD";
-      el.mode.textContent = quote.mode === "walk" ? "A pie · 6 h" : "Vehículo privado · 8 h";
       var incItems = ["Guía privado en español", "Entradas del itinerario"];
       var excItems = ["Comidas y bebidas", "Gastos personales"];
       if (quote.mode === "walk") {
@@ -2776,16 +2659,8 @@
       el.quoteIo.classList.remove("is-hidden");
       el.quoteNote.textContent = "";
       el.quoteNote.style.display = "none";
-
-      if (quote.pax >= 2) {
-        el.perPerson.style.display = "";
-        el.perPerson.innerHTML = "≈ <b>" + formatUSD(quote.total / quote.pax) + " USD</b>&nbsp;/ persona";
-      } else {
-        el.perPerson.style.display = "none";
-      }
-
     } else {
-      el.priceRows.style.display = "none";
+      el.quoteInfo.style.display = "none";
       el.customQuote.classList.add("is-visible");
       el.customTitle.textContent = tour.quoteTitle || "Cotización personalizada";
       el.customText.textContent = tour.quoteText || "";
@@ -2796,7 +2671,6 @@
       }
       el.quoteIncl.innerHTML = inclHtml;
       el.quoteIncl.style.display = incs.length ? "" : "none";
-      el.perPerson.style.display = "none";
       el.quoteIo.classList.add("is-hidden");
       el.quoteNote.style.display = "";
       el.quoteNote.textContent = "El precio final se confirma por WhatsApp según la fecha y los detalles que nos cuentes.";
@@ -2807,9 +2681,10 @@
     el.waBtn.setAttribute("href", href);
     el.preview.textContent = message;
 
-    el.mbPrice.textContent = quote ? formatUSD(quote.total) + " USD" : "A cotizar";
-    el.mbSub.textContent = tour.label + " · " + state.pax + (state.pax === 1 ? " persona" : " personas") +
-                           (tour.destinos ? " · " + DESTINOS[state.destino] : "");
+    el.mbTitle.textContent = tour.label;
+    el.mbSub.textContent = state.pax + (state.pax === 1 ? " persona" : " personas") +
+                           (tour.destinos ? " · " + DESTINOS[state.destino] : "") +
+                           (quote ? " · " + (quote.mode === "walk" ? "A pie · 6 h" : "Vehículo privado · 8 h") : "");
     el.mbBtn.setAttribute("href", href);
 
     updateBar();
