@@ -1016,6 +1016,30 @@
   .quote-panel .step-head .title{color:var(--on-dark);}
   .quote-panel .step-head .hint{color:var(--on-dark-3);}
 
+  /* Optional details for the WhatsApp message only */
+  #trip-details[hidden], #trip-details [hidden]{display:none}
+  #trip-details .step-head{margin-bottom:9px}
+  #trip-details .step-note{margin:0 0 12px;color:var(--on-dark-2)}
+  #trip-details input[type="text"]{
+    width:100%;min-width:0;padding:12px 13px;border-radius:3px;
+    border:1px solid rgba(250,248,245,.26);background:rgba(250,248,245,.07);
+    color:var(--on-dark);font:16px/1.4 var(--font-ui);
+  }
+  #trip-details input::placeholder{color:var(--on-dark-3);opacity:1}
+  #trip-details input[type="text"]:focus{border-color:var(--on-dark)}
+  #trip-details select{font-size:16px}
+  .flight-label{display:block;color:var(--on-dark-2);font-size:13px;margin:12px 0 5px}
+  .interest-list{display:flex;flex-wrap:wrap;gap:8px}
+  .interest-list label{
+    display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;
+    border:1px solid rgba(250,248,245,.26);border-radius:6px;cursor:pointer;
+    color:var(--on-dark);font-size:14px;line-height:1.35;
+  }
+  .interest-list input{margin:0;width:16px;height:16px;accent-color:var(--on-dark)}
+  .interest-list label:has(:checked){background:rgba(250,248,245,.15);border-color:var(--on-dark)}
+  #trip-other{margin-top:10px}
+  #trip-details .step:last-child{border-bottom:1px solid rgba(250,248,245,.2);padding-bottom:16px;margin-bottom:0}
+
   /* date / select / textarea */
   .date-row{
     display:flex;
@@ -1791,6 +1815,63 @@
                 <p class="step-note" id="extra-note"></p>
               </div>
 
+              <div id="trip-details" hidden>
+                <div class="step" id="stay-step">
+                  <div class="step-head">
+                    <span class="n" aria-hidden="true">03</span>
+                    <label class="title" for="trip-stay" id="stay-title">Ubicación del alojamiento</label>
+                    <span class="hint">Opcional</span>
+                  </div>
+                  <p class="step-note" id="stay-help"></p>
+                  <input id="trip-stay" type="text" maxlength="120" autocomplete="off" aria-describedby="stay-help">
+                </div>
+                <div id="jeju-details" hidden>
+                  <div class="step">
+                    <div class="step-head">
+                      <span class="n" aria-hidden="true">04</span>
+                      <label class="title" for="trip-duration">Duración del tour</label>
+                      <span class="hint">Opcional</span>
+                    </div>
+                    <p class="step-note" id="duration-help">Para recorrer la isla con calma, te recomendamos dedicarle al menos 2 o 3 días.</p>
+                    <select id="trip-duration" aria-describedby="duration-help">
+                      <option value="">Por definir</option>
+                      <option>1 día</option><option>2 días</option><option>3 días</option>
+                      <option>4 días</option><option>5 días</option><option>6 días</option>
+                      <option>7 días</option><option>8 días o más</option>
+                    </select>
+                  </div>
+                  <div class="step" role="group" aria-labelledby="flight-title">
+                    <div class="step-head">
+                      <span class="n" aria-hidden="true">05</span>
+                      <span class="title" id="flight-title">Reserva de vuelos de ida y vuelta a Jeju</span>
+                      <span class="hint">Opcional</span>
+                    </div>
+                    <p class="step-note">Si ya tienes los vuelos reservados, indica la fecha y la hora de cada vuelo. Según tu hora de llegada, podemos empezar el tour directamente en el aeropuerto.</p>
+                    <label class="flight-label" for="trip-arrival">Llegada a Jeju</label>
+                    <input id="trip-arrival" type="text" maxlength="65" placeholder="Ej. 12/04/2027, 09:30">
+                    <label class="flight-label" for="trip-departure">Salida de Jeju</label>
+                    <input id="trip-departure" type="text" maxlength="65" placeholder="Ej. 15/04/2027, 18:00">
+                  </div>
+                  <div class="step" role="group" aria-labelledby="interest-title">
+                    <div class="step-head">
+                      <span class="n" aria-hidden="true">06</span>
+                      <span class="title" id="interest-title">Intereses principales para tu tour</span>
+                      <span class="hint">Opcional</span>
+                    </div>
+                    <p class="step-note">Puedes elegir uno o varios.</p>
+                    <div class="interest-list">
+                      <label><input type="checkbox" value="Naturaleza">Naturaleza</label>
+                      <label><input type="checkbox" value="Tradición e historia">Tradición e historia</label>
+                      <label><input type="checkbox" value="Haenyeo">Haenyeo (buceadoras de Jeju)</label>
+                      <label><input type="checkbox" value="BTS">BTS</label>
+                      <label><input type="checkbox" value="K-dramas">K-dramas</label>
+                      <label><input type="checkbox" id="other-toggle" aria-controls="trip-other">Otros</label>
+                    </div>
+                    <input id="trip-other" type="text" hidden maxlength="160" aria-label="Otros intereses" placeholder="¿Qué más te gustaría descubrir?">
+                  </div>
+                </div>
+              </div>
+
               <div class="step">
                 <div class="step-head">
                   <span class="n" aria-hidden="true" id="notes-n">03</span>
@@ -2395,6 +2476,46 @@
   }
 
   /* ---------- message ---------- */
+  var stayCities = {
+    tradicional6h: "Seúl", moderno6h: "Seúl", seul1dia: "Seúl",
+    gyeongju: "Gyeongju", busan: "Busan", jeju: "Jeju"
+  };
+  var stays = {};
+  var activeCity = "";
+  function renderDetails(tour) {
+    var city = stayCities[tour.id] || "";
+    if (city === activeCity) return;
+    activeCity = city;
+    $("trip-details").hidden = !city;
+    $("jeju-details").hidden = city !== "Jeju";
+    $("trip-stay").value = stays[city] || "";
+    $("stay-title").textContent = city === "Jeju" ? "Reserva de hotel" : "Ubicación del alojamiento";
+    $("stay-help").textContent = city === "Jeju"
+      ? "Si ya tienes una reserva, indica el nombre del hotel y la zona donde se encuentra."
+      : "¿En qué zona de " + city + " te alojas? Puedes indicar el barrio o el nombre del hotel.";
+    $("trip-stay").placeholder = { "Seúl": "Ej. Myeongdong", Gyeongju: "Ej. Hwangnidan-gil",
+      Busan: "Ej. Haeundae", Jeju: "Ej. Hotel ABC, Seogwipo" }[city] || "";
+  }
+  function addTripDetails(lines, tour) {
+    var city = stayCities[tour.id];
+    if (!city) return;
+    function add(label, raw) {
+      var value = (raw || "").replace(/\s+/g, " ").trim();
+      if (value) lines.push("• " + label + ": " + value);
+    }
+    add("Alojamiento en " + city, stays[city]);
+    if (tour.id !== "jeju") return;
+    add("Duración del tour", $("trip-duration").value);
+    add("Llegada a Jeju", $("trip-arrival").value);
+    add("Salida de Jeju", $("trip-departure").value);
+    var interests = [];
+    $("jeju-details").querySelectorAll(".interest-list input:checked").forEach(function (box) {
+      if (box.id !== "other-toggle") interests.push(box.value);
+    });
+    add("Intereses", interests.join(", "));
+    if ($("other-toggle").checked) add("Otros intereses", $("trip-other").value);
+  }
+
   function buildMessage() {
     var tour = currentTour();
     if (!tour) return "";
@@ -2435,6 +2556,7 @@
       lines.push("• Cotización: " + (tour.quoteShort || tour.quoteTitle || "personalizada"));
     }
 
+    addTripDetails(lines, tour);
     if (notes) lines.push("• Notas: " + notes);
     lines.push("");
     lines.push(quote ? "¿Me pueden confirmar el precio y la disponibilidad para esa fecha? ¡Gracias!" : "¿Me pueden enviar una propuesta? ¡Gracias!");
@@ -2613,10 +2735,11 @@
     } else {
       el.extraStep.style.display = "none";
     }
-    el.notesN.textContent = field ? "04" : "03";
+    renderDetails(tour);
+    el.notesN.textContent = tour.id === "jeju" ? "07" : (field || activeCity ? "04" : "03");
 
     /* step · notes */
-    el.notes.placeholder = cat.placeholder;
+    el.notes.placeholder = activeCity ? "Ej. Viajamos con un bebé, nos gusta la comida local..." : cat.placeholder;
 
     /* quote panel */
     el.subject.textContent = tour.label;
@@ -2749,6 +2872,12 @@
 
   el.date.addEventListener("change", function () {
     state.date = el.date.value;
+    render();
+  });
+
+  $("trip-details").addEventListener("input", function (event) {
+    if (event.target.id === "trip-stay" && activeCity) stays[activeCity] = event.target.value;
+    $("trip-other").hidden = !$("other-toggle").checked;
     render();
   });
 
