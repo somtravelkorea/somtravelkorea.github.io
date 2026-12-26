@@ -1949,11 +1949,6 @@
       }
     },
     "dmz8h": {
-      walk: {
-        off: [[750,100],[760,110],[775,125],[785,135],[800,100],[805,105]],
-        alta: [[750,100],[760,110],[775,125],[785,135],[800,100],[805,105]],
-        esp: [[800,100],[805,105],[820,120],[830,130],[845,145],[850,100]],
-      },
       car: {
         n: [
           [755,105,"\uc2a4\ud0c0\ub9ac\uc544"],[760,110,"\uc2a4\ud0c0\ub9ac\uc544"],[775,125,"\uc2a4\ud0c0\ub9ac\uc544"],[785,135,"\uc2a4\ud0c0\ub9ac\uc544"],[795,145,"\uc2a4\ud0c0\ub9ac\uc544"],[810,110,"\uc2a4\ud0c0\ub9ac\uc544"],[900,100,"\uc194\ub77c\ud2f0"],[905,105,"\uc194\ub77c\ud2f0"],
@@ -1972,11 +1967,6 @@
       }
     },
     "suwon8h": {
-      walk: {
-        off: [[755,105],[780,130],[800,100],[825,125],[845,145],[865,115]],
-        alta: [[755,105],[780,130],[800,100],[825,125],[845,145],[865,115]],
-        esp: [[800,100],[825,125],[850,100],[870,120],[890,140],[910,110]],
-      },
       car: {
         n: [
           [755,105,"\uc2a4\ud0c0\ub9ac\uc544"],[780,130,"\uc2a4\ud0c0\ub9ac\uc544"],[805,105,"\uc2a4\ud0c0\ub9ac\uc544"],[825,125,"\uc2a4\ud0c0\ub9ac\uc544"],[845,145,"\uc2a4\ud0c0\ub9ac\uc544"],[865,115,"\uc2a4\ud0c0\ub9ac\uc544"],[965,115,"\uc194\ub77c\ud2f0"],[990,140,"\uc194\ub77c\ud2f0"],
@@ -2778,6 +2768,30 @@
     el.paxPlus.disabled = v >= max;
     render();
   }
+
+  // A quote is a draft for the owner. Never delay or replace the WhatsApp link.
+  var draftEndpoint = "";
+  var lastDraft = "", lastClick = 0;
+  function requestDraft() {
+    try {
+      var tour = currentTour(), q = computeQuote(tour);
+      if (!draftEndpoint || !q || !parseISO(state.date) || !el.date.validity.valid) return;
+      var fields = new URLSearchParams({
+        action: "somDraft1", tour: tour.id, date: state.date,
+        people: String(q.pax), transport: q.vehicle || "walk", hours: String(q.hours)
+      });
+      var key = fields.toString(), now = Date.now();
+      if (key === lastDraft && now - lastClick < 15000) return;
+      lastDraft = key;
+      lastClick = now;
+      fields.set("requestId", crypto.randomUUID());
+      if (navigator.sendBeacon && navigator.sendBeacon(draftEndpoint, fields)) return;
+      fetch(draftEndpoint, { method: "POST", mode: "no-cors", credentials: "omit",
+        body: fields, keepalive: true }).catch(function () {});
+    } catch (_) { /* The regular wa.me link still works. */ }
+  }
+  el.waBtn.addEventListener("click", requestDraft);
+  el.mbBtn.addEventListener("click", requestDraft);
 
   el.paxMinus.addEventListener("click", function () { setPax(state.pax - 1); });
   el.paxPlus.addEventListener("click", function () { setPax(state.pax + 1); });
