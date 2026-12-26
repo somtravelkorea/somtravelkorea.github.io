@@ -2934,8 +2934,19 @@
   function requestDraft() {
     try {
       var tour = currentTour(), q = computeQuote(tour);
-      if (!draftEndpoint || !q || !parseISO(state.date) || !el.date.validity.valid) return;
-      var fields = new URLSearchParams({
+      if (!draftEndpoint || !tour) return;
+      var jeju = tour.id === "jeju";
+      if (!jeju && (!q || !parseISO(state.date) || !el.date.validity.valid)) return;
+      var fields = jeju ? new URLSearchParams({
+        action: "somJeju1", tour: "jeju", people: String(state.pax),
+        date: el.date.validity.valid ? state.date || "" : "",
+        duration: $("trip-duration").value, stay: $("trip-stay").value,
+        arrival: $("trip-arrival").value, departure: $("trip-departure").value,
+        interests: Array.from($("jeju-details").querySelectorAll(".interest-list input:checked"))
+          .filter(function (box) { return box.id !== "other-toggle"; })
+          .map(function (box) { return box.value; }).join(", "),
+        other: $("other-toggle").checked ? $("trip-other").value : ""
+      }) : new URLSearchParams({
         action: "somDraft1", tour: tour.id, date: state.date,
         people: String(q.pax), transport: q.vehicle || "walk", hours: String(q.hours)
       });
