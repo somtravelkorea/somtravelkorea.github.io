@@ -1825,21 +1825,34 @@
                   <p class="step-note" id="stay-help"></p>
                   <input id="trip-stay" type="text" maxlength="120" autocomplete="off" aria-describedby="stay-help">
                 </div>
-                <div id="jeju-details" hidden>
-                  <div class="step">
-                    <div class="step-head">
-                      <span class="n" aria-hidden="true">04</span>
-                      <label class="title" for="trip-duration">Duración del tour</label>
-                      <span class="hint">Opcional</span>
-                    </div>
-                    <p class="step-note" id="duration-help">Para recorrer la isla con calma, te recomendamos dedicarle al menos 2 o 3 días.</p>
-                    <select id="trip-duration" aria-describedby="duration-help">
-                      <option value="">Por definir</option>
-                      <option>1 día</option><option>2 días</option><option>3 días</option>
-                      <option>4 días</option><option>5 días</option><option>6 días</option>
-                      <option>7 días</option><option>8 días o más</option>
-                    </select>
+                <div class="step" id="duration-step" hidden>
+                  <div class="step-head">
+                    <span class="n" aria-hidden="true">04</span>
+                    <label class="title" for="trip-duration">Duración del tour</label>
+                    <span class="hint">Opcional</span>
                   </div>
+                  <p class="step-note" id="duration-help">Para recorrer la isla con calma, te recomendamos dedicarle al menos 2 o 3 días.</p>
+                  <select id="trip-duration" aria-describedby="duration-help">
+                    <option value="">Por definir</option>
+                    <option>1 día</option><option>2 días</option><option>3 días</option>
+                    <option>4 días</option><option>5 días</option><option>6 días</option>
+                    <option>7 días</option><option>8 días o más</option>
+                  </select>
+                </div>
+                <div class="step" id="travel-mode-step" hidden>
+                  <div class="step-head">
+                    <span class="n" aria-hidden="true">05</span>
+                    <label class="title" for="travel-mode">¿Cómo prefieres hacer el tour?</label>
+                    <span class="hint">Opcional</span>
+                  </div>
+                  <select id="travel-mode">
+                    <option value="">Por definir</option>
+                    <option>A pie y en transporte público</option>
+                    <option>En vehículo privado</option>
+                    <option>Ambas modalidades</option>
+                  </select>
+                </div>
+                <div id="jeju-details" hidden>
                   <div class="step" role="group" aria-labelledby="flight-title">
                     <div class="step-head">
                       <span class="n" aria-hidden="true">05</span>
@@ -2481,11 +2494,27 @@
     gyeongju: "Gyeongju", busan: "Busan", jeju: "Jeju"
   };
   var stays = {};
+  var durations = {};
+  var travelModes = {};
+  function hasTravelChoice(tour) {
+    return tour.id === "gyeongju" || tour.id === "busan";
+  }
   var activeCity = "";
   function renderDetails(tour) {
     var city = stayCities[tour.id] || "";
     if (city === activeCity) return;
+    if (activeCity) {
+      durations[activeCity] = $("trip-duration").value;
+      travelModes[activeCity] = $("travel-mode").value;
+    }
     activeCity = city;
+    $("duration-step").hidden = city !== "Jeju" && !hasTravelChoice(tour);
+    $("duration-help").textContent = city === "Jeju"
+      ? "Para recorrer la isla con calma, te recomendamos dedicarle al menos 2 o 3 días."
+      : "¿Cuántos días te gustaría recorrer " + city + " con guía?";
+    $("trip-duration").value = durations[city] || "";
+    $("travel-mode-step").hidden = !hasTravelChoice(tour);
+    $("travel-mode").value = travelModes[city] || "";
     $("trip-details").hidden = !city;
     $("jeju-details").hidden = city !== "Jeju";
     $("trip-stay").value = stays[city] || "";
@@ -2504,8 +2533,9 @@
       if (value) lines.push("• " + label + ": " + value);
     }
     add("Alojamiento en " + city, stays[city]);
+    if (tour.id === "jeju" || hasTravelChoice(tour)) add("Duración del tour", $("trip-duration").value);
+    if (hasTravelChoice(tour)) add("Modalidad preferida", $("travel-mode").value);
     if (tour.id !== "jeju") return;
-    add("Duración del tour", $("trip-duration").value);
     add("Llegada a Jeju", $("trip-arrival").value);
     add("Salida de Jeju", $("trip-departure").value);
     var interests = [];
@@ -2736,7 +2766,7 @@
       el.extraStep.style.display = "none";
     }
     renderDetails(tour);
-    el.notesN.textContent = tour.id === "jeju" ? "07" : (field || activeCity ? "04" : "03");
+    el.notesN.textContent = tour.id === "jeju" ? "07" : hasTravelChoice(tour) ? "06" : (field || activeCity ? "04" : "03");
 
     /* step · notes */
     el.notes.placeholder = activeCity ? "Ej. Viajamos con un bebé, nos gusta la comida local..." : cat.placeholder;
