@@ -1383,13 +1383,14 @@
     margin-top:28px;
     border-top:1px solid rgba(250,248,245,0.16);
     padding-top:16px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px 18px;
-    font-size:11px;
-    color:var(--on-dark-3);
-    line-height:1.55;
+    font-size:13px;
+    color:var(--on-dark-2);
+    line-height:1.65;
   }
+  .footer-legal h4{font-size:14px;color:var(--on-dark);margin:0 0 8px;}
+  .footer-legal p{margin:3px 0;}
+  .footer-legal .footer-copyright{margin-top:16px;font-size:12px;}
+  .footer-col{min-width:0;overflow-wrap:anywhere;}
   .site-footer a:focus-visible{outline:2px solid var(--on-dark);outline-offset:3px;}
 
   /* ---------- sticky mobile bar ---------- */
@@ -1924,14 +1925,15 @@
             <img src="logo-stacked.png" alt="Som Travel Korea" width="1254" height="1254" loading="lazy">
           </span>
         </div>
-        <p class="footer-tagline">Agencia especializada en Corea · Operada por <strong>@somencorea</strong></p>
+        <p class="footer-tagline">Agencia de viajes registrada en Corea del Sur.<br>Viajes privados y a medida en español.</p>
       </div>
 
       <div class="footer-col">
         <h4>Contacto</h4>
         <a href="https://wa.me/821052045193" target="_blank" rel="noopener">WhatsApp · +82 10-5204-5193</a><br>
-        <a href="https://instagram.com/somencorea" target="_blank" rel="noopener">Instagram · @somencorea</a>
-        <p>Seúl, Corea del Sur. Atendemos en español, con cita previa.</p>
+        <a href="https://instagram.com/somencorea" target="_blank" rel="noopener">Instagram · @somencorea</a><br>
+        <a href="mailto:somtravelkorea@gmail.com">somtravelkorea@gmail.com</a>
+        <p>Atención en español con cita previa.</p>
       </div>
 
       <div class="footer-col">
@@ -1943,10 +1945,14 @@
       </div>
     </div>
 
-    <div class="footer-legal">
-      <span>© <span id="year">2026</span> Som Travel Korea</span>
-      <span>Entradas a los lugares del itinerario incluidas. Comidas, bebidas y transporte público no incluidos.</span>
-    </div>
+    <section class="footer-legal" aria-labelledby="agency-info">
+      <h4 id="agency-info">Información legal</h4>
+      <p>Som Travel Korea <span lang="ko">(솜트래블코리아)</span> · Representante: Kim Somyeung <span lang="ko">(김소명)</span></p>
+      <p>Agencia de viajes de categoría general <span lang="ko">(종합여행업)</span> · N.º de registro turístico: 2026-000008</p>
+      <p>Domicilio: Oficina 507, 671 Wondang-daero, Geomdan-gu, Incheon, Corea del Sur</p>
+      <p>Contamos con un seguro de garantía para agencias de viajes.</p>
+      <p class="footer-copyright">© <span id="year">2026</span> Som Travel Korea</p>
+    </section>
   </div>
 </footer>
 
