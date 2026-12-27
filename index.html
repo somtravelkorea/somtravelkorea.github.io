@@ -1626,7 +1626,7 @@
             <div class="menu-card-body">
               <span class="menu-num" aria-hidden="true">03</span>
               <h3>Belleza en Corea con acompañamiento en español</h3>
-              <p>Descubre tu paleta de colores, explora tu piel con IA o sal de compras con Som. También te acompañamos como intérpretes a tu cita dermatológica.</p>
+              <p>Descubre tu paleta de colores, conoce mejor tu piel o sal de compras con Som. Si ya reservaste una cita dermatológica, te acompañamos como intérpretes.</p>
               <span class="menu-cta"><span>Consultar opciones</span><span class="arrow" aria-hidden="true">→</span></span>
             </div>
           </a>
@@ -1897,17 +1897,18 @@
               <div class="step">
                 <div class="step-head">
                   <span class="n" aria-hidden="true" id="notes-n">03</span>
-                  <span class="title">Cuéntanos algo más</span>
+                  <span class="title" id="notes-title">Cuéntanos algo más</span>
                   <span class="hint">Opcional</span>
                 </div>
-                <label for="notes" class="sr-only">Notas para tu guía</label>
+                <label for="notes" class="sr-only" id="notes-label">Notas para tu guía</label>
                 <textarea id="notes" rows="3" placeholder="Ej. Hotel en Myeongdong, viajamos con bebé, nos gusta la comida local..."></textarea>
+                <p class="step-note" id="clinic-privacy" hidden>Indica solo la hora y la zona de tu cita. No incluyas datos médicos.</p>
               </div>
             </div>
 
             <a class="wa-btn" id="wa-btn" href="https://wa.me/821052045193" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.15c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
-              Consultar precio por WhatsApp
+              <span id="wa-label">Consultar precio por WhatsApp</span>
             </a>
             <p class="wa-sub">Te respondemos normalmente en pocas horas.</p>
 
@@ -1919,24 +1920,27 @@
         </div>
         <section id="beauty-info" hidden>
           <div class="beauty-note">
-            <h2>Antes de reservar un intérprete para tu cita</h2>
-            <p>Som Travel Korea no está registrada en Corea como agencia de captación de pacientes extranjeros. Nuestro servicio se limita al acompañamiento y la interpretación. No hacemos reservas médicas ni recibimos comisiones.</p>
-            <p>La clínica te comunica el presupuesto final y le pagas directamente según sus tarifas. Las indicaciones médicas corresponden al especialista. No podemos garantizar resultados.</p>
+            <h2>Tu cita dermatológica y nuestro servicio</h2>
+            <p>Tú eliges la clínica y reservas la cita directamente con ella. Nuestra labor se limita al acompañamiento y la interpretación entre el español y el coreano. No recomendamos clínicas, no gestionamos citas ni cobramos comisiones.</p>
+            <p>El equipo médico se encarga del diagnóstico y te explica las opciones de tratamiento. Tú decides si quieres seguir adelante. No ofrecemos diagnósticos ni asesoramiento médico. Tampoco recomendamos ni vendemos tratamientos ni garantizamos resultados.</p>
+            <p>Som Travel Korea no está registrada en Corea del Sur como agencia de captación de pacientes extranjeros. No actuamos como intermediarios entre pacientes y clínicas.</p>
             <p>Desde 2026, los tratamientos médicos estéticos en Corea ya no cuentan con la devolución especial del IVA para turistas extranjeros.</p>
           </div>
           <h2>Preguntas frecuentes</h2>
-          <details><summary>¿Puedo pagar con tarjeta y solicitar el Tax Refund?</summary>
+          <details><summary>¿Puedo pagar con tarjeta y solicitar la devolución del IVA en las tiendas?</summary>
             <p>Muchos comercios aceptan tarjeta. En las tiendas participantes, como algunas sucursales de Olive Young, lleva tu pasaporte físico y pregunta antes de pagar si tu compra cumple los requisitos para la devolución del IVA.</p></details>
-          <details><summary>¿Pueden recomendarme una clínica o reservar un tratamiento?</summary>
-            <p>No. Tú eliges la clínica y haces la reserva. Solo cobramos por acompañarte e interpretar durante la visita, independientemente de que decidas hacerte un tratamiento o no.</p></details>
+          <details><summary>¿Pueden recomendarme una clínica o pedir una cita por mí?</summary>
+            <p>No. Elige la clínica y reserva tu cita directamente. Para consultar la disponibilidad de un intérprete, indícanos la fecha, la hora y la zona de Seúl. No hace falta que compartas información médica.</p></details>
+          <details><summary>¿Qué pago si decido no hacerme ningún tratamiento?</summary>
+            <p>La tarifa de Som cubre el tiempo de acompañamiento e interpretación, aunque solo vayas a la consulta. La clínica te informa de sus precios y le pagas directamente los servicios que recibas.</p></details>
           <details><summary>¿Qué pasa si necesitamos más de 4 horas?</summary>
             <p>Si hay disponibilidad, podemos ampliar el servicio. Antes de continuar, te confirmamos la tarifa por hora y acordamos contigo el tiempo adicional.</p></details>
-          <details><summary>¿Me pueden orientar si tengo la piel sensible?</summary>
-            <p>Sí. Podemos leer contigo las etiquetas y comparar opciones según tus preferencias. Si tienes alergias o una afección de la piel, consulta con un profesional de salud antes de probar productos nuevos.</p></details>
+          <details><summary>¿Pueden ayudarme a leer las etiquetas si tengo la piel sensible?</summary>
+            <p>Te traducimos las etiquetas y comparamos ingredientes y precios contigo. Si tienes dudas sobre alergias o una afección de la piel, consulta a un profesional de la salud.</p></details>
           <div class="beauty-note">
-            <h2>¿Tienes otra pregunta o buscas algo diferente?</h2>
-            <p>Cuéntanos qué te gustaría hacer en Seúl, cuándo vienes y cuántas personas son. Te diremos qué opciones de acompañamiento podemos ofrecerte.</p>
-            <a id="beauty-contact" target="_blank" rel="noopener">Hacer otra consulta por WhatsApp ↗</a>
+            <h2>¿Tienes dudas sobre el acompañamiento?</h2>
+            <p>Cuéntanos qué actividad te interesa, cuándo estarás en Seúl y cuántas personas necesitan acompañamiento. Te confirmaremos la disponibilidad y la tarifa del servicio.</p>
+            <a id="beauty-contact" target="_blank" rel="noopener">Preguntar por el acompañamiento ↗</a>
           </div>
         </section>
       </div>
@@ -1984,7 +1988,7 @@
 
 <div class="mobile-bar" id="mobile-bar">
   <div class="mb-info">
-    <span class="mb-label">Tour seleccionado</span>
+    <span class="mb-label" id="mb-label">Tour seleccionado</span>
     <span class="mb-title" id="mb-title">Seúl Tradicional</span>
     <span class="mb-sub" id="mb-sub">2 personas · A pie · 6 h</span>
   </div>
@@ -2134,8 +2138,8 @@
     belleza: {
       name: "Belleza en Corea con acompañamiento en español",
       short: "Belleza",
-      eyebrow: "Seúl · Media jornada · 4 horas",
-      desc: "Elige un programa de belleza, una ruta de compras o una combinación de ambos. Te acompañamos en persona con interpretación español–coreano en tiempo real. Si ya tienes una cita dermatológica, también puedes solicitar un intérprete.",
+      eyebrow: "Seúl · Media jornada · Hasta 4 horas",
+      desc: "Descubre qué colores te favorecen, conoce tu piel con un análisis cosmético con IA o sal de compras en Seúl. Te acompañamos con interpretación entre el español y el coreano. Para las consultas dermatológicas, tú eliges la clínica y reservas la cita directamente.",
       placeholder: "Ej. Quiero comparar protectores solares y entender las etiquetas en coreano.",
       tours: ["bel-color","bel-ia","bel-compras","bel-combo","bel-clinica"]
     },
@@ -2308,14 +2312,14 @@
       "id": "bel-ia",
       "cat": "belleza",
       "mode": "quote",
-      "label": "Análisis de piel con IA",
-      "sub": "Programa de belleza",
-      "desc": "Conoce qué indican las mediciones de hidratación, poros y textura. Te ayudamos a entender el informe del centro y a preguntar cómo aplicar los resultados a tu rutina. El análisis es cosmético y no sustituye una consulta dermatológica.",
+      "label": "Análisis cosmético de la piel con IA",
+      "sub": "Sin diagnóstico médico",
+      "desc": "El personal del centro te explica qué indican las mediciones de hidratación, poros y textura. Traducimos sus explicaciones y tus preguntas sobre tu rutina de cuidado. El análisis es cosmético y no sustituye una consulta dermatológica.",
       "itinLabel": "Costos aparte",
       "itinList": "La sesión se cotiza por separado según el centro y el número de personas. Las compras corren por tu cuenta.",
       "includes": [
         "Acompañamiento en español · Hasta 4 horas",
-        "Interpretación de los resultados y de tus preguntas al especialista."
+        "Interpretación entre español y coreano durante la explicación del informe."
       ],
       "quoteTitle": "Tarifa de acompañamiento e interpretación",
       "quoteText": "La sesión se cotiza por separado según el centro y el número de personas. Las compras corren por tu cuenta.",
@@ -2325,31 +2329,31 @@
       "id": "bel-compras",
       "cat": "belleza",
       "mode": "quote",
-      "label": "Compras en Olive Young y farmacias",
-      "sub": "Orientación general",
-      "desc": "Comparamos etiquetas, ingredientes y funciones según tu tipo de piel, tus preferencias y tu presupuesto. Si buscas una selección más personalizada, podemos empezar con un análisis de piel con IA.",
+      "label": "Cosméticos en Olive Young y farmacias",
+      "sub": "Ayuda con las etiquetas",
+      "desc": "Te traducimos las etiquetas en coreano para que puedas comparar ingredientes, usos y precios según tus preferencias y tu presupuesto. Si quieres empezar con un análisis cosmético, elige la opción combinada.",
       "itinLabel": "Costos aparte",
-      "itinList": "Los productos se pagan en la tienda. No incluye asesoramiento médico ni análisis de piel.",
+      "itinList": "Pagas los productos en la tienda. Esta opción no incluye análisis de la piel ni asesoramiento médico.",
       "includes": [
         "Acompañamiento en español · Hasta 4 horas",
-        "Traducción de etiquetas, comparación de ofertas 1+1 y ayuda con el Tax Refund cuando corresponda."
+        "Traducción de etiquetas, comparación de ofertas 1+1 y ayuda con la devolución del IVA cuando corresponda."
       ],
       "quoteTitle": "Tarifa de acompañamiento e interpretación",
-      "quoteText": "Los productos se pagan en la tienda. No incluye asesoramiento médico ni análisis de piel.",
+      "quoteText": "Pagas los productos en la tienda. Esta opción no incluye análisis de la piel ni asesoramiento médico.",
       "quoteShort": "solo acompañamiento e interpretación (hasta 4 horas)"
     },
     "bel-combo": {
       "id": "bel-combo",
       "cat": "belleza",
       "mode": "quote",
-      "label": "Análisis de piel con IA + Olive Young",
+      "label": "Análisis cosmético con IA + Olive Young",
       "sub": "Combo recomendado",
-      "desc": "Primero te acompañamos al análisis. Después, con el informe en mano, comparamos productos en Olive Young y vemos cuáles encajan en tu rutina y tu presupuesto.",
+      "desc": "Primero traducimos tus preguntas y las explicaciones del personal del centro sobre el informe de tu piel. Después te acompañamos a Olive Young para comparar etiquetas y precios.",
       "itinLabel": "Costos aparte",
       "itinList": "La sesión se cotiza aparte según el centro y el número de personas. Las compras se pagan en la tienda.",
       "includes": [
         "Acompañamiento en español · Hasta 4 horas",
-        "Interpretación en el centro y acompañamiento en la tienda durante la misma media jornada."
+        "Interpretación en el centro y traducción de etiquetas en la tienda."
       ],
       "quoteTitle": "Tarifa de acompañamiento e interpretación",
       "quoteText": "La sesión se cotiza aparte según el centro y el número de personas. Las compras se pagan en la tienda.",
@@ -2359,17 +2363,17 @@
       "id": "bel-clinica",
       "cat": "belleza",
       "mode": "quote",
-      "label": "Interpretación en una clínica dermatológica",
-      "sub": "Solo para citas que reserves por tu cuenta",
-      "desc": "Tú eliges la clínica y reservas tu cita directamente. Te acompañamos para interpretar tus preguntas y las respuestas del equipo médico durante la consulta. No elegimos clínicas ni gestionamos citas. Tampoco diagnosticamos, recomendamos ni vendemos tratamientos.",
-      "itinLabel": "Pago y alcance",
-      "itinList": "Solo cobramos por la interpretación y el acompañamiento. No realizamos intermediación médica ni recibimos comisiones de las clínicas. Pagas la consulta y los tratamientos directamente a la clínica.",
+      "label": "Interpretación en tu cita dermatológica",
+      "sub": "Sin intermediación médica",
+      "desc": "Tú eliges la clínica y reservas tu cita directamente con ella. Durante la consulta, traducimos tus preguntas al coreano y las respuestas del equipo médico al español. No recomendamos clínicas ni gestionamos citas.",
+      "itinLabel": "Qué pagas y a quién",
+      "itinList": "Solo cobramos por acompañarte e interpretar, aunque decidas no hacerte ningún tratamiento. La consulta y los tratamientos se pagan directamente a la clínica. No recibimos comisiones.",
       "includes": [
-        "Acompañamiento en español · Hasta 4 horas",
-        "Interpretación presencial español–coreano durante tu visita, hasta 4 horas."
+        "Acompañamiento presencial en Seúl · Hasta 4 horas",
+        "Interpretación entre español y coreano durante la consulta."
       ],
       "quoteTitle": "Tarifa de acompañamiento e interpretación",
-      "quoteText": "Solo cobramos por la interpretación y el acompañamiento. No realizamos intermediación médica ni recibimos comisiones de las clínicas. Pagas la consulta y los tratamientos directamente a la clínica.",
+      "quoteText": "La tarifa se aplica aunque solo vayas a la consulta. Pagas los servicios médicos directamente a la clínica. No recibimos comisiones de las clínicas.",
       "quoteShort": "solo acompañamiento e interpretación (hasta 4 horas)"
     },
 
@@ -2671,11 +2675,10 @@
     var notes = state.notes.replace(/\s+/g, " ").trim();
 
     var lines = [];
-    lines.push(tour.cat === "belleza" ? "¡Hola, Som! Quisiera consultar la disponibilidad y el precio del acompañamiento con interpretación." : "¡Hola, Som Travel Korea! Quiero consultar el precio de un tour.");
+    lines.push(tour.cat === "belleza" ? "¡Hola, Som! Me interesa este servicio en Seúl." : "¡Hola, Som Travel Korea! Quiero consultar el precio de un tour.");
     lines.push("");
-    lines.push("• Menú: " + cat.name);
+    if (tour.cat !== "belleza") lines.push("• Menú: " + cat.name);
     lines.push((tour.cat === "belleza" ? "• Servicio: " : "• Tour: ") + tour.label);
-    if (tour.id === "bel-clinica") lines.push("Me encargo de elegir la clínica y reservar mi cita directamente.");
     if (tour.destinos) {
       lines.push("• Destino: " + DESTINOS[state.destino]);
     }
@@ -2706,7 +2709,12 @@
     addTripDetails(lines, tour);
     if (notes) lines.push("• Notas: " + notes);
     lines.push("");
-    lines.push(quote ? "¿Me pueden confirmar el precio y la disponibilidad para esa fecha? ¡Gracias!" : "¿Me pueden enviar una propuesta? ¡Gracias!");
+    if (tour.cat === "belleza") {
+      if (tour.id === "bel-clinica") lines.push("Yo me encargo de reservar la cita directamente con la clínica.");
+      lines.push("¿Me pueden confirmar la disponibilidad y la tarifa de este servicio? ¡Gracias!");
+    } else {
+      lines.push(quote ? "¿Me pueden confirmar el precio y la disponibilidad para esa fecha? ¡Gracias!" : "¿Me pueden enviar una propuesta? ¡Gracias!");
+    }
 
     return lines.join("\n");
   }
@@ -2775,7 +2783,7 @@
     var cat = CATEGORIES[catId];
     $("choice-title").textContent = catId === "belleza" ? "Elige tu experiencia" : "Elige tu tour";
     $("beauty-info").hidden = catId !== "belleza";
-    $("beauty-contact").href = waHref("¡Hola, Som! Tengo otra pregunta sobre las experiencias de belleza en Corea. ¿Me puedes orientar?");
+    $("beauty-contact").href = waHref("¡Hola, Som! Tengo una pregunta sobre el servicio de acompañamiento e interpretación en Seúl.");
     var selected = state.selected[catId];
     var html = "";
     for (var i = 0; i < cat.tours.length; i++) {
@@ -2891,7 +2899,12 @@
     el.notesN.textContent = tour.id === "jeju" ? "07" : hasTravelChoice(tour) ? "06" : (field || activeCity ? "04" : "03");
 
     /* step · notes */
-    el.notes.placeholder = tour.id === "bel-clinica" ? "Ej. La cita es a las 10 en Gangnam. No incluyas datos médicos." : activeCity ? "Ej. Viajamos con un bebé, nos gusta la comida local..." : cat.placeholder;
+    var isBeauty = tour.cat === "belleza";
+    var isClinic = tour.id === "bel-clinica";
+    $("notes-title").textContent = isClinic ? "Hora y zona de la cita" : "Cuéntanos algo más";
+    $("notes-label").textContent = isClinic ? "Hora y zona de la cita" : isBeauty ? "Notas para el acompañamiento" : "Notas para tu guía";
+    $("clinic-privacy").hidden = !isClinic;
+    el.notes.placeholder = isClinic ? "Ej. A las 10:00 en Gangnam." : activeCity ? "Ej. Viajamos con un bebé, nos gusta la comida local..." : cat.placeholder;
 
     /* quote panel */
     el.subject.textContent = tour.label;
@@ -2938,15 +2951,21 @@
       el.quoteIncl.style.display = incs.length ? "" : "none";
       el.quoteIo.classList.add("is-hidden");
       el.quoteNote.style.display = "";
-      el.quoteNote.textContent = "El precio final se confirma por WhatsApp según la fecha y los detalles que nos cuentes.";
+      el.quoteNote.textContent = isClinic
+        ? "Por WhatsApp puedes consultar la disponibilidad del intérprete. Tú reservas la cita directamente con la clínica."
+        : isBeauty ? "Por WhatsApp te confirmamos la disponibilidad y la tarifa del acompañamiento."
+        : "El precio final se confirma por WhatsApp según la fecha y los detalles que nos cuentes.";
     }
 
     var message = buildMessage();
     var href = waHref(message);
+    $("wa-label").textContent = isClinic ? "Consultar tarifa del intérprete" : isBeauty ? "Consultar tarifa por WhatsApp" : "Consultar precio por WhatsApp";
     el.waBtn.setAttribute("href", href);
     el.preview.textContent = message;
 
-    el.mbTitle.textContent = tour.label;
+    $("mb-label").textContent = isBeauty ? "Servicio seleccionado" : "Tour seleccionado";
+    el.mbBtn.textContent = isClinic ? "Consultar tarifa" : "Consultar precio";
+    el.mbTitle.textContent = isClinic ? "Intérprete en clínica" : tour.label;
     el.mbSub.textContent = state.pax + (state.pax === 1 ? " persona" : " personas") +
                            (tour.destinos ? " · " + DESTINOS[state.destino] : "") +
                            (quote ? " · " + (quote.mode === "walk" ? "A pie · 6 h" : "Vehículo privado · 8 h") : "");
