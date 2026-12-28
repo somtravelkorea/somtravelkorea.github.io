@@ -1535,6 +1535,21 @@
   #beauty-info summary{cursor:pointer;font-weight:600;color:var(--ink)}
   .beauty-note{padding:clamp(18px,4vw,32px);background:var(--paper);margin:32px 0;border-radius:var(--radius)}
   #beauty-contact{display:inline-block;padding:12px 16px;margin-top:8px;background:var(--accent);color:var(--on-dark);border-radius:var(--radius)}
+  #stats-choice:not([hidden]){
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    position:fixed; z-index:45; left:50%; transform:translateX(-50%);
+    bottom:calc(14px + env(safe-area-inset-bottom)); width:min(790px,94vw);
+    background:var(--paper); color:var(--accent); padding:14px 18px;
+    border:1px solid var(--line); box-shadow:0 4px 24px #0002;
+    font-size:13px; line-height:1.5;
+  }
+  #stats-choice p{flex:1 1 320px; margin:0;}
+  #stats-choice button{font:inherit;cursor:pointer;border:1px solid var(--accent);background:transparent;color:inherit;padding:9px 16px;border-radius:4px;}
+  #stats-open{display:block;cursor:pointer;color:inherit;font:inherit;background:none;border:0;text-decoration:underline;padding:8px 0;}
+  @media(max-width:919px){
+    .mobile-bar.is-visible + #stats-choice{bottom:calc(82px + env(safe-area-inset-bottom));}
+    #stats-choice button{flex:1;}
+  }
 </style>
 </head>
 <body data-view="home">
@@ -1981,6 +1996,7 @@
         <span>Dirección: Oficina 507, 671 Wondang-daero, Geomdan-gu, Incheon, Corea del Sur</span>
         <span>Contamos con un seguro de garantía para agencias de viajes.</span>
       </div>
+      <button type="button" id="stats-open">Configurar cookies</button>
       <p class="footer-copyright">© <span id="year">2026</span> Som Travel Korea. Todos los derechos reservados.</p>
     </section>
   </div>
@@ -1995,6 +2011,11 @@
   <a class="mb-btn" id="mb-btn" href="https://wa.me/821052045193" target="_blank" rel="noopener">Consultar precio</a>
 </div>
 
+<aside id="stats-choice" hidden aria-label="Cookies de análisis">
+  <p>¿Nos permites usar cookies de Google Analytics para saber qué páginas visitas y qué opciones eliges? Puedes cambiar tu decisión en «Configurar cookies» al pie de la página.</p>
+  <button type="button" id="stats-no">Rechazar</button>
+  <button type="button" id="stats-yes">Aceptar</button>
+</aside>
 <script>
 (function () {
   "use strict";
@@ -2986,6 +3007,111 @@
     el.mbBar.classList.toggle("is-visible", show);
   }
 
+  // GA4: opt in first. Never send form text, WhatsApp URLs or clinic selections.
+  var statsId = "G-792PYDWS4B", statsKey = "stk-stats-v1";
+  var statsActive = false, statsLoaded = false, lastPage = "", paxDelay;
+  function tag() { window.dataLayer.push(arguments); }
+  function track(name, params) {
+    if (statsActive) tag("event", name, params);
+  }
+  function productInfo() {
+    var t = currentTour();
+    if (!t || state.cat === "belleza") return {section: state.cat || "inicio"};
+    return {section: state.cat, tour_id: t.id, items: [{item_id: t.id, item_name: t.label, item_category: state.cat}]};
+  }
+  function productView() {
+    var info = productInfo();
+    if (info.items) track("view_item", info);
+  }
+  function pageView() {
+    if (!statsActive) return;
+    var url = location.origin + "/" + (state.cat || "");
+    var title = state.cat ? CATEGORIES[state.cat].name + " | Som Travel Korea" : "Som Travel Korea";
+    var ref = "";
+    try { if (document.referrer) ref = new URL(document.referrer).origin; } catch (_) {}
+    tag("set", {page_location:url, page_title:title, page_referrer:lastPage || ref});
+    track("page_view", {page_location:url, page_title:title, page_referrer:lastPage || ref});
+    lastPage = url;
+    productView();
+  }
+  function setStats(allow) {
+    $("stats-choice").hidden = true;
+    if (allow === statsActive) return;
+    statsActive = allow;
+    window["ga-disable-" + statsId] = !allow;
+    if (!allow) {
+      clearTimeout(paxDelay);
+      lastPage = "";
+      document.cookie.split(";").forEach(function(pair) {
+        var key = pair.trim().split("=")[0];
+        if (key === "_ga" || key === "_ga_" + statsId.slice(2)) {
+          document.cookie = key + "=; Max-Age=0; Path=/";
+          document.cookie = key + "=; Max-Age=0; Path=/; Domain=" + location.hostname;
+        }
+      });
+      return;
+    }
+    if (!statsLoaded) {
+      window.dataLayer = window.dataLayer || [];
+      tag("consent", "default", {analytics_storage:"granted", ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied"});
+      tag("js", new Date());
+      var source = new URLSearchParams(location.search).get("utm_source");
+      if (source && /^(instagram|facebook|whatsapp|google|youtube|tiktok|newsletter)$/i.test(source)) {
+        tag("set", {campaign_source:source.toLowerCase(),campaign_medium:source === "newsletter" ? "email" : "referral"});
+      }
+      tag("config", statsId, {send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false, cookie_domain:"none"});
+      var script = document.createElement("script");
+      script.async = true;
+      script.referrerPolicy = "origin";
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + statsId;
+      document.head.appendChild(script);
+      statsLoaded = true;
+    }
+    pageView();
+  }
+  function initStats() {
+    var saved;
+    try { saved = localStorage.getItem(statsKey); } catch (_) {}
+    $("stats-open").addEventListener("click", function() {
+      $("stats-choice").hidden = false;
+      $("stats-no").focus();
+    });
+    ["yes","no"].forEach(function(choice) {
+      $("stats-" + choice).addEventListener("click", function() {
+        try { localStorage.setItem(statsKey, choice); } catch (_) {}
+        setStats(choice === "yes");
+      });
+    });
+    if (saved === "yes") setStats(true);
+    else if (saved !== "no") $("stats-choice").hidden = false;
+
+    document.addEventListener("click", function(e) {
+      var link = e.target.closest("a");
+      if (!statsActive || !link || !link.href.startsWith("https://wa.me/")) return;
+      var quote = link === el.waBtn || link === el.mbBtn;
+      var info = quote ? productInfo() : {section:state.cat || "inicio"};
+      info.placement = quote ? (link === el.mbBtn ? "mobile" : "quote") : (link.id === "beauty-contact" ? "contact" : "footer");
+      if (quote && info.items) info.group_size = state.pax;
+      track("whatsapp_click", info);
+    }, true);
+    el.date.addEventListener("change", function() {
+      if (!statsActive || state.cat === "belleza" || !el.date.validity.valid || !parseISO(state.date)) return;
+      var info = productInfo();
+      info.travel_month = state.date.slice(0,7);
+      track("select_tour_date", info);
+    });
+    function countGroup() {
+      if (!statsActive || state.cat === "belleza") return;
+      clearTimeout(paxDelay);
+      var info = productInfo();
+      info.group_size = state.pax;
+      paxDelay = setTimeout(function() { track("select_group_size", info); }, 400);
+    }
+    el.paxMinus.addEventListener("click", countGroup);
+    el.paxPlus.addEventListener("click", countGroup);
+    el.paxValue.addEventListener("change", countGroup);
+  }
+
   /* ---------- routing (hash) ---------- */
   function parseRoute() {
     var h = (location.hash || "").replace(/^#\/?/, "").replace(/\/+$/, "");
@@ -3026,6 +3152,7 @@
       jumpTop();
     }
     updateBar();
+    if (changed && !isInit) { clearTimeout(paxDelay); pageView(); }
   }
 
   /* ---------- events ---------- */
@@ -3035,6 +3162,7 @@
     if (t.name === "tour") {
       state.selected[state.cat] = t.value;
       render();
+      if (statsActive && state.cat !== "belleza") { track("select_item", productInfo()); productView(); }
     } else if (t.name === "destino") {
       state.destino = t.value;
       render();
@@ -3155,6 +3283,7 @@
     el.year.textContent = String(today.getFullYear());
     setPax(2);
     applyRoute(true);
+    initStats();
   })();
 
   /* expose for testing */
