@@ -3036,7 +3036,7 @@
   }
   function setStats(allow) {
     $("stats-choice").hidden = true;
-    if (allow === statsActive) return;
+    if (allow && statsActive) return;
     statsActive = allow;
     window["ga-disable-" + statsId] = !allow;
     if (!allow) {
@@ -3072,6 +3072,24 @@
   function initStats() {
     var saved;
     try { saved = localStorage.getItem(statsKey); } catch (_) {}
+    // Browser-specific opt-out. This link can never grant consent.
+    if (new URLSearchParams(location.search).get("stats") === "off") {
+      saved = "no";
+      var persisted = false;
+      try {
+        localStorage.setItem(statsKey, saved);
+        persisted = localStorage.getItem(statsKey) === saved;
+      } catch (_) {}
+      var notice = document.createElement("div");
+      notice.setAttribute("role", "status");
+      notice.style.cssText = "padding:14px 18px;text-align:center;background:var(--accent);color:var(--paper);font-size:14px";
+      notice.textContent = persisted ? "이 브라우저의 방문 통계 수집을 껐습니다. · Estadísticas desactivadas en este navegador." : "저장되지 않았습니다. 이 페이지에서만 통계 수집이 꺼집니다.";
+      document.body.prepend(notice);
+      if (persisted) history.replaceState(history.state, "", location.pathname + location.hash);
+    }
+    window.addEventListener("storage", function(e) {
+      if (e.key === statsKey && e.newValue === "no") setStats(false);
+    });
     $("stats-open").addEventListener("click", function() {
       $("stats-choice").hidden = false;
       $("stats-no").focus();
@@ -3083,7 +3101,8 @@
       });
     });
     if (saved === "yes") setStats(true);
-    else if (saved !== "no") $("stats-choice").hidden = false;
+    else if (saved === "no") setStats(false);
+    else $("stats-choice").hidden = false;
 
     document.addEventListener("click", function(e) {
       var link = e.target.closest("a");
