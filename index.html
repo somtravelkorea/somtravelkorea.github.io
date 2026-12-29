@@ -1551,6 +1551,21 @@
     .mobile-bar.is-visible + #stats-choice{bottom:calc(82px + env(safe-area-inset-bottom));}
     #stats-choice button{flex:1;}
   }
+
+  .policy-links{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:12px;align-items:center}
+  .policy-links button,.policy-note button{border:0;background:none;font:inherit;color:inherit;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left}
+  .policy-links button:hover{color:white}
+  .policy-note{font-size:13px;line-height:1.5;margin:14px 0 6px}
+  .policy-note button{padding:0}
+  html:has(.policy[open]){overflow:hidden}
+  .policy{box-sizing:border-box;background:var(--bg);color:var(--ink);border:0;border-radius:5px;margin:auto;width:min(650px,94vw);max-height:82dvh;padding:0 clamp(18px,4vw,38px) 28px;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+  .policy::backdrop{background:rgba(16,26,20,.62)}
+  .policy form{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:12px;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+  .policy form button{cursor:pointer;padding:10px 12px;border:1px solid var(--line-strong);border-radius:4px;background:var(--paper);color:var(--ink);font-size:14px}
+  .policy h2{font:normal clamp(21px,4vw,29px)/1.15 var(--font-display);margin:0}
+  .policy h3{font:600 16px/1.4 var(--font-ui);margin:22px 0 6px}
+  .policy p{font:400 15px/1.6 var(--font-ui);color:var(--ink-2);margin:0 0 12px}
+  .policy a{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body data-view="home">
@@ -1945,6 +1960,7 @@
               </div>
             </div>
 
+            <p class="policy-note">En algunos tours, al pulsar el botón se envían los datos de la consulta a la agencia mediante Google y Telegram antes de que envíes el mensaje de WhatsApp. <button type="button" data-policy="privacidad" aria-haspopup="dialog" aria-controls="privacidad">Ver privacidad</button></p>
             <a class="wa-btn" id="wa-btn" href="https://wa.me/821052045193" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.15c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
               <span id="wa-label">Consultar precio por WhatsApp</span>
@@ -2011,6 +2027,9 @@
     </div>
 
     <section class="footer-legal" aria-label="Información legal">
+      <nav class="policy-links" aria-label="Condiciones y privacidad"><button type="button" data-policy="reservas" aria-haspopup="dialog" aria-controls="reservas">Términos y condiciones</button>
+<button type="button" data-policy="cancelaciones" aria-haspopup="dialog" aria-controls="cancelaciones">Cancelaciones y reembolsos</button>
+<button type="button" data-policy="privacidad" aria-haspopup="dialog" aria-controls="privacidad">Privacidad y cookies</button><button type="button" id="stats-open">Configurar cookies</button></nav>
       <div class="footer-details">
         <span>Som Travel Korea <span lang="ko">(솜트래블코리아)</span></span>
         <span>Representante: Kim Somyeung <span lang="ko">(김소명)</span></span>
@@ -2020,11 +2039,40 @@
         <span>Dirección: Oficina 507, 671 Wondang-daero, Geomdan-gu, Incheon, Corea del Sur</span>
         <span>Contamos con un seguro de garantía para agencias de viajes.</span>
       </div>
-      <button type="button" id="stats-open">Configurar cookies</button>
+      
       <p class="footer-copyright">© <span id="year">2026</span> Som Travel Korea. Todos los derechos reservados.</p>
     </section>
   </div>
 </footer>
+<dialog class="policy" id="reservas" aria-labelledby="reservas-title"><form method="dialog"><h2 id="reservas-title">Términos y condiciones</h2><button autofocus>Cerrar</button></form><h3>Antes de reservar</h3><p>Cuéntanos cuándo viajas y cuántas personas son. Consultar el precio por WhatsApp no bloquea una fecha ni genera un cobro. Comprueba la disponibilidad y revisa la propuesta antes de pagar.</p>
+<h3>Precio y confirmación</h3><p>La propuesta de tu viaje debe indicar la moneda, el precio del grupo, lo que incluye, el anticipo, el saldo, los plazos y los medios de pago. Comprueba también las condiciones de cancelación. Guarda la confirmación escrita, el itinerario y las condiciones acordadas.</p>
+<h3>Qué incluye cada servicio</h3><p>En un tour guiado, revisa el idioma, el transporte, las entradas y las comidas. El taxi privado de Jeju incluye conductor de habla coreana. El precio del taxi no incluye guía en español. Confirma el punto de recogida y cualquier suplemento antes de reservar.</p>
+<h3>Viajes a medida y grupos</h3><p>Para viajes de varios días, comprueba qué alojamientos, billetes y traslados incluye la propuesta. Si organizas un grupo o viajas con una agencia, revisa también los plazos para confirmar el número de participantes y cambiar nombres.</p>
+<h3>Acompañamiento en clínicas</h3><p>Tú eliges la clínica y reservas directamente. Nuestro servicio se limita al acompañamiento y la interpretación. La clínica se encarga de la atención médica, sus tarifas y sus propias cancelaciones.</p>
+<h3>Durante el viaje</h3><p>Si algo no coincide con tu reserva, avísanos en cuanto puedas para que podamos ayudarte. Si hay que modificar el recorrido por seguridad o por un cierre, revisaremos contigo las alternativas y cualquier diferencia de precio.</p><p><a href="mailto:somtravelkorea@gmail.com">somtravelkorea@gmail.com</a> · <a href="https://wa.me/821052045193" target="_blank" rel="noopener">WhatsApp</a></p></dialog>
+<dialog class="policy" id="cancelaciones" aria-labelledby="cancelaciones-title"><form method="dialog"><h2 id="cancelaciones-title">Cancelaciones y reembolsos</h2><button autofocus>Cerrar</button></form><h3>Cómo solicitar un cambio o una cancelación</h3><p>Escríbenos por WhatsApp o por correo en cuanto cambien tus planes. Indica el nombre de la reserva, la fecha y el servicio que quieres cambiar o cancelar. Guarda una copia de tu solicitud. Las horas del itinerario se expresan en hora de Corea (UTC+9).</p>
+<h3>Antes de pagar</h3><p>Revisa los plazos y los posibles gastos de cancelación de tu propuesta. El importe del anticipo y los gastos de cancelación pueden ser distintos. Puedes cancelar un viaje antes de que empiece. Según el caso, puede corresponder una compensación por los perjuicios ocasionados.</p>
+<h3>Cambios, retrasos y ausencias</h3><p>Si quieres cambiar de fecha o de grupo, primero comprobaremos la disponibilidad y el precio. Si llegas tarde, avísanos para coordinar el encuentro. El horario de fin podría mantenerse. Si no puedes asistir, se aplicarán las condiciones de cancelación que correspondan a tu reserva.</p>
+<h3>Vuelos, lluvia y seguridad</h3><p>Si se retrasa o cancela tu vuelo a Jeju, envíanos el nuevo horario lo antes posible. La lluvia por sí sola no implica la cancelación. Si la ruta deja de ser segura, revisaremos contigo las opciones de cambio o reembolso.</p>
+<h3>Si cancelamos nosotros</h3><p>Si no podemos prestar el servicio, podrás valorar una alternativa o solicitar la devolución de lo pagado por el servicio no prestado. Se mantienen los derechos de compensación que te correspondan.</p>
+<h3>Cómo se calcula la devolución</h3><p>Pídenos el desglose de lo pagado, los gastos aplicables y el importe a devolver. En hoteles, trenes y entradas se revisan las condiciones comunicadas antes de contratar. Confirmaremos contigo el medio y el plazo del reembolso. No envíes datos completos de tu tarjeta por mensaje.</p>
+<h3>Derechos del consumidor</h3><p>Cuando se aplica el derecho de desistimiento de la normativa coreana de comercio electrónico, el plazo general es de siete días. Su inicio y las excepciones dependen de la entrega de la documentación y del comienzo del servicio. Para los servicios cubiertos, el reembolso debe efectuarse en tres días hábiles desde el desistimiento. Se respetan los plazos y derechos obligatorios más favorables.</p><p><a href="mailto:somtravelkorea@gmail.com">somtravelkorea@gmail.com</a> · <a href="https://wa.me/821052045193" target="_blank" rel="noopener">WhatsApp</a></p></dialog>
+<dialog class="policy" id="privacidad" aria-labelledby="privacidad-title"><form method="dialog"><h2 id="privacidad-title">Privacidad y cookies</h2><button autofocus>Cerrar</button></form><h3>Quién trata tus datos</h3><p>Som Travel Korea (솜트래블코리아), representada por Kim Somyeung, atiende tus consultas de privacidad en somtravelkorea@gmail.com. Nuestra oficina está en el 507, 671 Wondang-daero, Geomdan-gu, Incheon, Corea del Sur.</p>
+<h3>Consultas y reservas</h3><p>Usamos los datos de contacto que nos facilitas y los detalles del viaje para preparar tu propuesta, gestionar la reserva y atender cambios o reclamaciones. Para una consulta inicial basta con indicar el servicio, la fecha y el tamaño del grupo. Evita incluir datos médicos, pasaportes o datos bancarios.</p>
+<h3>Qué ocurre al pulsar el botón de consulta</h3><p>En algunos tours, al pulsar el botón se envían datos del formulario a Google Apps Script y a nuestro chat de Telegram para preparar la respuesta, incluso si después no envías el mensaje en WhatsApp. Pueden incluir el tour, la fecha, el tamaño del grupo, el transporte y la duración. En Jeju también pueden incluir alojamiento, vuelos, intereses y comentarios opcionales.</p>
+<h3>Servicios externos</h3><p>El enlace de WhatsApp abre un mensaje que puedes revisar antes de enviarlo. Si prefieres no usar estos servicios de mensajería, envíanos tu consulta directamente por correo. El sitio se aloja en GitHub Pages. Los proveedores tecnológicos pueden tratar datos fuera de Corea. Para organizar el viaje pueden ser necesarios datos de la reserva para guías, conductores, hoteles o empresas de transporte.</p>
+<h3>Analítica opcional</h3><p>Si aceptas Google Analytics, se registran visitas, páginas vistas e interacciones como la selección de tours y los clics en WhatsApp. Tu elección se guarda en este navegador. Puedes cambiarla en «Configurar cookies» al pie de la página. Puedes consultar precios sin aceptar la analítica.</p>
+<h3>Conservación</h3><p>Cuando la legislación coreana de comercio electrónico lo exige, los registros de contratos, desistimientos, pagos y prestación de servicios se conservan cinco años y los de reclamaciones y disputas, tres años. Estos plazos no se aplican automáticamente a todas las consultas.</p>
+<h3>Tus derechos</h3><p>Puedes solicitar acceso, rectificación, eliminación o suspensión del tratamiento y retirar tu consentimiento por correo. Indica qué solicitud hiciste y cuándo, sin enviar documentos de identidad por adelantado. Algunos registros deben conservarse por obligación legal.</p><p><a href="mailto:somtravelkorea@gmail.com">somtravelkorea@gmail.com</a> · <a href="https://wa.me/821052045193" target="_blank" rel="noopener">WhatsApp</a></p></dialog>
+<script>
+document.querySelectorAll('[data-policy]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    const panel = document.getElementById(button.dataset.policy);
+    panel.showModal();
+    panel.scrollTop = 0;
+  });
+});
+</script>
 
 <div class="mobile-bar" id="mobile-bar">
   <div class="mb-info">
