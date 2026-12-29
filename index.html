@@ -1021,13 +1021,13 @@
   #trip-details[hidden], #trip-details [hidden]{display:none}
   #trip-details .step-head{margin-bottom:9px}
   #trip-details .step-note{margin:0 0 12px;color:var(--on-dark-2)}
-  #trip-details input[type="text"]{
+  #trip-details input[type="text"], #package-budget{
     width:100%;min-width:0;padding:12px 13px;border-radius:3px;
     border:1px solid rgba(250,248,245,.26);background:rgba(250,248,245,.07);
     color:var(--on-dark);font:16px/1.4 var(--font-ui);
   }
-  #trip-details input::placeholder{color:var(--on-dark-3);opacity:1}
-  #trip-details input[type="text"]:focus{border-color:var(--on-dark)}
+  #trip-details input::placeholder, #package-budget::placeholder{color:var(--on-dark-3);opacity:1}
+  #trip-details input[type="text"]:focus, #package-budget:focus{border-color:var(--on-dark)}
   #trip-details select{font-size:16px}
   .flight-label{display:block;color:var(--on-dark-2);font-size:13px;margin:12px 0 5px}
   .interest-list{display:flex;flex-wrap:wrap;gap:8px}
@@ -1840,6 +1840,29 @@
                 <p class="step-note" id="extra-note"></p>
               </div>
 
+              <div id="package-details" hidden>
+                <div class="step">
+                  <div class="step-head">
+                    <span class="n" aria-hidden="true">04</span>
+                    <span class="title" id="package-mode-title">Modalidad de viaje</span>
+                  </div>
+                  <div class="interest-list" role="radiogroup" aria-labelledby="package-mode-title" style="flex-direction:column">
+                    <label><input type="radio" name="package-mode" value="Guía privado durante todo el recorrido">Guía privado durante todo el recorrido</label>
+                    <label><input type="radio" name="package-mode" value="Visitas guiadas y días libres">Visitas guiadas y días libres</label>
+                    <label><input type="radio" name="package-mode" value="Aún no lo tengo decidido" checked>Aún no lo tengo decidido</label>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-head">
+                    <span class="n" aria-hidden="true">05</span>
+                    <label class="title" for="package-budget">Presupuesto aproximado por persona</label>
+                    <span class="hint">Opcional</span>
+                  </div>
+                  <input type="text" id="package-budget" maxlength="60" placeholder="Ej. 3.000 USD" aria-describedby="package-help" autocomplete="off">
+                  <p class="step-note" id="package-help">Indica el monto y la moneda para todo el viaje, sin incluir los vuelos internacionales.</p>
+                </div>
+              </div>
+
               <div id="trip-details" hidden>
                 <div class="step" id="stay-step">
                   <div class="step-head">
@@ -2153,7 +2176,7 @@
       name: "Paquetes completos en Corea",
       short: "Paquetes",
       eyebrow: "Viajes multi-día · 5 a 10 días",
-      desc: "Viajes completos de varios días con guía privado en español, entradas y traslados organizados. Te enviamos la cotización según tus fechas y el hotel que elijas.",
+      desc: "Nuestros paquetes están pensados especialmente para grupos e incluyen guía privado en español, entradas y traslados. También los adaptamos si viajas por tu cuenta, en pareja o en un grupo pequeño. En estos casos, el precio por persona puede ser más alto porque los costos del guía y del transporte privado se reparten entre menos viajeros.",
       placeholder: "Ej. Llegamos a Seúl el 3 de mayo, preferimos hotel céntrico, viajamos con un niño...",
       tours: ["paq-esencial", "paq-jeju", "paq-gran"]
     },
@@ -2709,6 +2732,12 @@
     if (tour.extraField === "hotel") {
       lines.push("• Hotel: " + optionLabel(HOTEL_OPTIONS, state.hotel));
     }
+    if (tour.cat === "paquetes") {
+      var mode = document.querySelector('input[name="package-mode"]:checked');
+      if (mode) lines.push("• Modalidad de viaje: " + mode.value);
+      var packageBudget = $("package-budget").value.trim();
+      if (packageBudget) lines.push("• Presupuesto aproximado por persona (sin vuelos internacionales): " + packageBudget);
+    }
     if (tour.extraField === "budget") {
       lines.push("• Presupuesto: " + optionLabel(BUDGET_OPTIONS, state.budget));
     }
@@ -2918,7 +2947,8 @@
       el.extraStep.style.display = "none";
     }
     renderDetails(tour);
-    el.notesN.textContent = tour.id === "jeju" ? "07" : hasTravelChoice(tour) ? "06" : (field || activeCity ? "04" : "03");
+    $("package-details").hidden = tour.cat !== "paquetes";
+    el.notesN.textContent = tour.cat === "paquetes" ? "06" : tour.id === "jeju" ? "07" : hasTravelChoice(tour) ? "06" : (field || activeCity ? "04" : "03");
 
     /* step · notes */
     var isBeauty = tour.cat === "belleza";
@@ -3194,6 +3224,7 @@
     render();
   });
 
+  $("package-details").addEventListener("input", function () { render(); });
   $("trip-details").addEventListener("input", function (event) {
     if (event.target.id === "trip-stay" && activeCity) stays[activeCity] = event.target.value;
     $("trip-other").hidden = !$("other-toggle").checked;
