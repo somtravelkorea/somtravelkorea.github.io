@@ -1529,11 +1529,11 @@
 
   #tour-list [data-tour^="bel-"] .tour-sub{display:inline}
   #tour-list [data-tour="bel-combo"] .tour-sub{color:#42614a;font-weight:700}
-  #beauty-info{max-width:820px;margin:36px auto 0;line-height:1.65;color:var(--ink-2);font-size:16px}
-  #beauty-info h2{font:500 clamp(23px,3vw,30px)/1.25 var(--font-display);color:var(--ink);margin:0 0 14px}
-  #beauty-info p{margin:10px 0}
-  #beauty-info details{border-bottom:1px solid var(--line);padding:15px 0}
-  #beauty-info summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  :is(#beauty-info, #day-tour-faq){max-width:820px;margin:36px auto 0;line-height:1.65;color:var(--ink-2);font-size:16px}
+  :is(#beauty-info, #day-tour-faq) h2{font:500 clamp(23px,3vw,30px)/1.25 var(--font-display);color:var(--ink);margin:0 0 14px}
+  :is(#beauty-info, #day-tour-faq) p{margin:10px 0}
+  :is(#beauty-info, #day-tour-faq) details{border-bottom:1px solid var(--line);padding:15px 0}
+  :is(#beauty-info, #day-tour-faq) summary{cursor:pointer;font-weight:600;color:var(--ink)}
   .beauty-note{padding:clamp(18px,4vw,32px);background:var(--paper);margin:32px 0;border-radius:var(--radius)}
   #beauty-contact{display:inline-block;padding:12px 16px;margin-top:8px;background:var(--accent);color:var(--on-dark);border-radius:var(--radius)}
   #stats-choice:not([hidden]){
@@ -1973,6 +1973,25 @@
             </details>
           </aside>
         </div>
+        <section id="day-tour-faq" aria-labelledby="day-tour-faq-title" hidden>
+          <h2 id="day-tour-faq-title">Preguntas frecuentes</h2>
+          <details><summary>¿Puedo modificar el itinerario del tour?</summary>
+            <p>¡Por supuesto! Podemos adaptar el itinerario a tus intereses y a tu ritmo. Si quieres prolongar el tour, primero comprobaremos la disponibilidad y acordaremos contigo el tiempo y el costo adicional.</p></details>
+          <details><summary>¿Pueden recogerme en mi hotel?</summary>
+            <p>En muchos casos, podemos comenzar el tour en tu alojamiento. Según su ubicación y el itinerario, también podemos acordar otro punto de encuentro.</p></details>
+          <details><summary>¿Compartiré el tour con otros viajeros?</summary>
+            <p>No. El tour privado es exclusivamente para ti y las personas que viajan contigo.</p></details>
+          <details><summary>¿Qué diferencia hay entre un tour a pie y uno con vehículo privado?</summary>
+            <p>En los tours a pie combinamos caminatas y transporte público para descubrir la ciudad como un local. El vehículo privado ofrece mayor comodidad y facilita los desplazamientos entre lugares más alejados.</p></details>
+          <details><summary>¿Puedo hacer el tour con niños o personas mayores?</summary>
+            <p>¡Claro! Podemos adaptar el ritmo, las distancias a pie y las pausas a las necesidades de tu grupo. Cuéntanos con quién viajas para que podamos recomendarte la mejor opción.</p></details>
+          <details><summary>¿Qué pasa si llueve el día del tour?</summary>
+            <p>Por lo general, el tour se realiza aunque llueva. Si es necesario, podemos ajustar el recorrido y dar prioridad a las actividades en interiores.</p></details>
+          <details><summary>¿Con cuánta antelación debo reservar?</summary>
+            <p>Te recomendamos reservar lo antes posible, especialmente en primavera y otoño, cuando hay más demanda de guías de habla hispana.</p></details>
+          <details><summary>¿Será Som mi guía durante el tour?</summary>
+            <p>Som realiza algunos tours personalmente y también trabaja con un equipo de guías oficiales de habla hispana. La asignación del guía depende de la disponibilidad para la fecha solicitada.</p></details>
+        </section>
         <section id="beauty-info" hidden>
           <div class="beauty-note">
             <h2>Tu cita dermatológica y nuestro servicio</h2>
@@ -2881,6 +2900,7 @@ document.querySelectorAll('[data-policy]').forEach(function (button) {
   function renderTours(catId) {
     var cat = CATEGORIES[catId];
     $("choice-title").textContent = catId === "belleza" ? "Elige tu experiencia" : "Elige tu tour";
+    $("day-tour-faq").hidden = catId !== "tours";
     $("beauty-info").hidden = catId !== "belleza";
     $("beauty-contact").href = waHref("¡Hola, Som! Tengo una pregunta sobre el servicio de acompañamiento e interpretación en Seúl.");
     var selected = state.selected[catId];
